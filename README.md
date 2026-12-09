@@ -12,7 +12,10 @@ En mis proyectos con IA, la IA escribe casi todo el código. Mi trabajo es el de
 
 | Proyecto | De qué se trata | Herramientas |
 |---|---|---|
+| [Detección de fraude en transferencias inmediatas](https://github.com/Jdpachon9/fraude-pagos-inmediatos) | Ocho fuentes de un banco ficticio pasan por un ETL en Python a una bodega SQL. Con la misma carga de alertas, un modelo de machine learning detecta el 70 % del fraude y las reglas actuales el 15 %; un agente de IA investiga las alertas dudosas sin poder liberar lo que no debe. [Ver el tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/) | Python (pandas, scikit-learn) · SQL · API de Gemini · HTML |
 | [PriceX 2.0](https://github.com/Jdpachon9/pricex-2) | Asistente de compras con un equipo de seis agentes de IA y un tablero de negocio, sobre un catálogo simulado con la forma de la API de Mercado Libre: la IA entiende, las reglas eligen y la persona decide. [Ver cómo se construyó](https://jdpachon9.github.io/pricex-2/proceso/) | API de Gemini · Python · Streamlit |
+| [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) | Cinco vicepresidencias de IA usan cada mañana el chat de un proyecto fintech, leen artículos reales y proponen cómo hacerlo rentable; el código comprueba cada cita y cada cifra, y la mesa aprende qué proponer con muestreo de Thompson. [Ver el acta del día](https://jdpachon9.github.io/mesa-ejecutiva/) | API de Gemini · Python · GitHub Actions |
+| [Quilate](https://github.com/Jdpachon9/quilate) | Proyecto fintech en etapa de piloto para la pequeña y mediana minería: cada venta de mineral se paga por Bre-B y se reparte sola en regalías, ahorro y la cuota del crédito, con Mary, una asistente en WhatsApp. [Ver la app](https://jdpachon9.github.io/quilate/) | Python · API de Gemini · WhatsApp Cloud API · Cloud Run |
 | [Centro de control de quejas con IA](https://github.com/Jdpachon9/centro-control-quejas-ia) | Un agente de IA clasifica las quejas de un banco ficticio y reglas fijas deciden plazo, ruta y área. Clasificó bien 297 de 300, no dejó pasar ningún dato personal al modelo y resistió 20 de 20 ataques | API de Gemini · Python (pandas) · Google Colab · Power BI |
 | [De PriceX a Tecompro.co](https://github.com/Jdpachon9/pricex-tecompro) | Dos emprendimientos: un comparador de precios que frené tras un análisis de riesgo y una plataforma de pagos digitales para micronegocios. [Ver el caso con video](https://jdpachon9.github.io/pricex-tecompro/) | Análisis de viabilidad · WordPress · ePayco |
 | [Bodega de datos del transporte de carga](https://github.com/Jdpachon9/bodega-datos-transporte) | Cinco fuentes públicas del transporte de carga integradas en un modelo dimensional de casi 13 millones de registros | Python · SQL (PostgreSQL) · Power Query · Excel |
@@ -30,10 +33,10 @@ En mis proyectos con IA, la IA escribe casi todo el código. Mi trabajo es el de
 
 - Ingeniería Industrial, con línea de profundización en Economía · Universidad Sergio Arboleda
 - Especialización en Analítica de Datos · CUN (en curso)
-- Certificado Profesional en Product Management · Universidad de Maryland (en curso)
+- Certificado Profesional en Gestión Ágil de Proyectos · Universidad de Maryland (en curso)
 - Certificado Profesional en Ciberseguridad · Google
 
-**Herramientas:** SQL · PostgreSQL · Python (pandas) · Power BI · Excel avanzado (Power Query) · IA generativa (API de Gemini)
+**Herramientas:** SQL · PostgreSQL · Python (pandas, scikit-learn) · Machine learning · Power BI · Excel avanzado (Power Query) · IA generativa (API de Gemini) · GitHub Actions
 
 ## Contacto
 
