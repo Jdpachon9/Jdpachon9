@@ -11,7 +11,7 @@ Antes monté dos negocios digitales. PriceX comparaba precios de tecnología ent
 ## Otros proyectos
 
 - [Fraude en transferencias inmediatas](https://github.com/Jdpachon9/fraude-pagos-inmediatos): datos simulados de un banco, limpieza en Python, SQL y un modelo que detecta el 70 % del fraude donde las reglas actuales detectan el 15 %. [Tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/).
-- [Lili](https://github.com/Jdpachon9/pricex-2): un asistente de compras con IA. Uno le escribe lo que quiere y le muestra tres opciones.
+- [Lili](https://github.com/Jdpachon9/pricex-2): un asistente de compras con IA. Uno le escribe lo que quiere y le muestra tres opciones. [Probar el chat](https://pricex-2.streamlit.app/).
 - [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): agentes de IA que cada mañana prueban el chat de Quilate y proponen cómo volverlo rentable. [Acta del día](https://jdpachon9.github.io/mesa-ejecutiva/).
 - [Quejas de un banco](https://github.com/Jdpachon9/centro-control-quejas-ia): la IA clasifica cada queja y unas reglas fijas ponen el plazo. Con tablero en Power BI.
 - [Bodega de datos del transporte de carga](https://github.com/Jdpachon9/bodega-datos-transporte): casi 13 millones de registros públicos reunidos en un solo modelo.
