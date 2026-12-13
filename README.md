@@ -2,7 +2,7 @@
 
 Soy ingeniero industrial, con profundización en economía, y estoy cursando la especialización en Analítica de Datos. Me muevo entre producto digital, datos y procesos.
 
-Antes monté dos negocios digitales. PriceX comparaba precios de tecnología entre grandes cadenas, y lo cerramos cuando vimos que las condiciones para trabajar con ellas podían costarnos mucho más de lo que íbamos a ganar. Con Tecompro.co llevamos tiendas en línea y cobro con QR a micronegocios entre 2019 y 2024. [Aquí cuento cómo nos fue](https://jdpachon9.github.io/pricex-tecompro/).
+Construi dos negocios digitales. PriceX comparaba precios de tecnología entre grandes cadenas, y lo cerramos cuando vimos que las condiciones para trabajar con ellas podían costarnos mucho más de lo que íbamos a ganar. Con Tecompro.co llevamos tiendas en línea y cobro con QR a micronegocios entre 2019 y 2024. [Aquí cuento cómo nos fue](https://jdpachon9.github.io/pricex-tecompro/).
 
 ## En qué estoy
 
