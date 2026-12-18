@@ -1,28 +1,31 @@
 # Juan David Pachón Moya
 
-Soy ingeniero industrial, con profundización en economía, y estoy cursando la especialización en Analítica de Datos. Me muevo entre producto digital, datos y procesos.
+Ingeniero industrial con profundización en economía y especialización en curso en Analítica de Datos. Trabajo en la intersección entre producto digital, datos y procesos.
 
-Construi dos negocios digitales. PriceX comparaba precios de tecnología entre grandes cadenas, y lo cerramos cuando vimos que las condiciones para trabajar con ellas podían costarnos mucho más de lo que íbamos a ganar. Con Tecompro.co llevamos tiendas en línea y cobro con QR a micronegocios entre 2019 y 2024. [Aquí cuento cómo nos fue](https://jdpachon9.github.io/pricex-tecompro/).
+Fundé dos negocios digitales. PriceX comparaba precios de tecnología entre grandes cadenas; lo cerramos cuando el análisis mostró que las condiciones para integrarnos con ellas implicaban un riesgo muy superior al margen. Con Tecompro.co llevamos tiendas en línea y cobros con código QR a micronegocios entre 2019 y 2024. [Aquí cuento la historia completa](https://jdpachon9.github.io/pricex-tecompro/).
 
-## En qué estoy
+## Proyecto actual
 
-[Quilate](https://github.com/Jdpachon9/quilate) es mi proyecto actual, una fintech en etapa de piloto para pequeños y medianos mineros. La idea es que cada venta de mineral se pague por Bre-B y quede registrada, para que el minero tenga un historial con el que una entidad le pueda prestar. [Se puede ver la app](https://jdpachon9.github.io/quilate/).
+[Quilate](https://github.com/Jdpachon9/quilate) es una fintech en etapa de piloto para pequeños y medianos mineros. Cada venta de mineral se paga por Bre-B y queda registrada, de modo que el minero construye un historial con el que una entidad financiera puede otorgarle crédito. [Ver la aplicación](https://jdpachon9.github.io/quilate/).
 
-## Otros proyectos
+## Productos con IA
 
-- [Fraude en transferencias inmediatas](https://github.com/Jdpachon9/fraude-pagos-inmediatos): datos simulados de un banco, limpieza en Python, SQL y un modelo que detecta el 70 % del fraude donde las reglas actuales detectan el 15 %. [Tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/).
-- [Lili](https://github.com/Jdpachon9/pricex-2): un asistente de compras con IA. Uno le escribe lo que quiere y le muestra tres opciones. [Probar el chat](https://pricex-2.streamlit.app/).
-- [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): agentes de IA que cada mañana prueban el chat de Quilate y proponen cómo volverlo rentable. [Acta del día](https://jdpachon9.github.io/mesa-ejecutiva/).
-- [Quejas de un banco](https://github.com/Jdpachon9/centro-control-quejas-ia): la IA clasifica cada queja y unas reglas fijas ponen el plazo. Con tablero en Power BI.
-- [Bodega de datos del transporte de carga](https://github.com/Jdpachon9/bodega-datos-transporte): casi 13 millones de registros públicos reunidos en un solo modelo.
+- [Lili](https://github.com/Jdpachon9/pricex-2): asistente de compras. La persona describe lo que necesita y recibe tres opciones con la razón de cada una. [Probar el chat](https://pricex-2.streamlit.app/).
+- [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): seis agentes con rol de vicepresidente revisan cada mañana fuentes especializadas y envían un informe de dos páginas sobre la IA aplicada a los negocios. [Informe del día](https://jdpachon9.github.io/mesa-ejecutiva/).
+- [Quejas de un banco](https://github.com/Jdpachon9/centro-control-quejas-ia): la IA clasifica cada queja y reglas fijas asignan el plazo legal. Incluye tablero en Power BI.
 
-En los proyectos con IA, el código lo escribe casi todo la IA. Lo mío es escoger el problema, poner las reglas, decidir cómo se mide y qué cambiar cuando veo los resultados.
+## Ciencia de datos y analítica
+
+- [Fraude en transferencias inmediatas](https://github.com/Jdpachon9/fraude-pagos-inmediatos): datos simulados de un banco, depuración en Python, SQL y un modelo que detecta el 70 % del fraude frente al 15 % de las reglas actuales. [Tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/).
+- [Bodega de datos del transporte de carga](https://github.com/Jdpachon9/bodega-datos-transporte): cerca de 13 millones de registros públicos integrados en un modelo dimensional.
+
+En los proyectos con IA, la programación la realiza en gran parte la IA. Mi aporte está en elegir el problema, definir las reglas, decidir cómo se mide el resultado y qué cambiar a partir de la evidencia.
 
 ## Experiencia
 
-- Cofundador de Tecompro.co (2019–2024), donde estuve a cargo del producto, y de PriceX (2018–2019).
-- Consultoría de procesos en pymes. En una empresa de confección pasamos el control de producción del papel a lo digital. En un fabricante de campanas extractoras multipliqué por cuatro la capacidad de la estación que frenaba todo, sin comprar equipos.
-- Superintendencia de Industria y Comercio (2023), en la Red Nacional de Protección al Consumidor: visitas de verificación y campañas sobre metrología legal y reglamentos técnicos en más de 120 establecimientos.
+- Cofundador de Tecompro.co (2019–2024), a cargo del producto, y de PriceX (2018–2019).
+- Consultoría de procesos en pymes. En una empresa de confección digitalizamos el control de producción, que se llevaba en papel. En un fabricante de campanas extractoras cuadrupliqué la capacidad de la estación que limitaba toda la línea, sin invertir en equipos.
+- Superintendencia de Industria y Comercio (2023), Red Nacional de Protección al Consumidor: visitas de verificación y campañas sobre metrología legal y reglamentos técnicos en más de 120 establecimientos.
 
 ## Formación
 
@@ -31,6 +34,6 @@ En los proyectos con IA, el código lo escribe casi todo la IA. Lo mío es escog
 - Gestión Ágil de Proyectos, certificado profesional de la Universidad de Maryland (en curso)
 - Ciberseguridad, certificado profesional de Google
 
-Trabajo con SQL, PostgreSQL, Python (pandas, scikit-learn), Power BI, Excel con Power Query, la API de Gemini y GitHub Actions.
+Herramientas: SQL (PostgreSQL, DuckDB y SQLite), Python (pandas, scikit-learn), Power BI, Excel con Power Query, Streamlit, la API de Gemini y GitHub Actions.
 
 [LinkedIn](https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/)
