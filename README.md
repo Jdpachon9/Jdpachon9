@@ -2,7 +2,7 @@
 
 Mi trayectoria profesional en una página: proyectos de datos y agentes de IA, emprendimientos, experiencia y una asesora virtual que evalúa emprendimientos con cifras. Es un sitio estático, sin librerías ni servidor.
 
-[Ver el sitio](https://jdpachon9.github.io/jdpachon9/)
+[Ver el sitio](https://juandavidpachonmoya.com/)
 
 ## La idea
 
