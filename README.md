@@ -6,7 +6,7 @@ Mi trayectoria profesional en una página: proyectos de datos y agentes de IA, e
 
 ## La idea
 
-Cada punto de la página representa un caso de mis proyectos. En la portada son las 300 quejas simuladas que clasificó el [centro de control](https://github.com/Jdpachon9/centro-control-quejas-ia); se agrupan por motivo, canal o respuesta, y al seleccionar una se lee el texto, con los datos personales protegidos. En el proyecto de [fraude](https://github.com/Jdpachon9/fraude-pagos-inmediatos) son las alertas que revisa el equipo, y un control permite comparar las reglas vigentes con el modelo.
+Cada punto de la página representa un caso de mis proyectos. En la portada son las 300 quejas simuladas que clasificó el [centro de control](https://github.com/Jdpachon9/centro-control-quejas-ia); se agrupan por motivo, canal o respuesta, y al seleccionar una se lee el texto, con los datos personales protegidos. En el proyecto de [fraude](https://github.com/Jdpachon9/fraude-pagos-inmediatos) son las alertas que revisa el equipo, y un control permite comparar las reglas vigentes con el modelo; en el de insolvencia son las quiebras ocurridas.
 
 La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo en el que apliqué la herramienta.
 
@@ -32,6 +32,7 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | `asesor/cerebro.js` | La comprensión del mensaje, los cálculos y las respuestas |
 | `asesor/chat.js` | La conversación en pantalla y la ficha |
 | `datos/` | Las cifras de los proyectos y los escritos |
+| `alerta-insolvencia/` | Tablero e informe del proyecto de insolvencia |
 | `pruebas/asesor.js` | Mensajes de prueba con la respuesta esperada y revisión del trato formal |
 
 Las pruebas corren con `node pruebas/asesor.js`.

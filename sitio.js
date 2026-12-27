@@ -314,6 +314,27 @@
     alCambiarAncho(P.c, () => dibujar(1));
   });
 
+  /* ---------- Insolvencia: quiebras encontradas según lo que el equipo alcanza a revisar ---------- */
+  bloque('insolvencia', () => {
+    const D = window.PROYECTOS.insolvencia, P = new Puntos($('#insolvencia-lienzo')), rango = $('#insolvencia-parte');
+    let metodo = 'modelo';
+    function dibujar(dur = 650) {
+      if (!P.c.clientWidth) return;
+      const k = +rango.value - 1, halladas = D[metodo][k];
+      P.medir(P.c.clientWidth < 520 ? 214 : 158);
+      const {paso, filas} = rejilla(D.total, P.w, P.h, 18), metas = [];
+      for (let i = 0; i < D.total; i++) metas.push({x: (Math.floor(i / filas) + .5) * paso, y: (i % filas + .5) * paso, r: paso * .37, c: i < halladas ? COLOR.laca : COLOR.falsa});
+      P.ir(metas, {dur});
+      $('#insolvencia-n').textContent = `${k + 1}\u00a0%`;
+      $('#insolvencia-halladas').textContent = `${halladas} de ${D.total}`;
+      $('#insolvencia-revisiones').textContent = miles(D.revisiones[k]);
+      $('#insolvencia-costo').textContent = decimal(D.revisiones[k] / Math.max(1, halladas));
+    }
+    elegir($('#insolvencia-metodo'), v => { metodo = v; dibujar(800); });
+    rango.addEventListener('input', () => dibujar(260));
+    alCambiarAncho(P.c, () => dibujar(1));
+  });
+
   /* ---------- Lili: tres versiones con los mismos casos ---------- */
   bloque('lili', () => {
     const G = [['Pedidos precisos', 25, [25, 25, 25]], ['El mismo pedido, en otras palabras', 25, [13, 25, 25]], ['Conversaciones de varios mensajes', 9, [6, 8, 9]]];

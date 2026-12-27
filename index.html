@@ -137,12 +137,13 @@
   <div class="ancho">
     <div class="encabezado">
       <h2>Proyectos de datos y agentes de IA</h2>
-      <p>Cinco proyectos con el código disponible para consulta. El desarrollo contó con asistencia de IA; la definición del problema, las reglas y los criterios de evaluación son de mi autoría.</p>
+      <p>Seis proyectos, cinco de ellos con el código disponible para consulta. El desarrollo contó con asistencia de IA; la definición del problema, las reglas y los criterios de evaluación son de mi autoría.</p>
     </div>
 
     <div class="pestanas">
       <div class="pestanas__lista" role="tablist" aria-label="Proyectos">
         <button type="button" role="tab" id="t-fraude" aria-controls="p-fraude" aria-selected="true"><b>Fraude en transferencias</b><span>Sector financiero</span></button>
+        <button type="button" role="tab" id="t-insolvencia" aria-controls="p-insolvencia" aria-selected="false" tabindex="-1"><b>Alerta de insolvencia</b><span>Gestión de riesgo</span></button>
         <button type="button" role="tab" id="t-quejas" aria-controls="p-quejas" aria-selected="false" tabindex="-1"><b>Centro de control de quejas</b><span>Sector financiero</span></button>
         <button type="button" role="tab" id="t-mesa" aria-controls="p-mesa" aria-selected="false" tabindex="-1"><b>Mesa ejecutiva de agentes</b><span>Automatización</span></button>
         <button type="button" role="tab" id="t-lili" aria-controls="p-lili" aria-selected="false" tabindex="-1"><b>Lili, asistente de compras</b><span>Sector comercial</span></button>
@@ -175,6 +176,34 @@
               <p class="limite">La entidad es ficticia y los datos son simulados: ilustran el método, no el resultado que obtendría una entidad real. Cada punto representa una alerta de octubre.</p>
               <p class="usa">Python, SQL, scikit-learn, API&nbsp;de&nbsp;Gemini</p>
               <p class="enlaces"><a href="https://jdpachon9.github.io/fraude-pagos-inmediatos/" target="_blank" rel="noopener">Ver el tablero</a><a href="https://github.com/Jdpachon9/fraude-pagos-inmediatos/blob/main/analisis/informe.md" target="_blank" rel="noopener">Leer el informe</a><a href="https://github.com/Jdpachon9/fraude-pagos-inmediatos" target="_blank" rel="noopener">Ver el código</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-insolvencia" aria-labelledby="t-insolvencia">
+          <h3>Con un año de anticipación y revisando el 10&nbsp;% de las empresas, el modelo encuentra 337 de 457 quiebras; la fórmula clásica encuentra 114.</h3>
+          <figure class="figura">
+            <div class="figura__control">
+              <div class="opciones opciones--clara" id="insolvencia-metodo" role="group" aria-label="Método para ordenar a las empresas">
+                <button type="button" data-v="clasica" aria-pressed="false">Fórmula clásica</button>
+                <button type="button" data-v="modelo" aria-pressed="true">Modelo</button>
+              </div>
+              <label class="deslizador" for="insolvencia-parte"><span>Empresas que se revisan a fondo: <b id="insolvencia-n">10&nbsp;%</b></span>
+                <input type="range" id="insolvencia-parte" min="1" max="50" value="10" step="1"></label>
+            </div>
+            <canvas id="insolvencia-lienzo" role="img" aria-label="Cada punto es una quiebra ocurrida; los puntos destacados estaban en la lista de revisión un año antes."></canvas>
+            <figcaption class="figura__datos">
+              <span><b id="insolvencia-halladas">337 de 457</b>quiebras anticipadas</span>
+              <span><b id="insolvencia-revisiones">4.562</b>revisiones en 13 años</span>
+              <span><b id="insolvencia-costo">13,5</b>revisiones por quiebra</span>
+            </figcaption>
+          </figure>
+          <div class="panel__dos">
+            <p>Trabaja con 78.682 estados financieros reales de empresas que cotizan en Estados Unidos. El modelo suma un puntaje por cada uno de ocho indicadores, de modo que cada resultado se puede explicar. Un proceso automático recibe el archivo, lo valida, califica a las empresas y genera el informe del comité en normas APA. Si los datos o el modelo dejan de ser confiables, se detiene o marca el resultado como provisional.</p>
+            <div>
+              <p class="limite">Cada punto representa una quiebra ocurrida. La fórmula clásica es el puntaje Z de Altman; una regresión logística con los mismos indicadores encuentra 335. El modelo aprendió de empresas estadounidenses y en Colombia debe reentrenarse con datos locales. En este proyecto, la asistencia de IA abarcó también el planteamiento.</p>
+              <p class="usa">Python, SQL, scikit-learn, GitHub&nbsp;Actions</p>
+              <p class="enlaces"><a href="alerta-insolvencia/" target="_blank" rel="noopener">Ver el tablero</a><a href="alerta-insolvencia/informe.pdf" target="_blank" rel="noopener">Leer el informe</a></p>
             </div>
           </div>
         </div>
@@ -431,7 +460,7 @@
     </table>
     <div class="saber__otros">
       <div><h3>Procesos y negocio</h3><p>Análisis de restricciones, rediseño de procesos, indicadores de gestión, modelo de negocio, precios, estudios de mercado, negociación con aliados y análisis financiero.</p></div>
-      <div><h3>Sectores</h3><p>Financiero: fraude, quejas y reclamos, crédito y pagos inmediatos con Bre-B. Comercial: comercio electrónico, pagos con QR y comparación de precios.</p></div>
+      <div><h3>Sectores</h3><p>Financiero: fraude, riesgo de insolvencia, quejas y reclamos, crédito y pagos inmediatos con Bre-B. Comercial: comercio electrónico, pagos con QR y comparación de precios.</p></div>
       <div><h3>Idiomas</h3><p>Español nativo. Inglés intermedio (B1).</p></div>
     </div>
   </div>
