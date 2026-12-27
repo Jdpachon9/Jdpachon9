@@ -1,0 +1,47 @@
+/* Cifras de los proyectos, copiadas de cada repositorio. */
+window.PROYECTOS = {
+  /* fraude-pagos-inmediatos, resultados/cifras.json, simulador de octubre.
+     Cada fila del modelo: alertas revisadas, falsas alarmas, fraudes hallados, valor de tomas de cuenta y de estafas halladas (millones). */
+  fraude: {
+    total: 155,
+    reglas: [425, 402, 23, 60.05, 8.0],
+    exito: {toma: 0.92, estafa: 0.40}, costo: 0.006,
+    modelo: [
+      [53, 6, 47, 70.89, 5.22], [80, 12, 68, 80.19, 10.19], [107, 25, 82, 84.1, 18.9], [133, 48, 85, 85.51, 19.7],
+      [160, 72, 88, 85.73, 21.29], [186, 95, 91, 85.73, 22.74], [213, 121, 92, 85.73, 23.24], [240, 141, 99, 86.2, 25.94],
+      [266, 163, 103, 86.2, 28.91], [293, 188, 105, 86.81, 28.91], [320, 214, 106, 86.81, 29.41], [346, 239, 107, 86.81, 32.41],
+      [373, 265, 108, 86.81, 34.41], [399, 290, 109, 86.81, 36.41], [425, 316, 109, 86.81, 36.41], [453, 343, 110, 86.81, 36.71],
+      [479, 368, 111, 86.81, 36.79], [506, 395, 111, 86.81, 36.79], [533, 421, 112, 86.81, 36.99], [559, 445, 114, 86.81, 39.13],
+      [586, 472, 114, 86.81, 39.13], [612, 498, 114, 86.81, 39.13], [639, 524, 115, 86.81, 40.13], [666, 551, 115, 86.81, 40.13],
+      [692, 577, 115, 86.81, 40.13], [719, 604, 115, 86.81, 40.13], [746, 629, 117, 88.0, 40.26], [772, 655, 117, 88.0, 40.26],
+      [799, 682, 117, 88.0, 40.26], [826, 708, 118, 88.0, 40.62], [852, 733, 119, 88.0, 43.62], [880, 761, 119, 88.0, 43.62],
+      [905, 783, 122, 90.06, 43.72], [932, 810, 122, 90.06, 43.72], [959, 837, 122, 90.06, 43.72], [985, 863, 122, 90.06, 43.72],
+      [1012, 890, 122, 90.06, 43.72], [1038, 916, 122, 90.06, 43.72], [1065, 941, 124, 90.06, 44.48], [1092, 968, 124, 90.06, 44.48],
+      [1118, 993, 125, 90.06, 45.28], [1145, 1019, 126, 90.06, 46.39], [1172, 1045, 127, 90.06, 46.56], [1198, 1071, 127, 90.06, 46.56],
+      [1225, 1097, 128, 90.06, 48.06], [1251, 1123, 128, 90.06, 48.06], [1278, 1150, 128, 90.06, 48.06], [1305, 1177, 128, 90.06, 48.06],
+      [1331, 1203, 128, 90.06, 48.06], [1358, 1230, 128, 90.06, 48.06], [1385, 1257, 128, 90.06, 48.06], [1411, 1282, 129, 90.06, 48.36],
+      [1438, 1309, 129, 90.06, 48.36], [1464, 1335, 129, 90.06, 48.36], [1491, 1361, 130, 90.06, 50.36], [1518, 1388, 130, 90.06, 50.36],
+      [1544, 1412, 132, 90.06, 52.0], [1571, 1439, 132, 90.06, 52.0], [1598, 1465, 133, 90.64, 52.0]
+    ]
+  },
+  /* pricex-2, README: casos en los que la mejor opción quedó en primer lugar */
+  lili: {total: 59, aciertos: [44, 58, 59]},
+  /* bodega-datos-transporte, salidas/resultados_consultas */
+  bodega: {
+    origen: [["Valle del Cauca", 17], ["Cundinamarca", 12], ["Antioquia", 10], ["Atlántico", 8], ["Bolívar", 8], ["Bogotá D.C.", 6], ["Boyacá", 5], ["Los demás", 26]],
+    espera: [["Arauca a Casanare", 26.25, 1], ["Tolima a Antioquia", 9.43], ["Córdoba a Sucre", 9.12], ["Dentro de N. de Santander", 9.0], ["Dentro de Sucre", 8.27], ["Promedio del país", 3.9]],
+    flete: [["Menos de 200 km", 574, 1], ["De 200 a 500 km", 235], ["De 500 a 900 km", 199], ["Más de 900 km", 167]]
+  },
+  /* mesa-ejecutiva: copia del informe del 25 de diciembre de 2026. La página intenta leer el más reciente. */
+  mesa: {
+    fecha: "viernes 25 de diciembre de 2026",
+    areas: [
+      ["Tecnología y producto", "Rabbit actualiza su dispositivo R1 con el sistema operativo OS3."],
+      ["Marketing y ventas", "Amazon se asocia con la plataforma de agentes de inteligencia artificial Instinct."],
+      ["Monetización", "Las empresas B2B en hipercrecimiento destinan entre 17% y 23% de sus ingresos a ventas y marketing."],
+      ["Rentabilidad y finanzas", "Avances de eficiencia en modelos compactos y riesgos en agentes autónomos."],
+      ["Procesos y operaciones", "La adopción de inteligencia artificial en la automatización de procesos de back office."],
+      ["Gobernanza y riesgo", "Aumento de reclamaciones judiciales generadas por inteligencia artificial en tribunales del Reino Unido."]
+    ]
+  }
+};
