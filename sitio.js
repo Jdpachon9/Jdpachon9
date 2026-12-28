@@ -262,7 +262,7 @@
 
   /* ---------- Mesa ejecutiva: el periódico del día y las ediciones recientes ---------- */
   bloque('mesa', () => {
-    const D = window.Diario, lista = $('#mesa-areas'), hoja = $('#diario-hoja'), foto = $('img', hoja), dias = $('#diario-dias'), pdf = $('#diario-pdf');
+    const D = window.Diario, lista = $('#mesa-areas'), hoja = $('#diario-hoja'), foto = $('img', hoja), dias = $('#diario-dias'), pdf = $('#diario-pdf'), lectura = hoja.getAttribute('href');
     let ediciones = [], pedida = '';
     async function poner(e, propia) {
       const f = D.fecha(e.fecha); pedida = e.fecha;
@@ -271,7 +271,7 @@
       if (pedida !== e.fecha) return;
       foto.src = imagen.src; foto.alt = `Portada de la edición del ${f.larga}: ${e.principal}`;
       $('#mesa-fecha').textContent = `Edición n.º ${e.numero}, ${f.larga}`;
-      hoja.href = $('#diario-leer').href = `mesa/#${e.fecha}`; pdf.href = D.pdf(e.fecha); pdf.dataset.descarga = e.fecha;
+      hoja.href = $('#diario-leer').href = `${lectura}#${e.fecha}`; pdf.href = D.pdf(e.fecha); pdf.dataset.descarga = e.fecha;
       lista.replaceChildren(...e.areas.map(([area, titular, elegida]) => {
         const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
         li.classList.toggle('elegida', !!elegida); li.classList.toggle('vacia', !titular);

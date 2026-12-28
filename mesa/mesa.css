@@ -16,6 +16,8 @@
 .fechador__fecha button:disabled { opacity: .22; cursor: default; }
 .fechador__fecha svg { width: 11px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .fechador__acciones { display: flex; gap: 10px; }
+.fechador button.boton { background: #fff; }
+.fechador button.boton:hover { background: var(--humo); }
 .fechador .boton { min-height: 48px; padding-inline: 20px; font-size: 1.0313rem; }
 
 .edicion { max-width: 988px; margin-inline: auto; padding: clamp(0px, 3vw, 40px) clamp(0px, 2vw, 24px) 0; }
