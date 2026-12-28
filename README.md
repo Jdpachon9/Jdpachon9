@@ -11,7 +11,7 @@ Fundé dos negocios digitales. PriceX comparaba precios de tecnología entre gra
 ## Productos con IA
 
 - [Lili](https://github.com/Jdpachon9/pricex-2): asistente de compras. La persona describe lo que necesita y recibe tres opciones con la razón de cada una. [Probar el chat](https://pricex-2.streamlit.app/).
-- [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): seis agentes con rol de vicepresidente revisan cada mañana fuentes especializadas y envían un informe de dos páginas sobre la IA aplicada a los negocios. [Informe del día](https://jdpachon9.github.io/mesa-ejecutiva/).
+- [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): seis agentes con rol de vicepresidente revisan cada mañana fuentes especializadas y publican un informe de hasta tres páginas sobre la IA aplicada a los negocios. [Informe del día](https://juandavidpachonmoya.com/mesa/).
 - [Quejas de un banco](https://github.com/Jdpachon9/centro-control-quejas-ia): la IA clasifica cada queja y reglas fijas asignan el plazo legal. Incluye tablero en Power BI.
 
 ## Ciencia de datos y analítica
@@ -36,4 +36,4 @@ En los proyectos con IA, la programación la realiza en gran parte la IA. Mi apo
 
 Herramientas: SQL (PostgreSQL, DuckDB y SQLite), Python (pandas, scikit-learn), Power BI, Excel con Power Query, Streamlit, la API de Gemini y GitHub Actions.
 
-[LinkedIn](https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/)
+[juandavidpachonmoya.com](https://juandavidpachonmoya.com/) · [LinkedIn](https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/)
