@@ -28,6 +28,10 @@ La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo e
 
 La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada día una edición de hasta tres páginas, con forma de periódico. Su portada aparece en la invitación del comienzo y en la pestaña del proyecto, y [juandavidpachonmoya.com/mesa](https://juandavidpachonmoya.com/mesa/) permite leerla completa, descargarla en PDF, compartirla y consultar las anteriores. El sitio lee las ediciones directamente del proyecto; si no responde, muestra la última portada guardada, con su fecha.
 
+## La frase de la portada
+
+«Transformo problemas en soluciones que generan valor» se demuestra con tres casos de la página y vuelve al reposo. Los casos están en el bloque «frase» de `sitio.js`; sin animaciones, la frase principal permanece fija.
+
 ## En el celular
 
 La página tiene un diseño propio para pantallas de menos de 800 puntos: los proyectos son una lista de resultados que se abren en su lugar, lo que hago se recorre deslizando tarjetas y la barra se retira al bajar. Los estilos están reunidos al final de `estilos.css`, en la sección «Celular».

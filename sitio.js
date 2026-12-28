@@ -21,6 +21,43 @@
     enlaces.forEach((_, id) => { const s = document.getElementById(id); if (s) ob.observe(s); });
   });
 
+  /* ---------- Portada: la frase se demuestra con tres casos y vuelve al reposo ----------
+     El guion bajo une palabras que no deben separarse y los asteriscos marcan lo subrayado. */
+  bloque('frase', () => {
+    const BASE = 'problemas en_soluciones que_generan *valor*';
+    const CASOS = [
+      'un_cuello de_botella en *cuatro veces más* capacidad',
+      'el_riesgo de_quiebra en_una alerta con *un_año de_ventaja*',
+      'horas de_lectura en_un_informe ejecutivo *cada mañana*'
+    ];
+    const p = $('.portada__promesa'), base = $('.promesa', p);
+    if (quieto) return;
+    const armar = (frase, el) => {
+      let dentro = el; el.textContent = '';
+      ('Transformo ' + frase).split(' ').forEach((t, i) => {
+        if (i) (t[0] === '*' ? el : dentro).append(' ');
+        if (t[0] === '*') el.append(dentro = document.createElement('em'));
+        const u = document.createElement('span'); u.className = 'promesa__p' + (i ? '' : ' promesa__verbo'); u.style.setProperty('--i', i);
+        u.textContent = t.replace(/\*/g, '').replace(/_/g, '\u00a0'); dentro.append(u);
+        if (t.endsWith('*')) dentro = el;
+      });
+      return el;
+    };
+    armar(BASE, base);
+    const estados = [base, ...CASOS.map(f => { const el = document.createElement('span'); el.className = 'promesa promesa--caso'; el.setAttribute('aria-hidden', 'true'); return p.appendChild(armar(f, el)); })];
+    let n = 0, reloj = 0;
+    const poner = k => {
+      if (k === n) return;
+      const sale = estados[n]; sale.classList.replace('esta', 'sale'); setTimeout(() => sale.classList.remove('sale'), 280);
+      estados[k].classList.remove('sale'); estados[k].classList.add('esta'); n = k;
+    };
+    const seguir = () => { reloj = setTimeout(() => {
+      if (document.hidden) return seguir();
+      poner(pausada() ? 0 : (n + 1) % estados.length); if (n) seguir();
+    }, n ? 3400 : 2800); };
+    new IntersectionObserver(([e]) => { clearTimeout(reloj); if (!e.isIntersecting) poner(0); else if (!pausada()) seguir(); }, {threshold: .5}).observe(p);
+  });
+
   /* ---------- Portada: 300 quejas ---------- */
   bloque('quejas', () => {
     const Q = window.QUEJAS, marco = $('#flujo-marco'), lienzo = $('#flujo-lienzo'), etiquetas = $('#flujo-etiquetas'), hallazgo = $('#flujo-hallazgo');
