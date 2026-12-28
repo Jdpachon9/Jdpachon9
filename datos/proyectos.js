@@ -37,17 +37,30 @@ window.PROYECTOS = {
   bodega: {
     origen: [["Valle del Cauca", 17], ["Cundinamarca", 12], ["Antioquia", 10], ["Atlántico", 8], ["Bolívar", 8], ["Bogotá D.C.", 6], ["Boyacá", 5], ["Los demás", 26]],
     espera: [["Arauca a Casanare", 26.25, 1], ["Tolima a Antioquia", 9.43], ["Córdoba a Sucre", 9.12], ["Dentro de N. de Santander", 9.0], ["Dentro de Sucre", 8.27], ["Promedio del país", 3.9]],
-    flete: [["Menos de 200 km", 574, 1], ["De 200 a 500 km", 235], ["De 500 a 900 km", 199], ["Más de 900 km", 167]]
+    flete: [["Hasta 200 km", 574, 1], ["De 200 a 500 km", 235], ["De 500 a 900 km", 199], ["Más de 900 km", 167]]
+  },
+  /* centro-control-quejas-ia, tablero/cola_diaria.csv: área de Fraude, un dígito por día desde el 1 de septiembre de 2026 */
+  fila: {
+    entran: "12421110253102210110131330111123101202301011440031420114413410212021013210",
+    salen: "00000000322001112100221200021212002121200012120012212001212100022120011121",
+    habiles: "11110011111001111100111110011111001111100011110011111001111100011110011111"
+  },
+  /* quilate, bot/minerales.py y bot/reparto.py: porcentajes de cada venta de un titular con crédito vigente */
+  reparto: {regalias: {oro: 4, esmeraldas: 1.5, carbon: 5, arenas: 1}, fondo: 3, cuota: 12},
+  /* Colombia en una retícula: fila, desde y hasta. Contorno de Natural Earth, de dominio público. */
+  mapa: {
+    paso: .4, oeste: -79.1, norte: 12.55,
+    filas: [[1,17,19],[2,17,19],[3,15,17],[4,13,16],[5,10,15],[6,9,15],[7,9,14],[8,9,15],[9,9,14],[10,8,15],[11,6,15],[12,6,16],[13,5,16],[14,5,16],[15,3,16],[16,4,17],[16,19,19],[16,21,21],[17,4,22],[18,5,23],[19,4,28],[20,5,28],[21,4,27],[22,5,28],[23,4,27],[24,4,28],[25,5,28],[26,5,29],[27,4,28],[28,4,28],[29,3,28],[30,2,29],[31,1,26],[32,1,23],[33,2,22],[34,4,24],[35,4,22],[36,9,22],[37,11,22],[38,12,23],[39,12,23],[40,14,24],[41,14,23],[42,15,23],[43,15,17],[43,21,23],[44,23,23],[45,22,22],[46,22,23],[47,21,22]]
   },
   /* mesa-ejecutiva: copia del informe del 25 de diciembre de 2026. La página intenta leer el más reciente. */
   mesa: {
     fecha: "viernes 25 de diciembre de 2026",
     areas: [
-      ["Tecnología y producto", "Rabbit actualiza su dispositivo R1 con el sistema operativo OS3."],
-      ["Marketing y ventas", "Amazon se asocia con la plataforma de agentes de inteligencia artificial Instinct."],
+      ["Tecnología y producto", "Rabbit actualiza su dispositivo R1 con el sistema operativo OS3.", 1],
+      ["Marketing y ventas", "Amazon se asocia con la plataforma de agentes de inteligencia artificial Instinct.", 1],
       ["Monetización", "Las empresas B2B en hipercrecimiento destinan entre 17% y 23% de sus ingresos a ventas y marketing."],
       ["Rentabilidad y finanzas", "Avances de eficiencia en modelos compactos y riesgos en agentes autónomos."],
-      ["Procesos y operaciones", "La adopción de inteligencia artificial en la automatización de procesos de back office."],
+      ["Procesos y operaciones", "La adopción de inteligencia artificial en la automatización de procesos de back office.", 1],
       ["Gobernanza y riesgo", "Aumento de reclamaciones judiciales generadas por inteligencia artificial en tribunales del Reino Unido."]
     ]
   }

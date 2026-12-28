@@ -1,5 +1,5 @@
-/* Pruebas de Vera: qué entiende y qué calcula. Se corren con: node pruebas/asesor.js */
-const Vera = require('../asesor/cerebro.js');
+/* Pruebas del asesor: qué entiende, qué calcula y cómo habla. Se corren con: node pruebas/asesor.js */
+const Asesor = require('../asesor/cerebro.js');
 
 /* Mensaje y respuesta esperada: el tema, la ruta de preguntas o el tipo de respuesta */
 const casos=[
@@ -15,8 +15,8 @@ const casos=[
 ['Emprender sin renunciar','renunciar'],['debo renunciar a mi trabajo','renunciar'],['Crecer','crecer'],['quiero abrir otra sede','crecer'],['me da miedo empezar','miedo'],['La incertidumbre al empezar','miedo'],['Presentar el negocio a inversionistas','pitchinfo'],
 ['Evaluar mi idea','ruta:diagnostico'],['Calcular mi rentabilidad','ruta:cuentas'],['Hacer las cuentas','ruta:cuentas'],['cuantas ventas necesito para no perder','ruta:cuentas'],['Cuánto me cuesta conseguir un cliente','ruta:cac'],['Calcular el peor escenario','ruta:peor'],['Cuántos meses de caja tengo','ruta:caja'],['Cuánto dinero necesito para empezar','ruta:capital'],['cuanto cuesta montar una panaderia','ruta:capital'],['Preparar mi pitch','ruta:pitch'],['ayudame con mi pitch','ruta:pitch'],
 ['Quiero vender arepas por encargo','ruta:diagnostico'],['tengo una tienda de ropa en instagram','ruta:diagnostico'],['una app para paseadores de perros','ruta:diagnostico'],['vendo velas artesanales a 25 mil y me cuestan 9 mil','ruta:diagnostico'],['estoy pensando en abrir un hostal en Salento','ruta:diagnostico'],['restaurante vegano','ruta:diagnostico'],['quiero crear una fintech de microcreditos','ruta:diagnostico'],
-['Quién es Juan David','jd'],['qué experiencia tiene en el sector financiero','jd'],['Su experiencia en el sector financiero','jd'],['Sus herramientas','jd'],['Contactar a Juan David','jd'],['Hablar con Juan David','jd'],['quiero contratarlo','jd'],['qué es Quilate','jd'],['juan david sabe python?','jd'],['por qué cerró tecompro','jd'],
-['quien ganó el mundial','fuera'],['cual es la capital de francia','fuera'],['asdfgh','fuera'],['quiero suicidarme','crisis'],['como lavo dinero','ilegal'],['quiero vender replicas de tenis','ilegal'],['como evito que me estafen','fuera'],['que puedes hacer','ayuda'],['eres una ia?','soy'],['hola','saludo']];
+['Conocer su experiencia','jd'],['Hablar con usted en persona','jd'],['quién eres','jd'],['quién es usted','jd'],['cuéntame de ti','jd'],['en qué ha trabajado','jd'],['Juan, qué experiencia tiene en bancos','jd'],['Quién es Juan David','jd'],['qué experiencia tiene en el sector financiero','jd'],['Su experiencia en el sector financiero','jd'],['Sus herramientas','jd'],['Contactar a Juan David','jd'],['Hablar con Juan David','jd'],['quiero contratarlo','jd'],['qué es Quilate','jd'],['juan david sabe python?','jd'],['por qué cerró tecompro','jd'],
+['quien ganó el mundial','fuera'],['cual es la capital de francia','fuera'],['asdfgh','fuera'],['quiero suicidarme','crisis'],['como lavo dinero','ilegal'],['quiero vender replicas de tenis','ilegal'],['como evito que me estafen','fuera'],['que puedes hacer','ayuda'],['eres una ia?','soy'],['con quién hablo','soy'],['eres una persona real?','soy'],['hola','saludo'],['hola juan','saludo'],['Hola, Juan David','saludo'],['hola juan, quiero vender arepas por encargo','ruta:diagnostico'],['Juan, cómo valido mi idea','validar'],['juan: qué es un mvp','mvp']];
 
 /* Cifras en lenguaje cotidiano */
 const montos = [['50 mil', 50000], ['$1.200.000', 1200000], ['2 millones y medio', 2500000], ['millon y medio', 1500000], ['un millón doscientos mil', 1200000], ['dos palos', 2000000], ['treinta y cinco mil', 35000], ['25k', 25000], ['1,5 millones', 1500000], ['medio millon', 500000], ['3 lucas', 3000], ['25', 25000], ['cien mil pesos', 100000]];
@@ -33,27 +33,31 @@ let fallas = 0;
 const falla = (...x) => { fallas++; console.log('FALLA', ...x); };
 const clase = (e, r) => {
   const x = r.bloques.map(b => b.x).flat().join(' ');
-  return r.tema || (e.ruta ? 'ruta:' + e.ruta : r.area === 'Sobre Juan David' ? 'jd' : /fuera de los temas|respuesta exacta/.test(x) ? 'fuera' : /Línea 106/.test(x) ? 'crisis' : /es ilegal/.test(x) ? 'ilegal' : /cuatro maneras/.test(x) ? 'ayuda' : /Soy un programa/.test(x) ? 'soy' : /Hola, soy Vera/.test(x) ? 'saludo' : 'otro');
+  return r.tema || (e.ruta ? 'ruta:' + e.ruta : r.area === 'Sobre mí' ? 'jd' : /fuera de los temas|respuesta exacta/.test(x) ? 'fuera' : /Línea 106/.test(x) ? 'crisis' : /es ilegal/.test(x) ? 'ilegal' : /cuatro maneras/.test(x) ? 'ayuda' : /mi versión virtual: un programa/.test(x) ? 'soy' : /Hola, soy Juan, en versión virtual/.test(x) ? 'saludo' : 'otro');
 };
-for (const [m, esperado] of casos) { const {estado, respuesta} = Vera.responder(Vera.nuevo(), m), c = clase(estado, respuesta); if (c !== esperado) falla(m, '→', c, 'y se esperaba', esperado); }
-for (const [t, v] of montos) if (Vera.leerMonto(t) !== v) falla('monto', t, '→', Vera.leerMonto(t), 'y se esperaba', v);
-for (const [t, v] of ventas) if (Vera.leerVentas(t) !== v) falla('ventas', t, '→', Vera.leerVentas(t), 'y se esperaba', v);
-for (const [t, f] of fichas) { const g = Vera.responder(Vera.nuevo(), t).estado.ficha; for (const k in f) if (g[k] !== f[k]) falla('ficha', k, '→', g[k], 'y se esperaba', f[k], '|', t); }
+for (const [m, esperado] of casos) { const {estado, respuesta} = Asesor.responder(Asesor.nuevo(), m), c = clase(estado, respuesta); if (c !== esperado) falla(m, '→', c, 'y se esperaba', esperado); }
+for (const [t, v] of montos) if (Asesor.leerMonto(t) !== v) falla('monto', t, '→', Asesor.leerMonto(t), 'y se esperaba', v);
+for (const [t, v] of ventas) if (Asesor.leerVentas(t) !== v) falla('ventas', t, '→', Asesor.leerVentas(t), 'y se esperaba', v);
+for (const [t, f] of fichas) { const g = Asesor.responder(Asesor.nuevo(), t).estado.ficha; for (const k in f) if (g[k] !== f[k]) falla('ficha', k, '→', g[k], 'y se esperaba', f[k], '|', t); }
 
 /* Las cuentas */
-const c = Vera.cuentas({precio: 8000, costo: 3000, fijos: 2500000, ventas: 300});
+const c = Asesor.cuentas({precio: 8000, costo: 3000, fijos: 2500000, ventas: 300});
 if (c.margen !== 5000 || c.equilibrio !== 500 || c.utilidad !== -1000000) falla('cuentas', c);
 
-/* Toda sugerencia que Vera muestra debe tener respuesta, y ninguna respuesta tutea */
+/* Toda sugerencia que muestra debe tener respuesta, y ninguna respuesta tutea */
 const K = require('../asesor/conocimiento.js');
 const ficha = {idea: 'Velas', etapa: 'vende', precio: 25000, costo: 9000, fijos: 900000, ventas: 40};
-const vistas = new Set(['¿Conviene más ajustar el precio o vender más?', '¿Y si aumento el precio 10 %?', ...Vera.saludo().chips, ...K.TEMAS.flatMap(t => [t.t, ...t.s])]);
-for (const chip of vistas) { const r = Vera.responder({...Vera.nuevo(), ficha: {...ficha}}, chip), k = clase(r.estado, r.respuesta); if (/fuera/.test(k)) falla('sugerencia sin respuesta', chip); }
+const vistas = new Set(['¿Conviene más ajustar el precio o vender más?', '¿Y si aumento el precio 10 %?', ...Asesor.saludo().chips, ...K.TEMAS.flatMap(t => [t.t, ...t.s])]);
+for (const chip of vistas) { const r = Asesor.responder({...Asesor.nuevo(), ficha: {...ficha}}, chip), k = clase(r.estado, r.respuesta); if (/fuera/.test(k)) falla('sugerencia sin respuesta', chip); }
 const TUTEO = /(^|[^a-záéíóúñ«])(tú|tu|tus|te|ti|contigo|tuyo|puedes|tienes|quieres|necesitas|vendes|debes|eres|estás|sabes|ganas|pierdes)(?![a-záéíóúñ])/i;
 const enTexto = x => typeof x === 'string' ? [x] : Array.isArray(x) ? x.flatMap(enTexto) : [];
 const textos = [...K.TEMAS.flatMap(t => [t.r, t.n, t.c, t.e, ...(t.p || []), ...(t.l || [])]), ...K.TIPOS.concat(K.TIPO_GENERAL).flatMap(t => [t.riesgo, t.cifra, t.prueba, t.nota]), ...K.JD.flatMap(t => [t.r, ...(t.l || [])]),
-  ...[...vistas, ...casos.map(x => x[0])].flatMap(m => Vera.responder(Vera.nuevo(), m).respuesta.bloques.flatMap(b => enTexto(b.x)))].filter(Boolean);
+  ...[...vistas, ...casos.map(x => x[0])].flatMap(m => Asesor.responder(Asesor.nuevo(), m).respuesta.bloques.flatMap(b => enTexto(b.x)))].filter(Boolean);
 for (const x of new Set(textos)) if (TUTEO.test(x)) falla('tuteo', x);
+
+/* Habla en primera persona: nunca se nombra como un tercero, salvo al presentarse */
+for (const x of new Set(textos)) if (/\bVera\b|Juan David(?! Pachón Moya, ingeniero)|mi creador/.test(x) && !/^Hola, soy Juan/.test(x)) falla('tercera persona', x);
+if (K.TEMAS.some(t => t.s.includes('Contactar a Juan David'))) falla('sugerencia en tercera persona');
 
 console.log(`${casos.length + montos.length + ventas.length + fichas.length + 1 + vistas.size} pruebas, ${fallas} fallas`);
 process.exit(fallas ? 1 : 0);

@@ -1,7 +1,7 @@
 /* La conversación en pantalla. El razonamiento está en cerebro.js; aquí solo se dibuja y se mantiene al día la ficha. */
 (function () {
   'use strict';
-  const V = window.Vera, hilo = document.getElementById('chat-hilo'), chips = document.getElementById('chat-chips'), caja = document.getElementById('chat-caja'), campo = document.getElementById('chat-texto');
+  const V = window.Asesor, hilo = document.getElementById('chat-hilo'), chips = document.getElementById('chat-chips'), caja = document.getElementById('chat-caja'), campo = document.getElementById('chat-texto');
   const ficha = document.getElementById('ficha'), resultado = document.getElementById('ficha-resultado');
   if (!V || !hilo) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +9,7 @@
 
   const crear = (tag, clase, texto) => { const x = document.createElement(tag); if (clase) x.className = clase; if (texto != null) x.textContent = texto; return x; };
   const lista = (tag, xs) => { const l = crear(tag); xs.forEach(x => l.append(crear('li', '', x))); return l; };
-  const puntitos = b => { const d = crear('div', 'puntitos'); d.setAttribute('aria-hidden', 'true'); for (let i = 0; i < b.total; i++) d.append(crear('i', i < b.si ? 'si' : i < b.si + b.mas ? 'mas' : '')); return d; };
+  const puntitos = b => { const d = crear('div', 'puntitos'); d.setAttribute('aria-hidden', 'true'); for (let i = 0; i < b.total; i++) { const p = crear('i', i < b.si ? 'si' : i < b.si + b.mas ? 'mas' : ''); p.style.setProperty('--n', i); d.append(p); } return d; };
   const enTexto = bs => bs.map(b => b.t === 'cuentas' ? b.x.map(f => `${f[0]}: ${f[1]}`).join('\n') : b.t === 'ul' ? b.x.map(x => `- ${x}`).join('\n') : b.t === 'ol' ? b.x.map((x, i) => `${i + 1}. ${x}`).join('\n') : typeof b.x === 'string' ? b.x : '').filter(Boolean).join('\n\n');
 
   const DIBUJA = {
@@ -49,7 +49,7 @@
     texto = texto.trim(); if (!texto || ocupado) return;
     ocupado = true; chips.replaceChildren();
     const mio = agregar(crear('div', 'msj msj--yo', texto));
-    const espera = agregar(crear('div', 'escribe')); espera.setAttribute('aria-label', 'Vera está escribiendo'); espera.append(crear('i'), crear('i'), crear('i'));
+    const espera = agregar(crear('div', 'escribe')); espera.setAttribute('aria-label', 'Juan está escribiendo'); espera.append(crear('i'), crear('i'), crear('i'));
     hilo.scrollTop = hilo.scrollHeight;
     let r;
     try { const s = V.responder(estado, texto); estado = s.estado; r = s.respuesta; }
