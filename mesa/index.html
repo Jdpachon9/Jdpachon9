@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa ejecutiva · Informe diario de inteligencia artificial para negocios</title>
+<meta name="description" content="Seis agentes de IA consultan fuentes especializadas todos los días y publican un informe ejecutivo de dos páginas sobre inteligencia artificial aplicada a los negocios. Se lee en línea y se descarga en PDF.">
+<meta name="author" content="Juan David Pachón Moya">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Mesa ejecutiva, informe diario de IA para negocios">
+<meta property="og:description" content="La edición de hoy, en dos páginas. Un proyecto de Juan David Pachón Moya.">
+<meta property="og:url" content="https://juandavidpachonmoya.com/mesa/">
+<meta property="og:image" content="https://jdpachon9.github.io/mesa-ejecutiva/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://juandavidpachonmoya.com/mesa/">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icono-180.png">
+<link rel="stylesheet" href="../estilos.css?v=20261228a">
+<link rel="stylesheet" href="mesa.css?v=20261228a">
+</head>
+<body class="hemeroteca">
+<a class="salto" href="#edicion">Ir a la edición</a>
+
+<header class="barra">
+  <div class="ancho">
+    <a class="barra__nombre" href="../"><img src="../img/jd-linea-claro.svg" width="298" height="38" alt="Juan David Pachón Moya"></a>
+    <a class="volver" href="../#proyectos">Proyectos</a>
+  </div>
+</header>
+
+<main>
+  <h1 class="oculto">Mesa ejecutiva, informe diario de inteligencia artificial para negocios</h1>
+  <div class="fechador">
+    <div class="ancho">
+      <div class="fechador__fecha">
+        <button type="button" id="antes" aria-label="Edición anterior" disabled><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></button>
+        <p id="fecha" aria-live="polite"><b>Edición de hoy</b></p>
+        <button type="button" id="despues" aria-label="Edición siguiente" disabled><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>
+      </div>
+      <div class="fechador__acciones">
+        <button class="boton" type="button" id="compartir">Compartir</button>
+        <a class="boton boton--tinta" id="pdf" href="https://jdpachon9.github.io/mesa-ejecutiva/">Descargar PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="edicion" id="edicion" aria-label="Edición">
+    <p class="edicion__espera" id="espera">Cargando la edición.</p>
+    <iframe id="hoja" title="Edición del día" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" scrolling="no" hidden></iframe>
+    <noscript><p class="edicion__espera"><a href="https://jdpachon9.github.io/mesa-ejecutiva/">Leer la edición más reciente</a></p></noscript>
+  </section>
+
+  <section class="archivo ancho" id="ediciones" hidden>
+    <h2>Todas las ediciones</h2>
+    <ul class="archivo__portadas" id="portadas"></ul>
+    <div id="meses"></div>
+  </section>
+</main>
+
+<footer class="firma">
+  <div class="ancho">
+    <p>La mesa ejecutiva es un proyecto de Juan David Pachón Moya, analista de datos y orquestador de agentes de IA.</p>
+    <a class="boton boton--claro" href="../">Conocer su trabajo</a>
+  </div>
+</footer>
+
+<script src="../diario.js?v=20261228a" defer></script>
+<script src="mesa.js?v=20261228a" defer></script>
+</body>
+</html>

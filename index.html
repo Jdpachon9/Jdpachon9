@@ -13,7 +13,7 @@
 <meta property="og:title" content="Juan David Pachón Moya">
 <meta property="og:description" content="Sus datos ya tienen la respuesta. Yo la encuentro y la pongo a trabajar con agentes de IA.">
 <meta property="og:url" content="https://juandavidpachonmoya.com/">
-<meta property="og:image" content="https://juandavidpachonmoya.com/img/compartir.jpg?v=20261227c">
+<meta property="og:image" content="https://juandavidpachonmoya.com/img/compartir.jpg?v=20261228a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fuentes/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=20261227c">
+<link rel="stylesheet" href="estilos.css?v=20261228a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Juan David Pachón Moya","url":"https://juandavidpachonmoya.com/","image":"https://juandavidpachonmoya.com/img/juan-david-pachon.jpg","jobTitle":"Analista de datos y orquestador de agentes de IA","alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Sergio Arboleda"},{"@type":"CollegeOrUniversity","name":"Universidad de América"},{"@type":"CollegeOrUniversity","name":"Corporación Unificada Nacional de Educación Superior"}],"knowsAbout":["Análisis de datos","SQL","Python","Power BI","Machine learning","Agentes de IA","Mejora de procesos","Emprendimiento"],"sameAs":["https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/","https://github.com/Jdpachon9"]}
 </script>
@@ -48,6 +48,7 @@
       <a href="#experiencia">Experiencia</a>
       <a href="#conocimientos">Conocimientos</a>
       <a href="#asesor">Asesoría</a>
+      <a href="mesa/">Informe diario</a>
       <a class="barra__externo" href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">LinkedIn<svg class="fl"><use href="#s-flecha"/></svg></a>
     </nav>
   </div>
@@ -255,25 +256,34 @@
         </div>
 
         <div class="panel" role="tabpanel" id="p-mesa" aria-labelledby="t-mesa">
-          <h3>Seis agentes consultan sus fuentes cada mañana y un editor entrega, antes de las seis, un informe ejecutivo de dos páginas.</h3>
+          <h3>Seis agentes consultan sus fuentes todos los días y un editor publica un informe ejecutivo de dos páginas.</h3>
           <figure class="figura mesa">
-            <p class="mesa__fecha" id="mesa-fecha">Informe del viernes 25 de diciembre de 2026</p>
+            <p class="mesa__fecha" id="mesa-fecha" aria-live="polite">Edición n.º 10, domingo 27 de diciembre de 2026</p>
             <div class="mesa__cuerpo">
+              <p class="mesa__indice">En esta edición</p>
               <ul id="mesa-areas"></ul>
               <div class="mesa__red" aria-hidden="true"><canvas id="mesa-red"></canvas></div>
-              <ol class="mesa__cierre">
-                <li><svg><use href="#s-ia"/></svg>Un agente editor selecciona las tres noticias del día</li>
-                <li><svg><use href="#s-regla"/></svg>Un programa verifica cada cifra frente a la noticia original</li>
-                <li><svg><use href="#s-persona"/></svg>El informe se envía por correo en PDF, con normas APA</li>
-              </ol>
+              <div class="diario">
+                <a class="diario__hoja" id="diario-hoja" href="mesa/"><img src="img/mesa-portada.webp" width="1020" height="1320" alt="Portada de la edición del domingo 27 de diciembre de 2026" loading="lazy"></a>
+                <div class="diario__acciones">
+                  <a class="boton boton--tinta" id="diario-leer" href="mesa/">Leer la edición</a>
+                  <a class="boton" id="diario-pdf" href="https://jdpachon9.github.io/mesa-ejecutiva/informes/2026-12-27.pdf" data-descarga="2026-12-27">Descargar PDF</a>
+                </div>
+                <div class="diario__dias" id="diario-dias" role="group" aria-label="Ediciones recientes" hidden></div>
+              </div>
             </div>
           </figure>
+          <ol class="mesa__cierre">
+            <li><svg><use href="#s-ia"/></svg>Un agente editor selecciona las tres noticias del día.</li>
+            <li><svg><use href="#s-regla"/></svg>Un programa verifica cada cifra frente a la noticia original.</li>
+            <li><svg><use href="#s-persona"/></svg>La edición se publica en esta página, con referencias en normas APA.</li>
+          </ol>
           <div class="panel__dos">
             <p>Es un sistema multiagente en operación. Cada agente cubre un área de la empresa y consulta medios especializados. Solo se publican noticias incluidas en la lista entregada al modelo; si una cifra no aparece en la fuente, la noticia se descarta.</p>
             <div>
               <p class="limite">Un modelo de IA redacta los titulares a partir de los medios citados en el informe.</p>
               <p class="usa">API de Gemini, Python, GitHub Actions</p>
-              <p class="enlaces"><a href="https://jdpachon9.github.io/mesa-ejecutiva/" target="_blank" rel="noopener">Leer el informe más reciente</a><a href="https://github.com/Jdpachon9/mesa-ejecutiva" target="_blank" rel="noopener">Ver el código</a></p>
+              <p class="enlaces"><a href="mesa/#ediciones">Todas las ediciones</a><a href="https://github.com/Jdpachon9/mesa-ejecutiva" target="_blank" rel="noopener">Ver el código</a></p>
             </div>
           </div>
         </div>
@@ -578,8 +588,8 @@
 <section class="asesor" id="asesor">
   <div class="ancho">
     <div class="encabezado">
-      <h2>Cuénteme su idea y hagamos las cuentas</h2>
-      <p>Dejé aquí una versión virtual de mí. Indíqueme qué ofrece o qué le gustaría ofrecer: calculo, señalo el riesgo principal y le propongo una prueba para las próximas dos semanas. La conversación permanece en su navegador.</p>
+      <h2>Cuénteme de su negocio y hagamos las cuentas</h2>
+      <p>Dejé aquí una versión virtual de mí. Si tiene un negocio o una idea, calculo, señalo el riesgo principal y le propongo una prueba para las próximas dos semanas. Si busca un profesional de datos, le cuento mi experiencia. La conversación permanece en su navegador.</p>
     </div>
     <div class="asesor__dos">
       <div class="chat" id="chat">
@@ -613,8 +623,6 @@
   </div>
 </section>
 
-<a class="flotante" id="flotante" href="#asesor"><img class="sello" src="img/juan-david-chat.webp" width="96" height="96" alt=""><span>Conversemos</span></a>
-
 </main>
 
 <!-- Contacto -->
@@ -630,6 +638,21 @@
         </div>
       </div>
     </div>
+    <!-- Una pregunta y un botón por asistente. De esta lista salen también los tres botones que acompañan la lectura -->
+    <ul class="lineas" id="lineas">
+      <li data-linea="juan">
+        <p>¿Busca un científico de datos o quiere mejorar su negocio?</p>
+        <a class="linea linea--juan" href="#asesor" data-saludo="Hola, Juan. Vengo de su página y quiero conversar."><img src="img/icono.svg" width="64" height="64" alt=""><span>Conversemos</span></a>
+      </li>
+      <li data-linea="lili">
+        <p>¿Va a comprar algo? Lili compara y le muestra las tres mejores opciones.</p>
+        <a class="linea linea--lili" href="https://pricex-2.streamlit.app/" target="_blank" rel="noopener" data-saludo="Hola, Lili. Quiero ayuda con una compra."><img src="img/lili-marca.png" width="144" height="144" alt=""><span>Hablar con Lili</span></a>
+      </li>
+      <li data-linea="mary">
+        <p>¿Es minero? Mary simula cuánto recibiría por su próxima venta.</p>
+        <a class="linea linea--mary" href="https://quilate.com.co/#mary" target="_blank" rel="noopener" data-saludo="Hola, Mary. Quiero saber cuánto recibiría por mi próxima venta."><img src="img/quilate-marca.svg" width="64" height="64" alt=""><span>Hablar con Mary</span></a>
+      </li>
+    </ul>
     <div class="contacto__cierre">
       <img class="contacto__logo" src="img/jd-logo-claro.svg" width="302" height="84" alt="Juan David Pachón Moya. Ingeniería, datos e IA" loading="lazy">
       <button class="pausa pausa--clara" type="button" data-pausa aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pausa__no" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="pausa__si" d="M2.5 .8 11 6l-8.5 5.2z"/></svg><span>Pausar animaciones</span></button>
@@ -638,14 +661,17 @@
 </footer>
 
 
-<script src="datos/quejas.js?v=20261227c" defer></script>
-<script src="datos/proyectos.js?v=20261227c" defer></script>
-<script src="datos/escritos.js?v=20261227c" defer></script>
-<script src="motor.js?v=20261227c" defer></script>
-<script src="sitio.js?v=20261227c" defer></script>
-<script src="escenas.js?v=20261227c" defer></script>
-<script src="asesor/conocimiento.js?v=20261227c" defer></script>
-<script src="asesor/cerebro.js?v=20261227c" defer></script>
-<script src="asesor/chat.js?v=20261227c" defer></script>
+<script src="datos/quejas.js?v=20261228a" defer></script>
+<script src="datos/proyectos.js?v=20261228a" defer></script>
+<script src="datos/escritos.js?v=20261228a" defer></script>
+<script src="motor.js?v=20261228a" defer></script>
+<script src="diario.js?v=20261228a" defer></script>
+<script src="datos/contacto.js?v=20261228a" defer></script>
+<script src="contacto.js?v=20261228a" defer></script>
+<script src="sitio.js?v=20261228a" defer></script>
+<script src="escenas.js?v=20261228a" defer></script>
+<script src="asesor/conocimiento.js?v=20261228a" defer></script>
+<script src="asesor/cerebro.js?v=20261228a" defer></script>
+<script src="asesor/chat.js?v=20261228a" defer></script>
 </body>
 </html>

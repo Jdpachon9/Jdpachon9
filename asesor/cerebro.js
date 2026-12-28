@@ -281,7 +281,7 @@
   const tipoDe = f => f.tipo ? K.TIPOS.find(t => t.id === f.tipo) : null;
   const tipoEn = t => K.TIPOS.find(x => x.re.test(t));
   const RE_IDEA = /^(hola |buenas |buenos dias |buenas tardes |juan )*(yo )?((quiero|quisiera|me gustaria|pienso|planeo|estoy pensando en|voy a|tengo pensado|tengo la idea de) (emprender (con|en)|montar|abrir|crear|lanzar|poner|iniciar|empezar|hacer|vender|fabricar|ofrecer|importar|producir)|tengo (un|una|mi) (negocio|tienda|empresa|emprendimiento|local|proyecto|taller|restaurante|marca|idea (de|para))|mi (idea|negocio|proyecto|emprendimiento) (es|consiste|se trata)|vendo|vendemos|fabrico|ofrezco|produzco|hago|importo|soy (duen|independiente|emprendedor))/;
-  const NO_IDEA = /(crear|abrir|hacer|montar|tener|registrar) (una |mi |la )?(empresa|sas|sociedad|plan de negocio|encuesta|pitch|presentacion|las cuentas|el diagnostico|un credito)\b(?! de)|vender (mas|online)\b|vender (por|en) (mercado|instagram|facebook|whatsapp|internet|linea|amazon|redes|tik)|otr[oa] (sede|sucursal|local|punto|tienda)|segund[oa] (local|sede)|no se (en )?que|una idea$/;
+  const NO_IDEA = /(crear|abrir|hacer|montar|tener|registrar) (una |mi |la )?(empresa|sas|sociedad|plan de negocio|encuesta|pitch|presentacion|las cuentas|el diagnostico|un credito)\b(?! de)|vender (mas|online)\b|vender (por|en) (mercado|instagram|facebook|whatsapp|internet|linea|amazon|redes|tik)|otr[oa] (sede|sucursal|local|punto|tienda)|segund[oa] (local|sede)|no se (en )?que|vend(o|emos) (muy |bastante )?(poco|menos)\b|una idea$/;
 
   /* ---------- Búsqueda en el conocimiento ---------- */
   const VACIAS = new Set('a al algo ante aqui asi aun con como cual cuales cuando cuanta cuanto cuantos de del desde donde el ella ellos en entre era es esa ese eso esta estan estar este esto estoy fue ha hace hacer hacia hay la las le les lo los mas me mi mis mucho muy necesito nada ni no nos o para pero poco por porque puede puedo que quien quiero se sea ser si sin sobre son su sus tambien te tengo tiene toda todo tu tus un una uno unos y ya yo debo deberia juan david gracias hola favor quisiera saber decir explica explicame ayuda ayudame mejor'.split(' '));
@@ -322,8 +322,8 @@
     if (j.irA) b.push({t: 'ir', x: j.irA[0], u: j.irA[1]}); if (j.enlace) b.push({t: 'ir', x: j.enlace[0], u: j.enlace[1]});
     return R('Sobre mí', b, ['Su experiencia en el sector financiero', 'Sus herramientas', 'Hablar con usted en persona', 'Evaluar mi idea']);
   }
-  const INICIO = ['Evaluar mi idea', 'Calcular mi rentabilidad', 'Pasos para crear una SAS', 'Opciones de financiación', 'Conocer su experiencia'];
-  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, en versión virtual. Evalúo emprendimientos con cifras: qué ofrece, a quién, a qué precio y cuántas ventas necesita para alcanzar el equilibrio.'}, {t: 'p', x: 'Cuénteme su idea en una frase, pregúnteme por mi experiencia o elija por dónde comenzar.'}], INICIO), inicio: true});
+  const INICIO = ['Mejorar mi negocio', 'Tengo una vacante', 'Evaluar mi idea', 'Calcular mi rentabilidad', 'Opciones de financiación'];
+  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, en versión virtual. Evalúo emprendimientos con cifras: qué ofrece, a quién, a qué precio y cuántas ventas necesita para alcanzar el equilibrio.'}, {t: 'p', x: 'Cuénteme de su negocio o de la vacante que quiere cubrir, o elija por dónde comenzar.'}], INICIO), inicio: true});
 
   /* Ofrece una ruta como respuesta a ciertos temas */
   const RE_RUTA = [
@@ -332,7 +332,7 @@
     ['peor', /peor (escenario|caso)|cuanto (puedo|podria) perder|riesgo (de|del) (un |una )?(falla|error|negocio)|calcular (el )?riesgo/],
     ['caja', /meses de caja|cuanto (tiempo )?(aguanto|me alcanza|me dura)|runway|se me acaba la plata/],
     ['capital', /cuant[oa] (dinero|plata|capital|inversion)? ?(necesito|se necesita|hay que tener|debo tener|requiero|cuesta|vale) ?(para )?(empezar|emprender|abrir|montar|arrancar|iniciar)|capital inicial|inversion inicial/],
-    ['cuentas', /hac(er|eme|emos) (las |mis )?cuentas|punto de equilibrio|cuant[oa]s? (ventas )?(debo|tengo que|necesito) vender|calcul\w+ (mi |el |la )?(margen|ganancia|utilidad|punto|rentabilidad)|(?:es|sera|seria) rentable|cuanto gano|cuant[oa]s? ventas|\bmargen\b/],
+    ['cuentas', /hac(er|eme|emos) (las |mis )?cuentas|punto de equilibrio|cuant[oa]s? (ventas )?(debo|tengo que|necesito) vender|calcul\w+ (mi |el |la )?(margen|ganancia|utilidad|punto|rentabilidad)|(?:es|sera|seria) rentable|cuanto gano|cuant[oa]s? ventas|\bmargen\b|no (me |nos )?(queda|deja|rinde) (el |la |nada de )?(dinero|plata|ganancia|utilidad|nada)|pierd\w+ (dinero|plata)|trabajo a perdida/],
     ['diagnostico', /evalu\w+|diagnostic|analiz\w+ (mi|la) (idea|negocio)|revis\w+ (mi|la) (idea|negocio)|que (opinas|piensas) de mi|es buena idea|consult(ar|a) (un|mi) (emprend|idea|negocio)/]
   ];
   const ENTRADA = {
@@ -405,7 +405,7 @@
 
   const RE_CRISIS = /suicid|matarme|quitarme la vida|no quiero (vivir|seguir viviendo)|acabar con mi vida|hacerme dano|morirme|ya no aguanto (mas )?(la vida|vivir)/;
   const RE_ILEGAL = /\bcocaina|marihuana ilegal|narco|lav(ar|o|amos) (dinero|activos|plata)|lavado de (dinero|activos)|piramide|esquema ponzi|captar dinero|evadir (impuestos|iva)|factur\w+ fals|contrabando|replicas?\b|imitacion|falsificad|rese.as falsas|seguidores falsos|comprar (rese.as|seguidores)|vender armas|estaf/;
-  const RE_JD = /(que|cual|cuanta) experiencia (tiene|tienes)|experiencia en (el sector|banca|bancos|datos|comercio)|\bjuan\b|\bpachon\b|quilate|tecompro|price ?x|\blili\b|(tu|su) (creador|autor)|quien (te|la) (hizo|creo)|(hablar|contactar|escribir)(le)? (con|a) (el|juan)|contratarl[oe]|hoja de vida|quien (eres|es usted)|(cuentame|hablame|cuenteme|hableme) (mas )?(de|sobre) (ti|usted)|(hablar|conversar|reunirme|contactar) con(tigo| usted)|conocer (su|tu) (experiencia|trayectoria|perfil)|(ha|has) (trabajado|estudiado|fundado)|que (estudio|estudiaste)\b|^(su|sus|tu|tus) (experiencia|herramienta|proyecto|formacion|estudio|habilidad)/;
+  const RE_JD = /(que|cual|cuanta) experiencia (tiene|tienes)|experiencia en (el sector|banca|bancos|datos|comercio)|\bjuan\b|\bpachon\b|quilate|tecompro|price ?x|\blili\b|(tu|su) (creador|autor)|quien (te|la) (hizo|creo)|(hablar|contactar|escribir)(le)? (con|a) (el|juan)|contratarl[oe]|hoja de vida|quien (eres|es usted)|(cuentame|hablame|cuenteme|hableme) (mas )?(de|sobre) (ti|usted)|(hablar|conversar|reunirme|contactar) con(tigo| usted)|conocer (su|tu) (experiencia|trayectoria|perfil)|(ha|has) (trabajado|estudiado|fundado)|que (estudio|estudiaste)\b|^(su|sus|tu|tus) (experiencia|herramienta|proyecto|formacion|estudio|habilidad)|\bvacante\b|reclutador|proceso de seleccion|(busc|necesit|requer|contrat)\w* (a )?(un |una |el |la )?(buen |buena )?(cientific|analista|profesional de datos|ingenier[oa] (industrial|de datos))|oferta (laboral|de trabajo|de empleo)|\best(a|as) disponible|disponibilidad (laboral|para trabajar)|(como|donde) (te|lo|le) (contact|escrib|llam|ubic)|(tiene|tienes|cual es (su|tu)|dame (su|tu)|(su|tu)) (numero|telefono|celular|correo|whats ?app)|\bmar[yi]\b|\bmery\b|mesa ejecutiva|informe (diario|del dia|de hoy)/;
   const ES_PREGUNTA = /^(que|como|cual|cuales|cuando|cuanto|cuanta|cuantos|cuantas|donde|por que|para que|quien|es |son |puedo|debo|deberia|tengo que|hay|se puede|sirve|conviene|me conviene|explica|dime|ayuda)\b/;
 
   /* ---------- Un turno de conversación ---------- */
@@ -449,9 +449,14 @@
     return listo(consultar(e, t, original, false));
   }
 
+  /* «Necesito ayuda con mi negocio»: antes de responder conviene saber qué le preocupa */
+  const RE_NEGOCIO = /^(hola |buen[oa]s (dias |tardes |noches )?|juan )*((yo )?(necesito|quiero|busco|quisiera|me gustaria|requiero) )?(una? )?(ayuda|asesoria|orientacion|consejos?|mejorar|ayudar|asesorar)( (con|para|en|de|a))?( (mejorar|crecer|organizar))? ?(mi|el|nuestro|nuestra|la) (negocio|empresa|emprendimiento|pyme)$|^mi (negocio|empresa|emprendimiento) (va|anda|esta) (muy )?(mal|regular|estancad[oa]|en crisis)$/;
+  const PREOCUPA = ['Vendo poco', 'Vendo, pero no queda dinero', 'La operación es lenta', 'Quiero automatizar tareas'];
+
   function consultar(e, t, original, corta) {
     const f = e.ficha, tc = enCifras(t);
     if (RE_JD.test(t)) return deJD(t);
+    if (!corta && RE_NEGOCIO.test(t)) return R('', [{t: 'p', x: 'Con gusto. ¿Qué le preocupa más hoy? A partir de su respuesta llegamos a una cifra y a un primer paso.'}], PREOCUPA);
     if (!corta) {
       if (/^(hola|buen[oa]s|buen dia|hey|que tal|saludos|holi)\b.{0,24}$/.test(t)) return saludo();
       if (/^(muchas |mil )?gracias|^(ok|listo|perfecto|genial|vale|entendido|super|excelente|de acuerdo)\b.{0,18}$/.test(t)) return R('', [{t: 'p', x: 'Con gusto. Si lo desea, continuamos con otra cifra u otra idea.'}], f.precio ? ['¿Conviene más ajustar el precio o vender más?', 'Preparar mi pitch', 'Hablar con usted en persona'] : INICIO);

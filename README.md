@@ -22,7 +22,13 @@ Las figuras se mueven solo mientras están a la vista. Hay un botón para pausar
 
 La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo en el que apliqué la herramienta.
 
-El informe de la [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) se lee en vivo. Si la página no responde, se muestra la última copia guardada, con su fecha.
+## El informe diario
+
+La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada día una edición de dos páginas, con forma de periódico. Su portada aparece en la pestaña del proyecto, y [juandavidpachonmoya.com/mesa](https://juandavidpachonmoya.com/mesa/) permite leerla completa, descargarla en PDF, compartirla y consultar las anteriores. El sitio lee las ediciones directamente del proyecto; si no responde, muestra la última portada guardada, con su fecha.
+
+## Tres líneas de contacto
+
+Juan, Lili y Mary acompañan la lectura con un botón cada uno, con el color y el logotipo de su marca, y una pregunta que invita a conversar. Las preguntas y los enlaces están en la lista `#lineas` de `index.html`. Cada botón abre el chat web de su asistente; al escribir un número en `datos/contacto.js`, los tres abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
 
 ## Juan, en versión virtual
 
@@ -42,6 +48,8 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | `index.html`, `estilos.css`, `sitio.js` | La página, su diseño y su comportamiento |
 | `motor.js` | El motor de las figuras: puntos, escenas continuas y cifras que avanzan |
 | `escenas.js` | La figura propia de cada sección |
+| `contacto.js`, `datos/contacto.js` | Los botones de Juan, Lili y Mary, y el número de WhatsApp |
+| `diario.js`, `mesa/` | La lectura y la descarga del informe diario, y el archivo de ediciones |
 | `asesor/conocimiento.js` | Los temas, los tipos de negocio y las fuentes |
 | `asesor/cerebro.js` | La comprensión del mensaje, los cálculos y las respuestas |
 | `asesor/chat.js` | La conversación en pantalla y la ficha |
@@ -49,7 +57,7 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | `alerta-insolvencia/` | Tablero e informe del proyecto de insolvencia |
 | `pruebas/asesor.js` | Mensajes de prueba con la respuesta esperada, y revisión del trato formal y de la primera persona |
 
-Los estilos y programas llevan un número de versión en `index.html` y `404.html` (`?v=`). Al modificarlos se cambia ese número, para que el navegador no conserve la copia anterior.
+Los estilos y programas llevan un número de versión en `index.html`, `mesa/index.html` y `404.html` (`?v=`). Al modificarlos se cambia ese número, para que el navegador no conserve la copia anterior.
 
 Las pruebas corren con `node pruebas/asesor.js`.
 

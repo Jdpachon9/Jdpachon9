@@ -52,18 +52,16 @@ window.PROYECTOS = {
     paso: .4, oeste: -79.1, norte: 12.55,
     filas: [[1,17,19],[2,17,19],[3,15,17],[4,13,16],[5,10,15],[6,9,15],[7,9,14],[8,9,15],[9,9,14],[10,8,15],[11,6,15],[12,6,16],[13,5,16],[14,5,16],[15,3,16],[16,4,17],[16,19,19],[16,21,21],[17,4,22],[18,5,23],[19,4,28],[20,5,28],[21,4,27],[22,5,28],[23,4,27],[24,4,28],[25,5,28],[26,5,29],[27,4,28],[28,4,28],[29,3,28],[30,2,29],[31,1,26],[32,1,23],[33,2,22],[34,4,24],[35,4,22],[36,9,22],[37,11,22],[38,12,23],[39,12,23],[40,14,24],[41,14,23],[42,15,23],[43,15,17],[43,21,23],[44,23,23],[45,22,22],[46,22,23],[47,21,22]]
   },
-  /* mesa-ejecutiva: copia del informe del 25 de diciembre de 2026. La página intenta leer el más reciente. */
   /* Volumen de la voz en la entrevista: un valor de 1 a 9 por cada medio segundo del audio */
   voz: "675658996377861971169985767589885786819677757787865967757346989858767989488368665111898167799599868556699897898976599866887857117997876718978177667871887718826887898168289387876628867948781259887648976389778684788989778999863788916998712798775989628877886988778318787869878976719878678798788317968898765479798888877889866971351799696876789118886676678188747688618897877737897868871179786847995858877783887799988877788778776987875861898718817599779876812789998775988881998868551999667851111",
-  mesa: {
-    fecha: "viernes 25 de diciembre de 2026",
-    areas: [
-      ["Tecnología y producto", "Rabbit actualiza su dispositivo R1 con el sistema operativo OS3.", 1],
-      ["Marketing y ventas", "Amazon se asocia con la plataforma de agentes de inteligencia artificial Instinct.", 1],
-      ["Monetización", "Las empresas B2B en hipercrecimiento destinan entre 17% y 23% de sus ingresos a ventas y marketing."],
-      ["Rentabilidad y finanzas", "Avances de eficiencia en modelos compactos y riesgos en agentes autónomos."],
-      ["Procesos y operaciones", "La adopción de inteligencia artificial en la automatización de procesos de back office.", 1],
-      ["Gobernanza y riesgo", "Aumento de reclamaciones judiciales generadas por inteligencia artificial en tribunales del Reino Unido."]
-    ]
-  }
+  /* mesa-ejecutiva: copia de la edición del 27 de diciembre de 2026, con la misma forma de ediciones.json.
+     La página muestra las más recientes en cuanto las recibe. */
+  mesa: {"fecha": "2026-12-27", "numero": 10, "principal": "Cloudflare alcanza los US$ 675K por empleado tras reestructuración con IA", "portada": "img/mesa-portada.webp", "areas": [
+    ["Tecnología y producto", "", 0],
+    ["Marketing y ventas", "", 0],
+    ["Monetización", "Cloudflare alcanza los US$ 675K por empleado tras reestructuración con IA", 1],
+    ["Rentabilidad y finanzas", "Inversión en infraestructura de IA superará el billón de dólares en 2027", 1],
+    ["Procesos y operaciones", "Los modelos de mundo impulsan la robótica y superan los límites del hardware", 1],
+    ["Gobernanza y riesgo", "", 0]
+  ]}
 };

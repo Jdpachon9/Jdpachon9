@@ -247,14 +247,15 @@
     const escena = new Escena(c, {
       reposo: 1.4,
       preparar(w, h) {
-        const lado = w < 220, meta = lugar($('.mesa__cierre li svg'), c);
-        return {de: $$('#mesa-areas li').map((li, i, todas) => { const q = lugar(li, c); return {...(lado ? {x: 0, y: q.y + q.h / 2} : {x: (i + .5) * w / todas.length, y: 0}), vacia: li.classList.contains('vacia'), elegida: li.classList.contains('elegida')}; }), a: lado ? {x: w, y: Math.min(h - 6, Math.max(6, meta.y + 7))} : {x: w / 2, y: h}, lado};
+        const lado = w < 220, hoja = lugar($('#diario-hoja'), c);
+        return {de: $$('#mesa-areas li').map((li, i, todas) => { const q = lugar(li, c); return {...(lado ? {x: 0, y: q.y + q.h / 2} : {x: (i + .5) * w / todas.length, y: 5}), vacia: li.classList.contains('vacia'), elegida: li.classList.contains('elegida')}; }), a: lado ? {x: w, y: Math.min(h - 6, hoja.y + hoja.h * .4)} : {x: w / 2, y: h}, lado};
       },
       pintar(g, t, w, h, m) {
         const por = (a, b, u) => { if (m.lado) return curva(a, b, u); const p = curva({x: a.y, y: a.x}, {x: b.y, y: b.x}, u); return {x: p.y, y: p.x}; };
         g.lineWidth = 1.2; g.strokeStyle = rgb(COLOR.falsa);
         m.de.forEach(a => { g.beginPath(); for (let u = 0; u <= 1.001; u += .05) { const p = por(a, m.a, u); if (u) g.lineTo(p.x, p.y); else g.moveTo(p.x, p.y); } g.stroke(); });
         /* Cada área envía sus noticias; las que eligió el editor van destacadas y un área sin novedades no envía */
+        if (!m.lado) m.de.forEach(a => { g.fillStyle = rgb(a.elegida ? COLOR.laca : a.vacia ? COLOR.falsa : COLOR.dato); punto(g, a.x, a.y, 5); });
         m.de.forEach((a, i) => a.vacia || [0, .5].forEach((j, n) => {
           const u = (t * .3 + i * .19 + j) % 1, p = por(a, m.a, u), fuerte = !n && a.elegida;
           g.fillStyle = rgb(fuerte ? COLOR.laca : COLOR.dato, Math.min(1, u * 8, (1 - u) * 8)); punto(g, p.x, p.y, fuerte ? 5 : 3.6);

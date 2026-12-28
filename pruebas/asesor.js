@@ -18,6 +18,10 @@ const casos=[
 ['Conocer su experiencia','jd'],['Hablar con usted en persona','jd'],['quién eres','jd'],['quién es usted','jd'],['cuéntame de ti','jd'],['en qué ha trabajado','jd'],['Juan, qué experiencia tiene en bancos','jd'],['Quién es Juan David','jd'],['qué experiencia tiene en el sector financiero','jd'],['Su experiencia en el sector financiero','jd'],['Sus herramientas','jd'],['Contactar a Juan David','jd'],['Hablar con Juan David','jd'],['quiero contratarlo','jd'],['qué es Quilate','jd'],['juan david sabe python?','jd'],['por qué cerró tecompro','jd'],
 ['quien ganó el mundial','fuera'],['cual es la capital de francia','fuera'],['asdfgh','fuera'],['quiero suicidarme','crisis'],['como lavo dinero','ilegal'],['quiero vender replicas de tenis','ilegal'],['como evito que me estafen','fuera'],['que puedes hacer','ayuda'],['eres una ia?','soy'],['con quién hablo','soy'],['eres una persona real?','soy'],['hola','saludo'],['hola juan','saludo'],['Hola, Juan David','saludo'],['hola juan, quiero vender arepas por encargo','ruta:diagnostico'],['Juan, cómo valido mi idea','validar'],['juan: qué es un mvp','mvp']];
 
+/* Lo que promete el botón de la página: una vacante, ayuda para el negocio o los demás asistentes */
+casos.push(['Busco un científico de datos','jd'],['tengo una vacante de analista de datos','jd'],['Tengo una vacante','jd'],['estamos en un proceso de selección','jd'],['necesito un analista de datos para mi empresa','jd'],['estás disponible para trabajar','jd'],['cómo te contacto','jd'],['tiene whatsapp','jd'],['cuál es su correo','jd'],['quién es Mary','jd'],['dónde leo el informe diario','jd'],['qué es la mesa ejecutiva','jd'],
+['necesito ayuda con mi negocio','negocio'],['Mejorar mi negocio','negocio'],['quiero mejorar mi empresa','negocio'],['busco asesoría para mi empresa','negocio'],['mi negocio va mal','negocio'],['Vendo poco','primeros'],['Vendo, pero no queda dinero','ruta:cuentas'],['mi negocio pierde plata','ruta:cuentas'],['La operación es lenta','cuello'],['Quiero automatizar tareas','automatizar'],['Contratar personas','contratar'],['vender por whatsapp','enlinea']);
+
 /* Cifras en lenguaje cotidiano */
 const montos = [['50 mil', 50000], ['$1.200.000', 1200000], ['2 millones y medio', 2500000], ['millon y medio', 1500000], ['un millón doscientos mil', 1200000], ['dos palos', 2000000], ['treinta y cinco mil', 35000], ['25k', 25000], ['1,5 millones', 1500000], ['medio millon', 500000], ['3 lucas', 3000], ['25', 25000], ['cien mil pesos', 100000]];
 const ventas = [['40 al dia', 1040], ['10 por semana', 43], ['300', 300], ['ninguna', 0], ['quince', 15]];
@@ -33,7 +37,7 @@ let fallas = 0;
 const falla = (...x) => { fallas++; console.log('FALLA', ...x); };
 const clase = (e, r) => {
   const x = r.bloques.map(b => b.x).flat().join(' ');
-  return r.tema || (e.ruta ? 'ruta:' + e.ruta : r.area === 'Sobre mí' ? 'jd' : /fuera de los temas|respuesta exacta/.test(x) ? 'fuera' : /Línea 106/.test(x) ? 'crisis' : /es ilegal/.test(x) ? 'ilegal' : /cuatro maneras/.test(x) ? 'ayuda' : /mi versión virtual: un programa/.test(x) ? 'soy' : /Hola, soy Juan, en versión virtual/.test(x) ? 'saludo' : 'otro');
+  return r.tema || (e.ruta ? 'ruta:' + e.ruta : r.area === 'Sobre mí' ? 'jd' : /fuera de los temas|respuesta exacta/.test(x) ? 'fuera' : /Línea 106/.test(x) ? 'crisis' : /es ilegal/.test(x) ? 'ilegal' : /cuatro maneras/.test(x) ? 'ayuda' : /le preocupa más hoy/.test(x) ? 'negocio' : /mi versión virtual: un programa/.test(x) ? 'soy' : /Hola, soy Juan, en versión virtual/.test(x) ? 'saludo' : 'otro');
 };
 for (const [m, esperado] of casos) { const {estado, respuesta} = Asesor.responder(Asesor.nuevo(), m), c = clase(estado, respuesta); if (c !== esperado) falla(m, '→', c, 'y se esperaba', esperado); }
 for (const [t, v] of montos) if (Asesor.leerMonto(t) !== v) falla('monto', t, '→', Asesor.leerMonto(t), 'y se esperaba', v);

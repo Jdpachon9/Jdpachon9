@@ -4,7 +4,7 @@
   'use strict';
   const {$, $$, quieto, miles, decimal, mezcla, azar, bloque, COLOR, rgb, Puntos, rejilla, alCambiarAncho, elegir, alVer, contar, pausar, pausada} = window.Motor;
 
-  /* ---------- Menú, sección activa y botón flotante ---------- */
+  /* ---------- Menú y sección activa ---------- */
   bloque('menú', () => {
     const nav = $('#menu'), boton = $('.barra__menu');
     const abrir = si => { nav.classList.toggle('abierto', si); boton.setAttribute('aria-expanded', si); boton.textContent = si ? 'Cerrar' : 'Menú'; };
@@ -14,12 +14,6 @@
     const enlaces = new Map($$('a[href^="#"]', nav).map(a => [a.hash.slice(1), a]));
     const ob = new IntersectionObserver(es => es.forEach(e => enlaces.get(e.target.id)?.classList.toggle('activa', e.isIntersecting)), {rootMargin: '-45% 0px -50% 0px'});
     enlaces.forEach((_, id) => { const s = document.getElementById(id); if (s) ob.observe(s); });
-    const vistos = new Set();
-    const of = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); $('#flotante').classList.toggle('fuera', vistos.size > 0); });
-    [$('#inicio'), $('#asesor'), $('#contacto')].forEach(s => of.observe(s));
-    /* En el celular, el botón se reduce a la foto al bajar y recupera el texto al subir. */
-    let previo = scrollY;
-    addEventListener('scroll', () => { if (Math.abs(scrollY - previo) < 24) return; $('#flotante').classList.toggle('breve', scrollY > previo && scrollY > innerHeight * 1.4); previo = scrollY; }, {passive: true});
   });
 
   /* ---------- Portada: 300 quejas ---------- */
@@ -266,37 +260,40 @@
     elegir($('#lili-version'), v => ver(+v)); alVer(caja, () => ver(2, 1100));
   });
 
-  /* ---------- Mesa ejecutiva: el informe más reciente, o la copia guardada ---------- */
+  /* ---------- Mesa ejecutiva: el periódico del día y las ediciones recientes ---------- */
   bloque('mesa', () => {
-    const lista = $('#mesa-areas'), fecha = $('#mesa-fecha');
-    const poner = ({fecha: f, areas}) => {
-      fecha.textContent = `Informe del ${f}`;
-      lista.replaceChildren(...areas.map(([area, titular, elegida]) => {
+    const D = window.Diario, lista = $('#mesa-areas'), hoja = $('#diario-hoja'), foto = $('img', hoja), dias = $('#diario-dias'), pdf = $('#diario-pdf');
+    let ediciones = [], pedida = '';
+    async function poner(e, propia) {
+      const f = D.fecha(e.fecha); pedida = e.fecha;
+      /* La portada nueva se carga antes de pasar la hoja */
+      const imagen = new Image(); imagen.src = propia ? e.portada : D.BASE + e.portada; try { await imagen.decode(); } catch (x) { if (!propia) return; }
+      if (pedida !== e.fecha) return;
+      foto.src = imagen.src; foto.alt = `Portada de la edición del ${f.larga}: ${e.principal}`;
+      $('#mesa-fecha').textContent = `Edición n.º ${e.numero}, ${f.larga}`;
+      hoja.href = $('#diario-leer').href = `mesa/#${e.fecha}`; pdf.href = D.pdf(e.fecha); pdf.dataset.descarga = e.fecha;
+      lista.replaceChildren(...e.areas.map(([area, titular, elegida]) => {
         const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
         li.classList.toggle('elegida', !!elegida); li.classList.toggle('vacia', !titular);
         li.innerHTML = '<svg aria-hidden="true"><use href="#s-ia"/></svg>'; b.textContent = area; s.textContent = titular || 'Sin novedades relevantes en la fecha.'; li.append(b, s); return li;
       }));
+      $$('button', dias).forEach(b => b.setAttribute('aria-pressed', b.value === e.fecha));
       document.dispatchEvent(new Event('mesa'));
-    };
-    poner(window.PROYECTOS.mesa);
-    /* Las noticias del día que eligió el editor se reconocen por su cita: aparece en el resumen y en el área de origen */
-    const citas = t => t.match(/\([^()]*,\s*\d{4}[a-z]?\)/g) || [];
-    const leer = async url => {
-      const r = await fetch(url, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status);
-      const d = new DOMParser().parseFromString(await r.text(), 'text/html');
-      const f = ($('h1 + p', d)?.textContent || '').split('·').pop().trim();
-      const delDia = citas($('h2 + ul', d)?.textContent || '');
-      const areas = $$('h3', d).slice(0, 6).map(h => {
-        const p = h.nextElementSibling, titular = p?.querySelector('strong')?.textContent.trim() || '';
-        return [h.textContent.trim(), titular, !!titular && citas(p.textContent).some(c => delDia.includes(c))];
-      });
-      if (!/\d{4}$/.test(f) || areas.length < 6 || !areas.some(a => a[1])) throw new Error('formato');
-      return {fecha: f, areas};
-    };
+    }
+    poner(window.PROYECTOS.mesa, true);
+    dias.addEventListener('click', e => {
+      const b = e.target.closest('button'), x = b && ediciones.find(y => y.fecha === b.value); if (!x || x.fecha === pedida) return;
+      hoja.classList.remove('pasa'); lista.classList.remove('visto'); poner(x).then(() => { void hoja.offsetWidth; hoja.classList.add('pasa'); lista.classList.add('visto'); });
+    });
     const traer = async () => {
-      for (const u of ['https://jdpachon9.github.io/mesa-ejecutiva/', '/mesa-ejecutiva/']) {
-        try { poner(await leer(u)); return; } catch (e) { /* queda la copia guardada */ }
-      }
+      try { ediciones = (await D.recientes()).slice(0, 6); } catch (e) { return; /* queda la copia guardada */ }
+      if (!ediciones.length) return;
+      dias.hidden = false;
+      dias.replaceChildren(...ediciones.map(x => {
+        const f = D.fecha(x.fecha), b = document.createElement('button'), s = document.createElement('small');
+        b.type = 'button'; b.value = x.fecha; s.textContent = f.semana.slice(0, 3); b.append(s, String(f.dia)); b.setAttribute('aria-label', `Edición del ${f.larga}`); return b;
+      }));
+      poner(ediciones[0]);
     };
     if (location.protocol.startsWith('http')) new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); traer(); } }, {rootMargin: '600px'}).observe($('#proyectos'));
   });
