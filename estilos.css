@@ -541,9 +541,8 @@ html:not(.con-js) .pausa, html:not(.con-js) #busca-otra { display: none; }
 .contacto__logo { width: auto; height: 84px; }
 .flotante { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px 9px 10px; background: var(--fondo); color: #fff; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 10px 28px color-mix(in srgb, var(--hondo) 28%, transparent); transition: opacity .2s, transform .2s, background-color .2s; }
 .flotante:hover { background: var(--dato); }
-.flotante span { font-size: .9375rem; line-height: 1.25; color: var(--claro); }
-.flotante b { display: block; font: 500 1.1875rem/1.2 var(--titulo); color: #fff; }
-@media (max-width: 799px) { .flotante { gap: 10px; padding: 7px 16px 7px 7px; } .flotante .sello { width: 38px; height: 38px; } .flotante span { font-size: .8438rem; line-height: 1.2; white-space: nowrap; } .flotante b { font-size: 1.0625rem; }
+.flotante span { font: 500 1.25rem/1.2 var(--titulo); }
+@media (max-width: 799px) { .flotante { gap: 10px; padding: 7px 16px 7px 7px; } .flotante .sello { width: 38px; height: 38px; } .flotante span { font-size: 1.125rem; white-space: nowrap; }
   .flotante span { max-width: 11rem; overflow: hidden; transition: max-width .32s ease, opacity .2s; }
   .flotante.breve { gap: 0; padding: 6px; border-radius: 50%; } .flotante.breve .sello { width: 46px; height: 46px; }
   .flotante.breve span { max-width: 0; opacity: 0; }
