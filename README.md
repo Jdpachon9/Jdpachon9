@@ -28,10 +28,6 @@ La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo e
 
 La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada día una edición de hasta tres páginas, con forma de periódico. Su portada aparece en la invitación del comienzo y en la pestaña del proyecto, y [juandavidpachonmoya.com/mesa](https://juandavidpachonmoya.com/mesa/) permite leerla completa, descargarla en PDF, compartirla y consultar las anteriores. El sitio lee las ediciones directamente del proyecto; si no responde, muestra la última portada guardada, con su fecha.
 
-## La hoja de vida
-
-[juandavidpachonmoya.com/hoja-de-vida](https://juandavidpachonmoya.com/hoja-de-vida/) se lee en línea y es también el original del PDF. Para actualizarlo se cambia `hoja-de-vida/index.html` y se imprime la página con Chrome en tamaño carta, sin encabezados del navegador.
-
 ## En el celular
 
 La página tiene un diseño propio para pantallas de menos de 800 puntos: los proyectos son una lista de resultados que se abren en su lugar, lo que hago se recorre deslizando tarjetas y la barra se retira al bajar. Los estilos están reunidos al final de `estilos.css`, en la sección «Celular».
@@ -56,7 +52,6 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | Ruta | Contenido |
 |---|---|
 | `index.html`, `estilos.css`, `sitio.js` | La página, su diseño y su comportamiento |
-| `hoja-de-vida/` | La hoja de vida en línea y en PDF |
 | `motor.js` | El motor de las figuras: puntos, escenas y cifras que avanzan |
 | `escenas.js` | La figura propia de cada sección |
 | `contacto.js`, `datos/contacto.js` | El botón «Conversemos», su panel y el número de WhatsApp |
