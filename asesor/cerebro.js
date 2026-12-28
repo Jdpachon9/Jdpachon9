@@ -322,8 +322,8 @@
     if (j.irA) b.push({t: 'ir', x: j.irA[0], u: j.irA[1]}); if (j.enlace) b.push({t: 'ir', x: j.enlace[0], u: j.enlace[1]});
     return R('Sobre mí', b, ['Su experiencia en el sector financiero', 'Sus herramientas', 'Hablar con usted en persona', 'Evaluar mi idea']);
   }
-  const INICIO = ['Mejorar mi negocio', 'Tengo una vacante', 'Evaluar mi idea', 'Calcular mi rentabilidad', 'Opciones de financiación'];
-  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, en versión virtual. Evalúo emprendimientos con cifras: qué ofrece, a quién, a qué precio y cuántas ventas necesita para alcanzar el equilibrio.'}, {t: 'p', x: 'Cuénteme de su negocio o de la vacante que quiere cubrir, o elija por dónde comenzar.'}], INICIO), inicio: true});
+  const INICIO = ['Tengo una vacante', 'Ver un ejemplo de análisis', 'Mejorar mi negocio', 'Evaluar mi idea', 'Calcular mi rentabilidad'];
+  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, en versión virtual. Puedo contarle mi experiencia o mostrarle cómo evalúo un negocio: cuántas ventas necesita, cuál es su mayor riesgo y qué probar primero.'}, {t: 'p', x: 'Elija por dónde comenzar o escríbame su pregunta.'}], INICIO), inicio: true});
 
   /* Ofrece una ruta como respuesta a ciertos temas */
   const RE_RUTA = [
@@ -405,7 +405,7 @@
 
   const RE_CRISIS = /suicid|matarme|quitarme la vida|no quiero (vivir|seguir viviendo)|acabar con mi vida|hacerme dano|morirme|ya no aguanto (mas )?(la vida|vivir)/;
   const RE_ILEGAL = /\bcocaina|marihuana ilegal|narco|lav(ar|o|amos) (dinero|activos|plata)|lavado de (dinero|activos)|piramide|esquema ponzi|captar dinero|evadir (impuestos|iva)|factur\w+ fals|contrabando|replicas?\b|imitacion|falsificad|rese.as falsas|seguidores falsos|comprar (rese.as|seguidores)|vender armas|estaf/;
-  const RE_JD = /(que|cual|cuanta) experiencia (tiene|tienes)|experiencia en (el sector|banca|bancos|datos|comercio)|\bjuan\b|\bpachon\b|quilate|tecompro|price ?x|\blili\b|(tu|su) (creador|autor)|quien (te|la) (hizo|creo)|(hablar|contactar|escribir)(le)? (con|a) (el|juan)|contratarl[oe]|hoja de vida|quien (eres|es usted)|(cuentame|hablame|cuenteme|hableme) (mas )?(de|sobre) (ti|usted)|(hablar|conversar|reunirme|contactar) con(tigo| usted)|conocer (su|tu) (experiencia|trayectoria|perfil)|(ha|has) (trabajado|estudiado|fundado)|que (estudio|estudiaste)\b|^(su|sus|tu|tus) (experiencia|herramienta|proyecto|formacion|estudio|habilidad)|\bvacante\b|reclutador|proceso de seleccion|(busc|necesit|requer|contrat)\w* (a )?(un |una |el |la )?(buen |buena )?(cientific|analista|profesional de datos|ingenier[oa] (industrial|de datos))|oferta (laboral|de trabajo|de empleo)|\best(a|as) disponible|disponibilidad (laboral|para trabajar)|(como|donde) (te|lo|le) (contact|escrib|llam|ubic)|(tiene|tienes|cual es (su|tu)|dame (su|tu)|(su|tu)) (numero|telefono|celular|correo|whats ?app)|\bmar[yi]\b|\bmery\b|mesa ejecutiva|informe (diario|del dia|de hoy)/;
+  const RE_JD = /(que|cual|cuanta) experiencia (tiene|tienes)|experiencia en (el sector|banca|bancos|datos|comercio)|\bjuan\b|\bpachon\b|quilate|tecompro|price ?x|\blili\b|(tu|su) (creador|autor)|quien (te|la) (hizo|creo)|(hablar|contactar|escribir)(le)? (con|a) (el|juan)|contratarl[oe]|hoja de vida|\bcv\b|quien (eres|es usted)|(cuentame|hablame|cuenteme|hableme) (mas )?(de|sobre) (ti|usted)|(hablar|conversar|reunirme|contactar) con(tigo| usted)|conocer (su|tu) (experiencia|trayectoria|perfil)|(ha|has) (trabajado|estudiado|fundado)|que (estudio|estudiaste)\b|^(su|sus|tu|tus) (experiencia|herramienta|proyecto|formacion|estudio|habilidad)|\bvacante\b|reclutador|proceso de seleccion|(busc|necesit|requer|contrat)\w* (a )?(un |una |el |la )?(buen |buena )?(cientific|analista|profesional de datos|ingenier[oa] (industrial|de datos))|oferta (laboral|de trabajo|de empleo)|\best(a|as) disponible|disponibilidad (laboral|para trabajar)|(como|donde) (te|lo|le) (contact|escrib|llam|ubic)|(tiene|tienes|cual es (su|tu)|dame (su|tu)|(su|tu)) (numero|telefono|celular|correo|whats ?app)|\bmar[yi]\b|\bmery\b|mesa ejecutiva|informe (diario|del dia|de hoy)/;
   const ES_PREGUNTA = /^(que|como|cual|cuales|cuando|cuanto|cuanta|cuantos|cuantas|donde|por que|para que|quien|es |son |puedo|debo|deberia|tengo que|hay|se puede|sirve|conviene|me conviene|explica|dime|ayuda)\b/;
 
   /* ---------- Un turno de conversación ---------- */
@@ -420,6 +420,12 @@
     if (RE_ILEGAL.test(t) && !/evit|preven|como (se )?(sabe|reconozco)|denunci|me estafaron|protege/.test(t)) return listo(R('', [{t: 'p', x: 'No me es posible orientar esa actividad, porque es ilegal o puede perjudicar a otras personas. Si desea participar en el mismo mercado dentro del marco legal, con gusto lo revisamos con cifras.'}], ['Evaluar mi idea', 'Obligaciones con el consumidor', 'Impuestos al empezar']));
     if (/^(empezar de nuevo|nueva consulta|reiniciar|borrar( todo)?|comenzar de nuevo|otra idea|evaluar otra idea)$/.test(t)) { const n = nuevo(); return {estado: n, respuesta: saludo()}; }
     if (/^(usar esta cifra|usar (este|ese) (precio|valor)|aplicalo|dejalo asi)$/.test(t) && e.propuesta) { f[e.propuesta.campo] = e.propuesta.v; e.propuesta = null; return listo(finCuentas(e)); }
+
+    if (/^ver un ejemplo/.test(t)) {
+      const n = nuevo(), x = n.ficha = {...K.EJEMPLO}, r = finCuentas(n);
+      const antes = [{t: 'p', x: `Tomemos un caso ficticio: un negocio de ${x.idea.toLowerCase()}. Cobra ${pesos(x.precio)}, cada almuerzo le cuesta ${pesos(x.costo)}, paga ${pesos(x.fijos)} de gastos fijos al mes y vende ${x.ventas}.`}];
+      return {estado: n, respuesta: {...r, bloques: [...antes, ...r.bloques, {t: 'p', x: 'Lo siguiente es saber qué cifra conviene mover primero. Puede preguntármelo o cambiar los valores en la ficha.'}]}};
+    }
 
     /* Respuesta a una pregunta pendiente */
     if (e.espera && e.ruta) {

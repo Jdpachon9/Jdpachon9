@@ -54,14 +54,14 @@ window.PROYECTOS = {
   },
   /* Volumen de la voz en la entrevista: un valor de 1 a 9 por cada medio segundo del audio */
   voz: "675658996377861971169985767589885786819677757787865967757346989858767989488368665111898167799599868556699897898976599866887857117997876718978177667871887718826887898168289387876628867948781259887648976389778684788989778999863788916998712798775989628877886988778318787869878976719878678798788317968898765479798888877889866971351799696876789118886676678188747688618897877737897868871179786847995858877783887799988877788778776987875861898718817599779876812789998775988881998868551999667851111",
-  /* mesa-ejecutiva: copia de la edición del 27 de diciembre de 2026, con la misma forma de ediciones.json.
+  /* mesa-ejecutiva: copia de la edición del 28 de diciembre de 2026, con la misma forma de ediciones.json.
      La página muestra las más recientes en cuanto las recibe. */
-  mesa: {"fecha": "2026-12-27", "numero": 10, "principal": "Cloudflare alcanza los US$ 675K por empleado tras reestructuración con IA", "portada": "img/mesa-portada.webp", "areas": [
+  mesa: {"fecha": "2026-12-28", "numero": 11, "principal": "Amazon evalúa alianzas con Meta y OpenAI para agentes de compras", "portada": "img/mesa-portada.webp", "areas": [
+    ["Sector financiero", "Amazon evalúa alianzas con Meta y OpenAI para agentes de compras", 1],
+    ["Industria y operaciones", "Mythic lanzará en 2027 un chip analógico para modelos grandes", 0],
+    ["Logística y cadena de suministro", "Perry Ellis centraliza cumplimiento de proveedores con inteligencia artificial", 1],
+    ["Mercadeo y ventas", "Medios y tecnológicas multiplican acuerdos de licencias para inteligencia artificial", 0],
     ["Tecnología y producto", "", 0],
-    ["Marketing y ventas", "", 0],
-    ["Monetización", "Cloudflare alcanza los US$ 675K por empleado tras reestructuración con IA", 1],
-    ["Rentabilidad y finanzas", "Inversión en infraestructura de IA superará el billón de dólares en 2027", 1],
-    ["Procesos y operaciones", "Los modelos de mundo impulsan la robótica y superan los límites del hardware", 1],
-    ["Gobernanza y riesgo", "", 0]
+    ["Estrategia y riesgo", "Piratas informáticos usan inteligencia artificial contra firmas de pagos en China", 1]
   ]}
 };

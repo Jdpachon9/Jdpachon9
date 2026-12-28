@@ -2,7 +2,7 @@
 
 # Sitio personal de Juan David Pachón Moya
 
-Mi trayectoria profesional en una página: proyectos de datos y agentes de IA, emprendimientos, experiencia y una versión virtual de mí que evalúa emprendimientos con cifras. Es un sitio estático, sin librerías ni servidor.
+La extensión de mi hoja de vida: proyectos de datos y agentes de IA, experiencia, emprendimientos y una demostración de cómo evalúo un negocio con cifras. Es un sitio estático, sin librerías ni servidor.
 
 [Ver el sitio](https://juandavidpachonmoya.com/)
 
@@ -18,21 +18,31 @@ La misma idea recorre las demás secciones, siempre con las cifras de cada proye
 - **Mesa ejecutiva, Lili, Tecompro.co y consultoría.** El recorrido de las noticias, la búsqueda que pasa de 40 publicaciones a 3, los clientes y sus puntos de venta, y una línea de producción antes y después del corte por capas.
 - **Entrevista.** La portada dibuja el volumen real de la voz a lo largo de los cuatro minutos.
 
-Las figuras se mueven solo mientras están a la vista. Hay un botón para pausarlas y, si el equipo tiene activa la opción de reducir movimiento, aparecen en su estado final.
+Cada figura cuenta su historia una vez, mientras está a la vista, y después queda quieta. Hay un botón para pausarlas y, si el equipo tiene activa la opción de reducir movimiento, aparecen en su estado final.
+
+Cada proyecto se lee en menos de un minuto: el resultado, el problema, la decisión que tomé y lo que demuestra, con una etiqueta que indica si los datos son reales, públicos o simulados. El método completo está plegado en «Cómo lo hice».
 
 La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo en el que apliqué la herramienta.
 
 ## El informe diario
 
-La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada día una edición de dos páginas, con forma de periódico. Su portada aparece en la pestaña del proyecto, y [juandavidpachonmoya.com/mesa](https://juandavidpachonmoya.com/mesa/) permite leerla completa, descargarla en PDF, compartirla y consultar las anteriores. El sitio lee las ediciones directamente del proyecto; si no responde, muestra la última portada guardada, con su fecha.
+La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada día una edición de hasta tres páginas, con forma de periódico. Su portada aparece en la invitación del comienzo y en la pestaña del proyecto, y [juandavidpachonmoya.com/mesa](https://juandavidpachonmoya.com/mesa/) permite leerla completa, descargarla en PDF, compartirla y consultar las anteriores. El sitio lee las ediciones directamente del proyecto; si no responde, muestra la última portada guardada, con su fecha.
 
-## Tres líneas de contacto
+## La hoja de vida
 
-Juan, Lili y Mary acompañan la lectura con un botón cada uno, con el color y el logotipo de su marca, y una pregunta que invita a conversar. Las preguntas y los enlaces están en la lista `#lineas` de `index.html`. Cada botón abre el chat web de su asistente; al escribir un número en `datos/contacto.js`, los tres abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
+[juandavidpachonmoya.com/hoja-de-vida](https://juandavidpachonmoya.com/hoja-de-vida/) se lee en línea y es también el original del PDF. Para actualizarlo se cambia `hoja-de-vida/index.html` y se imprime la página con Chrome en tamaño carta, sin encabezados del navegador.
+
+## En el celular
+
+La página tiene un diseño propio para pantallas de menos de 800 puntos: los proyectos son una lista de resultados que se abren en su lugar, lo que hago se recorre deslizando tarjetas y la barra se retira al bajar. Los estilos están reunidos al final de `estilos.css`, en la sección «Celular».
+
+## Contacto
+
+Un solo botón, «Conversemos», acompaña la lectura. Abre un panel con dos maneras de hablar conmigo y la invitación a conocer a Lili y a Mary, las asistentes que he creado. Los textos y los enlaces están en `#conversa`, en `index.html`. Al escribir un número en `datos/contacto.js`, los enlaces abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
 
 ## Juan, en versión virtual
 
-El asistente habla en primera persona, con mi experiencia y los aprendizajes de mis emprendimientos, y siempre se identifica como una versión virtual. Interpreta cifras escritas de forma cotidiana («me cuesta 9 mil», «60 al día») y completa una ficha del negocio. Con esa información calcula margen, punto de equilibrio, costo por cliente, meses de caja y peor escenario, y entrega un diagnóstico con una prueba para dos semanas.
+El asistente habla en primera persona, con mi experiencia y los aprendizajes de mis emprendimientos, y siempre se identifica como una versión virtual. Responde sobre vacantes y experiencia, y puede mostrar el método con un caso de ejemplo. Interpreta cifras escritas de forma cotidiana («me cuesta 9 mil», «60 al día») y completa una ficha del negocio. Con esa información calcula margen, punto de equilibrio, costo por cliente, meses de caja y peor escenario, y entrega un diagnóstico con una prueba para dos semanas.
 
 - Funciona con reglas, sin IA generativa. La conversación permanece en el navegador de quien consulta.
 - Las cifras del negocio las calcula el programa con lo que la persona escribió.
@@ -46,9 +56,10 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | Ruta | Contenido |
 |---|---|
 | `index.html`, `estilos.css`, `sitio.js` | La página, su diseño y su comportamiento |
-| `motor.js` | El motor de las figuras: puntos, escenas continuas y cifras que avanzan |
+| `hoja-de-vida/` | La hoja de vida en línea y en PDF |
+| `motor.js` | El motor de las figuras: puntos, escenas y cifras que avanzan |
 | `escenas.js` | La figura propia de cada sección |
-| `contacto.js`, `datos/contacto.js` | Los botones de Juan, Lili y Mary, y el número de WhatsApp |
+| `contacto.js`, `datos/contacto.js` | El botón «Conversemos», su panel y el número de WhatsApp |
 | `diario.js`, `mesa/` | La lectura y la descarga del informe diario, y el archivo de ediciones |
 | `asesor/conocimiento.js` | Los temas, los tipos de negocio y las fuentes |
 | `asesor/cerebro.js` | La comprensión del mensaje, los cálculos y las respuestas |
@@ -57,7 +68,7 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | `alerta-insolvencia/` | Tablero e informe del proyecto de insolvencia |
 | `pruebas/asesor.js` | Mensajes de prueba con la respuesta esperada, y revisión del trato formal y de la primera persona |
 
-Los estilos y programas llevan un número de versión en `index.html`, `mesa/index.html` y `404.html` (`?v=`). Al modificarlos se cambia ese número, para que el navegador no conserve la copia anterior.
+Los estilos y programas llevan un número de versión en las páginas (`?v=`). Al modificarlos se cambia ese número, para que el navegador no conserve la copia anterior.
 
 Las pruebas corren con `node pruebas/asesor.js`.
 

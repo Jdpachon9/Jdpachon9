@@ -28,7 +28,7 @@
     const COLUMNAS = [4, 6, 9, 12, 23, 13, 10, 8, 6, 5], ALTA = 4, al = azar(77);
     const S = COLUMNAS.flatMap((n, c) => Array.from({length: n}, (_, j) => ({c, j, a: al(), b: al(), d: al() * .7, f: al() * 6})));
     new Escena($('#m-analizo'), {
-      alto: 190, reposo: 5.5,
+      alto: 190, reposo: 5.5, hasta: 6,
       preparar(w, h) {
         const paso = Math.min(w / 28.4, (h - 26) / 12), x0 = (w - paso * 28.1) / 2;
         return {paso, tope: h - 4 - 12 * paso, x: x0 + ALTA * paso * 2.9, p: S.map(s => ({x: x0 + s.c * paso * 2.9 + (s.j % 2 + .5) * paso, y: h - 4 - (Math.floor(s.j / 2) + .5) * paso, nx: 6 + s.a * (w - 12), ny: 8 + s.b * (h - 16)}))};
@@ -47,9 +47,9 @@
 
   /* ---------- Automatizo: la IA propone, la regla verifica y la persona aprueba lo que se sale de lo común ---------- */
   bloque('automatizo', () => {
-    const N = 36, CADA = .27, FIN = N * CADA + 3.9, T = FIN + 2.2, al = azar(41), R = Array.from({length: N}, () => al() - .5);
+    const N = 36, CADA = .2, FIN = N * CADA + 3.9, T = FIN + 2.2, al = azar(41), R = Array.from({length: N}, () => al() - .5);
     new Escena($('#m-automatizo'), {
-      alto: 190, reposo: 6.2,
+      alto: 190, reposo: 5.6, hasta: FIN,
       preparar(w, h) { const paso = Math.min((w * .25 - 4) / 6, 14); return {paso, y: 76, ia: w * .24, regla: w * .5, persona: h - 26, x0: w - paso * 6}; },
       pintar(g, t, w, h, m) {
         const s0 = t % T, a = 1 - tramo(s0, T - .7, T), y = m.y;
@@ -73,11 +73,11 @@
     });
   });
 
-  /* ---------- Asesoro: el punto en el que el negocio empieza a ganar ---------- */
-  bloque('asesoro', () => {
+  /* ---------- Evalúo: el punto en el que el negocio empieza a ganar ---------- */
+  bloque('evalúo', () => {
     const N = 26, costo = u => .34 + .2 * u, ingreso = u => .98 * u, CRUCE = .34 / .78;
-    new Escena($('#m-asesoro'), {
-      alto: 190, reposo: 6,
+    new Escena($('#m-evaluo'), {
+      alto: 190, reposo: 6, hasta: 6,
       preparar(w, h) { return {x: u => 5 + u * (w - 10), y: v => h - 26 - v * (h - 38)}; },
       pintar(g, t, w, h, m) {
         const s = t % 9.5, av = tramo(s, .3, 4.8), a = 1 - tramo(s, 8.8, 9.4);
@@ -91,7 +91,7 @@
         }
         const ver = tramo(av, CRUCE, CRUCE + .06) * a;
         if (ver) {
-          const x = m.x(CRUCE), y = m.y(costo(CRUCE)), late = 8 + 2 * Math.sin(t * 3.4);
+          const x = m.x(CRUCE), y = m.y(costo(CRUCE)), late = 8 + 2 * Math.sin(t * 3.4) * (1 - tramo(s, 5, 6));
           g.lineWidth = 1.8; g.strokeStyle = rgb(COLOR.tinta, ver); g.beginPath(); g.arc(x, y, late, 0, 6.2832); g.stroke();
           texto(g, 'Punto de equilibrio', x + 6, y - 20, {peso: 600, color: COLOR.tinta, a: ver, en: 'right'});
         }
@@ -245,7 +245,7 @@
   bloque('red', () => {
     const c = $('#mesa-red');
     const escena = new Escena(c, {
-      reposo: 1.4,
+      reposo: 1.4, hasta: 11,
       preparar(w, h) {
         const lado = w < 220, hoja = lugar($('#diario-hoja'), c);
         return {de: $$('#mesa-areas li').map((li, i, todas) => { const q = lugar(li, c); return {...(lado ? {x: 0, y: q.y + q.h / 2} : {x: (i + .5) * w / todas.length, y: 5}), vacia: li.classList.contains('vacia'), elegida: li.classList.contains('elegida')}; }), a: lado ? {x: w, y: Math.min(h - 6, hoja.y + hoja.h * .4)} : {x: w / 2, y: h}, lado};
@@ -258,11 +258,11 @@
         if (!m.lado) m.de.forEach(a => { g.fillStyle = rgb(a.elegida ? COLOR.laca : a.vacia ? COLOR.falsa : COLOR.dato); punto(g, a.x, a.y, 5); });
         m.de.forEach((a, i) => a.vacia || [0, .5].forEach((j, n) => {
           const u = (t * .3 + i * .19 + j) % 1, p = por(a, m.a, u), fuerte = !n && a.elegida;
-          g.fillStyle = rgb(fuerte ? COLOR.laca : COLOR.dato, Math.min(1, u * 8, (1 - u) * 8)); punto(g, p.x, p.y, fuerte ? 5 : 3.6);
+          g.fillStyle = rgb(fuerte ? COLOR.laca : COLOR.dato, Math.min(1, u * 8, (1 - u) * 8) * (1 - tramo(t, 9.6, 11))); punto(g, p.x, p.y, fuerte ? 5 : 3.6);
         }));
       }
     });
-    document.addEventListener('mesa', () => requestAnimationFrame(() => escena.ajustar()));
+    document.addEventListener('mesa', () => requestAnimationFrame(() => { escena.ajustar(); escena.reiniciar(); }));
     document.fonts?.ready.then(() => escena.ajustar());
     alVer($('#mesa-areas'), () => $('#mesa-areas').classList.add('visto'));
   });
@@ -334,9 +334,9 @@
 
   /* ---------- Entrevista: la voz de los cuatro minutos ---------- */
   bloque('voz', () => {
-    const boton = $('#voz'), video = $('#entrevista'), caja = boton.parentElement, V = [...D.voz].map(Number), VUELTA = 20;
+    const boton = $('#voz'), video = $('#entrevista'), caja = boton.parentElement, V = [...D.voz].map(Number), VUELTA = 12;
     new Escena($('#voz-lienzo'), {
-      reposo: VUELTA * .36,
+      reposo: VUELTA * .36, hasta: VUELTA + 1.9,
       preparar(w, h) {
         const paso = w < 420 ? 7.2 : 9, n = Math.floor(w / paso), medio = Math.max(1, Math.floor((h / paso - 1) / 2));
         /* Cada columna toma el volumen de su instante del audio; el nivel 1 es una pausa */
@@ -370,7 +370,7 @@
   bloque('corte', () => {
     const PIEZAS = 10, CADA = .85, T = PIEZAS * CADA + 4.4;
     new Escena($('#corte-lienzo'), {
-      alto: 196, reposo: T - .65,
+      alto: 196, reposo: T - .65, hasta: T - .65,
       preparar: w => ({x: w * .46, fin: w - (w < 420 ? 62 : 92), v: w * .2}),
       pintar(g, t, w, h, m) {
         const s = t % T, a = 1 - tramo(s, T - .6, T);

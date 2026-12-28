@@ -1,5 +1,5 @@
 /* El informe diario de la mesa ejecutiva. El proyecto publica cada edición y una lista en JSON; aquí se leen y se
-   descargan. Lo usan la página principal (pestaña de la mesa) y mesa/index.html. */
+   descargan. Lo usan la página principal (la invitación y el proyecto) y mesa/index.html. */
 window.Diario = (() => {
   'use strict';
   const BASE = 'https://jdpachon9.github.io/mesa-ejecutiva/';
@@ -28,5 +28,6 @@ window.Diario = (() => {
     descargar(a.dataset.descarga).catch(() => { if (!window.open(a.href, '_blank', 'noopener')) location.href = a.href; });
   });
 
-  return {BASE, fecha, pdf, recientes: () => traer('ediciones.json', 'json'), archivo: () => traer('archivo.json', 'json'), pagina: iso => traer(`ediciones/${iso}.html`, 'text')};
+  let lista = null;     // la lista se pide una sola vez por visita
+  return {BASE, fecha, pdf, recientes: () => lista = lista || traer('ediciones.json', 'json'), archivo: () => traer('archivo.json', 'json'), pagina: iso => traer(`ediciones/${iso}.html`, 'text')};
 })();

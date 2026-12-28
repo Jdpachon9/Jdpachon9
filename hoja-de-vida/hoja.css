@@ -1,0 +1,62 @@
+/* Hoja de vida: una sola página para leer en línea e imprimir. La letra y los colores son los del sitio. */
+@font-face { font-family: "STIX Two Text"; src: url(../fuentes/stix-two-text.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url(../fuentes/source-sans-3.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --tinta: #131314; --gris: #55565A; --linea: #CFCECB; --laca: #FF5533; --laca-texto: #AE3817; --titulo: "STIX Two Text", Georgia, serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #E6E6E3; color: var(--tinta); font: 400 1.0625rem/1.5 "Source Sans 3", Arial, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: disc outside; }
+i { font-family: var(--titulo); font-size: .96em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--laca); outline-offset: 3px; }
+.barra { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px max(20px, calc(50% - 470px)); background: #0B0B0C; color: #fff; }
+.barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.barra a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.barra .bajar { padding: 0 18px; border-radius: 2px; background: #fff; color: #0B0B0C; font-weight: 600; }
+.hoja { max-width: 940px; margin: 28px auto 48px; padding: 48px 56px 52px; background: #fff; }
+/* Nada va con posición propia: así el texto del PDF queda en el orden de lectura, que es el que siguen los programas de selección */
+header { padding-bottom: 20px; border-bottom: 3px solid var(--tinta); }
+.nombre { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.nombre img { height: 40px; width: auto; }
+h1 { font: 400 2.875rem/1.05 var(--titulo); letter-spacing: -.024em; text-wrap: balance; }
+.cargo { margin-top: 10px; font-size: 1.125rem; font-weight: 600; }
+.datos { color: var(--gris); }
+.cargo + .datos { margin-top: 6px; }
+.datos span { margin: 0 4px; color: var(--linea); }
+section { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 30px; padding-top: 20px; }
+section + section { margin-top: 20px; border-top: 1px solid var(--linea); }
+h2 { font: 500 1.25rem/1.25 var(--titulo); }
+li { margin-left: 16px; }
+li + li { margin-top: 5px; }
+li::marker { font-size: .84em; }
+b { font-weight: 600; }
+.nota { margin-bottom: 14px; color: var(--gris); }
+article + article { margin-top: 18px; }
+h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+h3 span { flex: none; font-weight: 400; color: var(--gris); }
+.con { margin-bottom: 5px; color: var(--laca-texto); }
+@media (max-width: 720px) {
+  .hoja { margin: 0; padding: 30px 20px 40px; }
+  .nombre img { display: none; }
+  h1 { font-size: clamp(2.625rem, 13vw, 3.5rem); }
+  .datos { display: grid; gap: 2px; overflow-wrap: anywhere; } .datos span { display: none; }
+  section { display: block; } h2 { margin-bottom: 12px; font-size: 1.5rem; }
+  h3 { display: block; } h3 span { display: block; }
+}
+@page { size: 8.5in 11in; margin: .52in .64in .46in; }
+@media print {
+  body { background: none; font-size: 10pt; line-height: 1.31; }
+  .barra { display: none; }
+  .hoja { max-width: none; margin: 0; padding: 0; }
+  header { padding-bottom: 8pt; border-bottom-width: 2pt; }
+  .nombre img { height: 30pt; }
+  h1 { font-size: 27pt; }
+  .cargo { margin-top: 5pt; font-size: 11pt; } .datos { margin-top: 0; } .cargo + .datos { margin-top: 2pt; } .datos a { text-decoration: none; }
+  section { grid-template-columns: 1.02in minmax(0, 1fr); gap: 0 .2in; padding-top: 7pt; } section + section { margin-top: 7pt; border-top-width: .75pt; }
+  section.otra-hoja { break-before: page; margin-top: 0; padding-top: 0; border-top: 0; }
+  h2 { font-size: 12pt; line-height: 1.2; }
+  li { margin-left: 10pt; } li + li { margin-top: 1.4pt; }
+  .nota { margin-bottom: 4pt; } article { break-inside: avoid; } article + article { margin-top: 5.4pt; }
+  h3 { font-size: 10.5pt; line-height: 1.25; } .con { margin-bottom: 1.4pt; }
+}

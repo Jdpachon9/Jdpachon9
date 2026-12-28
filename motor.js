@@ -1,6 +1,7 @@
 /* Motor de las figuras. Cada punto es un caso: aquí se dibuja, se mueve y se cuenta. Sin librerías.
    - Puntos: una figura que pasa de un estado a otro (agrupar, filtrar, repartir).
-   - Escena: una figura que se mueve mientras está a la vista. Se detiene con el botón de pausa.
+   - Escena: una figura que cuenta una historia mientras está a la vista y al final descansa. Se detiene con el botón de
+     pausa.
    - contar y alVer: cifras que avanzan hasta su valor la primera vez que se ven.
    Con «reducir movimiento» activo en el equipo, y también al imprimir, todo aparece en su estado final. */
 window.Motor = (function () {
@@ -111,11 +112,17 @@ window.Motor = (function () {
   try { pausa = sessionStorage.getItem('pausa') === '1'; } catch (e) { /* sin memoria: se inicia en movimiento */ }
   class Escena {
     /* alto: número o función del ancho. preparar(w, h) devuelve las medidas. pintar(g, t, w, h, m) dibuja el segundo t
-       y devuelve false cuando ya no queda nada por mover. reposo: el segundo que mejor resume la escena. */
-    constructor(c, {alto, preparar = () => ({}), pintar, reposo = 0}) {
-      Object.assign(this, {c, g: c.getContext('2d'), alto, preparar, pintar, reposo, t: 0, ve: false, vivo: false, fin: false});
+       y devuelve false cuando ya no queda nada por mover. reposo: el segundo que mejor resume la escena. hasta: el segundo
+       en el que se queda quieta; se repite al volver a verla o al pasar el cursor. */
+    constructor(c, {alto, preparar = () => ({}), pintar, reposo = 0, hasta = Infinity}) {
+      Object.assign(this, {c, g: c.getContext('2d'), alto, preparar, pintar, reposo, hasta, t: 0, ve: false, vivo: false, fin: false});
+      const una = hasta < Infinity, mitad = una ? .5 : 0;
       alCambiarAncho(c, () => this.ajustar());
-      new IntersectionObserver(es => { this.ve = es[es.length - 1].isIntersecting; this.seguir(); }).observe(c);
+      new IntersectionObserver(es => {
+        const e = es[es.length - 1], antes = this.ve; this.ve = e.isIntersecting && e.intersectionRatio >= mitad;
+        if (una && this.ve && !antes && this.fin) this.reiniciar(); else this.seguir();
+      }, {threshold: [0, .5]}).observe(c);
+      if (una) c.parentElement.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && this.fin && !pausa) this.reiniciar(); });
       escenas.add(this);
     }
     ajustar() {
@@ -127,7 +134,7 @@ window.Motor = (function () {
     cuadro() {
       if (!this.m) return;
       const g = this.g; g.setTransform(this.d, 0, 0, this.d, 0, 0); g.clearRect(0, 0, this.w, this.h); g.globalAlpha = 1;
-      this.fin = this.pintar(g, enReposo() ? this.reposo : this.t, this.w, this.h, this.m) === false;
+      this.fin = this.pintar(g, enReposo() ? this.reposo : Math.min(this.t, this.hasta), this.w, this.h, this.m) === false || this.t >= this.hasta;
     }
     seguir() { if (this.vivo || !this.ve || quieto || pausa || this.fin) return; this.vivo = true; this.ant = performance.now(); requestAnimationFrame(() => this.paso()); }
     paso() {

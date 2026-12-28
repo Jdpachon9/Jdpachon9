@@ -1,7 +1,7 @@
 /* La hemeroteca: lee una edición, pasa a la anterior o la siguiente y la descarga. Los colores y las letras vienen de
    ../estilos.css; la hoja trae su propio diseño desde el proyecto mesa-ejecutiva. */
 .hemeroteca { background: var(--agua); }
-.volver { color: var(--claro); text-underline-offset: 5px; text-decoration-thickness: 1px; padding-block: 10px; }
+.volver { flex: none; color: var(--claro); text-underline-offset: 5px; text-decoration-thickness: 1px; padding-block: 10px; }
 .volver:hover { color: #fff; }
 .hemeroteca .barra { position: static; }
 

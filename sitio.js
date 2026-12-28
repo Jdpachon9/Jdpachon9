@@ -11,6 +11,11 @@
     boton.addEventListener('click', () => abrir(!nav.classList.contains('abierto')));
     nav.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('abierto')) { abrir(false); boton.focus(); } });
+    const barra = $('.barra'); let previo = scrollY;
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - previo) < 8) return;
+      barra.classList.toggle('sube', scrollY > previo && scrollY > 320 && !nav.classList.contains('abierto')); previo = scrollY;
+    }, {passive: true});
     const enlaces = new Map($$('a[href^="#"]', nav).map(a => [a.hash.slice(1), a]));
     const ob = new IntersectionObserver(es => es.forEach(e => enlaces.get(e.target.id)?.classList.toggle('activa', e.isIntersecting)), {rootMargin: '-45% 0px -50% 0px'});
     enlaces.forEach((_, id) => { const s = document.getElementById(id); if (s) ob.observe(s); });
@@ -178,21 +183,52 @@
     $('button', lector).addEventListener('click', cerrar);
   });
 
-  /* ---------- Pestañas de proyectos ---------- */
-  bloque('pestañas', () => {
-    const lista = $('.pestanas__lista'), tabs = $$('[role="tab"]', lista);
-    const activar = (t, foco) => {
-      tabs.forEach(x => { const si = x === t; x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('visible', si); });
+  /* ---------- Proyectos: pestañas en el computador; en el celular, cada proyecto se abre debajo de su resultado ---------- */
+  bloque('proyectos', () => {
+    const lista = $('.pestanas__lista'), caja = $('.pestanas__paneles'), tabs = $$('button', lista), cel = matchMedia('(max-width: 799px)');
+    const panel = t => document.getElementById(t.getAttribute('aria-controls')), abierto = t => panel(t).classList.contains('visible');
+    function activar(t, foco) {
+      if (cel.matches) { panel(t).classList.add('visible'); t.setAttribute('aria-expanded', true); return; }
+      tabs.forEach(x => { const si = x === t; x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1; panel(x).classList.toggle('visible', si); });
       lista.scrollTo({left: t.offsetLeft - (lista.clientWidth - t.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth'});
       if (foco) t.focus({preventScroll: true});
-    };
-    lista.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) activar(t); });
+    }
+    function acomodar() {
+      const c = cel.matches, vista = tabs.find(abierto) || tabs[0];
+      lista.toggleAttribute('role', !c); if (!c) lista.setAttribute('role', 'tablist');
+      tabs.forEach(t => {
+        const p = panel(t);
+        if (c) { t.removeAttribute('role'); t.removeAttribute('aria-selected'); t.tabIndex = 0; t.setAttribute('aria-expanded', false); p.setAttribute('role', 'region'); p.classList.remove('visible'); t.after(p); }
+        else { t.setAttribute('role', 'tab'); t.removeAttribute('aria-expanded'); p.setAttribute('role', 'tabpanel'); caja.append(p); }
+      });
+      if (!c) activar(vista);
+    }
+    lista.addEventListener('click', e => {
+      const t = e.target.closest('.pestanas__lista > button'); if (!t) return;
+      if (!cel.matches) return activar(t);
+      const si = !abierto(t); panel(t).classList.toggle('visible', si); t.setAttribute('aria-expanded', si);
+      if (si && t.getBoundingClientRect().top > innerHeight * .4) t.scrollIntoView({behavior: quieto ? 'auto' : 'smooth', block: 'start'});
+    });
     lista.addEventListener('keydown', e => {
-      const paso = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!paso) return;
-      e.preventDefault(); activar(tabs[(tabs.indexOf(document.activeElement) + paso + tabs.length) % tabs.length], true);
+      const paso = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!paso || cel.matches || !tabs.includes(e.target)) return;
+      e.preventDefault(); activar(tabs[(tabs.indexOf(e.target) + paso + tabs.length) % tabs.length], true);
     });
     $$('[data-abre]').forEach(a => a.addEventListener('click', () => activar(document.getElementById(a.dataset.abre))));
-    activar(tabs[0]);
+    acomodar(); cel.addEventListener('change', acomodar);
+    /* Un enlace a un proyecto (#p-fraude) lo abre */
+    const pedido = /^#p-/.test(location.hash) && tabs.find(t => panel(t).id === location.hash.slice(1));
+    if (pedido) { activar(pedido); panel(pedido).scrollIntoView(); }
+  });
+
+  /* ---------- Lo que hago: en el celular son tarjetas, y tres puntos indican cuál se está viendo ---------- */
+  bloque('tarjetas', () => {
+    const caja = $('.hago__tres'), guia = document.createElement('div'), tarjetas = [...caja.children];
+    guia.className = 'hago__guia'; guia.setAttribute('aria-hidden', 'true'); guia.innerHTML = '<i></i>'.repeat(tarjetas.length); caja.after(guia);
+    const ob = new IntersectionObserver(es => es.forEach(e => guia.children[tarjetas.indexOf(e.target)].classList.toggle('si', e.isIntersecting)), {root: caja, threshold: .6});
+    tarjetas.forEach(t => ob.observe(t));
+    /* Lo que se desliza también se recorre con el teclado */
+    const cel = matchMedia('(max-width: 799px)'), poner = () => ['tabindex', 'role', 'aria-label'].forEach((k, i) => cel.matches ? caja.setAttribute(k, ['0', 'group', 'Lo que hago'][i]) : caja.removeAttribute(k));
+    poner(); cel.addEventListener('change', poner);
   });
 
   /* ---------- Una cuadrícula de casos, con los hallados primero ---------- */
@@ -258,6 +294,21 @@
       contar($('#lili-aciertos'), window.PROYECTOS.lili.aciertos[v], x => `${Math.round(x)} de 59`, dur); $('#lili-nota').textContent = NOTA[v];
     };
     elegir($('#lili-version'), v => ver(+v)); alVer(caja, () => ver(2, 1100));
+  });
+
+  /* ---------- Invitación al informe del día ---------- */
+  bloque('invitación', () => {
+    const D = window.Diario, foto = $('#hoy-hoja img'), pdf = $('#hoy-pdf');
+    async function poner(e, propia) {
+      const f = D.fecha(e.fecha), hoy = new Date().toLocaleDateString('en-CA', {timeZone: 'America/Bogota'}) === e.fecha;
+      const imagen = new Image(); imagen.src = propia ? e.portada : D.BASE + e.portada; try { await imagen.decode(); } catch (x) { if (!propia) return; }
+      foto.src = imagen.src;
+      $('#hoy-fecha').textContent = `Informe diario, ${f.semana} ${f.dia} de ${f.mes}`;
+      $('#hoy-titular').textContent = e.principal.replace(/\$ (?=\d)/g, '$\u00a0'); $('span', $('#hoy-leer')).textContent = hoy ? 'Leer el informe de hoy' : 'Leer el informe';
+      pdf.href = D.pdf(e.fecha); pdf.dataset.descarga = e.fecha;
+    }
+    poner(window.PROYECTOS.mesa, true);
+    if (location.protocol.startsWith('http')) D.recientes().then(x => x[0] && poner(x[0])).catch(() => { /* queda la copia guardada */ });
   });
 
   /* ---------- Mesa ejecutiva: el periódico del día y las ediciones recientes ---------- */
@@ -333,15 +384,25 @@
     botones.forEach(b => b.addEventListener('click', () => { pausar(!pausada()); poner(); })); poner();
   });
 
-  /* ---------- Escritos ---------- */
+  /* ---------- Ficha del negocio: en el celular empieza cerrada y se abre cuando la conversación trae una cifra ---------- */
+  bloque('ficha', () => {
+    const f = $('#ficha-caja'), cel = matchMedia('(max-width: 1019px)');
+    if (cel.matches) f.open = false;
+    $('summary', f).addEventListener('click', e => { if (!cel.matches) e.preventDefault(); });
+    cel.addEventListener('change', () => { if (!cel.matches) f.open = true; });
+    new MutationObserver(() => { if ($('.puntitos', f) || $('b', $('#ficha-resultado'))) f.open = true; }).observe($('#ficha-resultado'), {childList: true});
+  });
+
+  /* ---------- Escritos: la sección aparece cuando datos/escritos.js tiene al menos uno ---------- */
   bloque('escritos', () => {
     const E = window.ESCRITOS || []; if (!E.length) return;
-    $('#escritos').hidden = false;
-    const nav = document.createElement('a'); nav.href = '#escritos'; nav.textContent = 'Escritos'; $('#menu a[href="#asesor"]').before(nav);
-    $('#escritos-lista').replaceChildren(...E.map((e, i) => {
-      const d = document.createElement('details'), s = document.createElement('summary'), f = document.createElement('span');
-      s.textContent = e.titulo; f.textContent = [e.tema, e.fecha].filter(Boolean).join(', '); s.append(f); d.append(s); d.open = i === 0;
-      e.texto.trim().split(/\n\s*\n/).forEach(t => { const p = document.createElement('p'); p.textContent = t.trim(); d.append(p); });
+    const s = document.createElement('section'); s.className = 'escritos'; s.id = 'escritos';
+    s.innerHTML = '<div class="ancho"><h2>Escritos</h2><div></div></div>'; $('#asesor').before(s);
+    const nav = document.createElement('a'); nav.href = '#escritos'; nav.textContent = 'Escritos'; $('#menu a[href="mesa/"]').after(nav);
+    $('div div', s).replaceChildren(...E.map((e, i) => {
+      const d = document.createElement('details'), t = document.createElement('summary'), f = document.createElement('span');
+      t.textContent = e.titulo; f.textContent = [e.tema, e.fecha].filter(Boolean).join(', '); t.append(f); d.append(t); d.open = i === 0;
+      e.texto.trim().split(/\n\s*\n/).forEach(x => { const p = document.createElement('p'); p.textContent = x.trim(); d.append(p); });
       return d;
     }));
   });
