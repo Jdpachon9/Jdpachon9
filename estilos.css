@@ -437,7 +437,6 @@ h1 span { display: block; }
 .contacto p { font-size: 1.1875rem; color: var(--claro); }
 .contacto .botones { margin-top: 28px; }
 .contacto__logo { width: auto; height: 84px; margin-top: clamp(64px, 8vw, 120px); }
-.contacto .contacto__pie { margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 1.0313rem; color: var(--claro-2); }
 .flotante { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px 9px 10px; background: var(--petroleo); color: #fff; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 10px 28px rgba(6, 33, 42, .28); transition: opacity .2s, transform .2s, background-color .2s; }
 .flotante:hover { background: var(--dato); }
 .flotante span { font-size: .9375rem; line-height: 1.25; color: var(--claro); }
