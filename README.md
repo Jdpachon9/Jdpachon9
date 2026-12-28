@@ -1,4 +1,4 @@
-# Juan David Pachón Moya
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="marca/jd-logo-claro.svg"><img src="marca/jd-logo.svg" alt="Juan David Pachón Moya. Ingeniería, datos e IA" height="96"></picture></h1>
 
 Ingeniero industrial con profundización en economía y especialización en curso en Analítica de Datos. Trabajo en la intersección entre producto digital, datos y procesos.
 
