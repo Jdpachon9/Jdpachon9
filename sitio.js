@@ -336,16 +336,6 @@
     botones.forEach(b => b.addEventListener('click', () => { pausar(!pausada()); poner(); })); poner();
   });
 
-  /* ---------- Entrevista: si el video no carga, enlace a la página del caso ---------- */
-  bloque('entrevista', () => {
-    const v = $('#entrevista');
-    $('source', v).addEventListener('error', () => {
-      const a = document.createElement('a'), i = new Image(1280, 720);
-      a.href = 'https://jdpachon9.github.io/pricex-tecompro/#entrevista'; a.target = '_blank'; a.rel = 'noopener';
-      i.src = v.poster; i.alt = 'Ver la entrevista en la página de PriceX y Tecompro.co'; a.append(i); v.replaceWith(a);
-    });
-  });
-
   /* ---------- Escritos ---------- */
   bloque('escritos', () => {
     const E = window.ESCRITOS || []; if (!E.length) return;

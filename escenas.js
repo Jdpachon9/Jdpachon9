@@ -331,6 +331,40 @@
     alVer(P.c, correr);
   });
 
+  /* ---------- Entrevista: la voz de los cuatro minutos ---------- */
+  bloque('voz', () => {
+    const boton = $('#voz'), video = $('#entrevista'), caja = boton.parentElement, V = [...D.voz].map(Number), VUELTA = 20;
+    new Escena($('#voz-lienzo'), {
+      reposo: VUELTA * .36,
+      preparar(w, h) {
+        const paso = w < 420 ? 7.2 : 9, n = Math.floor(w / paso), medio = Math.max(1, Math.floor((h / paso - 1) / 2));
+        /* Cada columna toma el volumen de su instante del audio; el nivel 1 es una pausa */
+        return {paso, medio, x: (w - (n - 1) * paso) / 2, y: h / 2, col: Array.from({length: n}, (_, i) => .06 + .94 * Math.pow((V[Math.floor((i + .5) * V.length / n)] - 1) / 8, 1.25))};
+      },
+      pintar(g, t, w, h, m) {
+        const s = t % (VUELTA + 2), va = Math.min(1, s / VUELTA) * m.col.length, vuelve = tramo(s, VUELTA + .7, VUELTA + 1.8);
+        m.col.forEach((v, i) => {
+          const oida = tramo(va - i, 0, 1) * (1 - vuelve), habla = Math.exp(-(((va - i) / 2.6) ** 2)) * (1 - vuelve);
+          const alto = Math.min(m.medio, m.medio * v * (.88 + .12 * Math.sin(t * 2 + i * .8)) + habla * 1.1 * Math.abs(Math.sin(t * 5 + i)));
+          g.fillStyle = rgb(entre(COLOR.dato, COLOR.laca, oida));
+          for (let k = 0; k <= m.medio; k++) {
+            const r = m.paso * .37 * (k ? tramo(alto, k - 1, k) : 1); if (r < .4) break;
+            punto(g, m.x + i * m.paso, m.y - k * m.paso, r); if (k) punto(g, m.x + i * m.paso, m.y + k * m.paso, r);
+          }
+        });
+      }
+    });
+    const portada = si => { boton.hidden = !si; caja.classList.toggle('con-portada', si); };
+    boton.addEventListener('click', () => { portada(false); video.focus(); video.play().catch(() => { /* sin acceso al video: lo atiende el aviso de error */ }); });
+    video.addEventListener('ended', () => portada(true));
+    /* Si el video no carga, la portada vuelve y lleva a la entrevista en la página del caso */
+    $('source', video).addEventListener('error', () => {
+      const a = document.createElement('a'); a.className = 'voz'; a.href = 'https://jdpachon9.github.io/pricex-tecompro/#entrevista'; a.target = '_blank'; a.rel = 'noopener';
+      a.append(...boton.childNodes); $('small', a).textContent = 'en la página del caso'; portada(true); boton.replaceWith(a);
+    });
+    portada(true);
+  });
+
   /* ---------- Consultoría: la misma línea con corte por capas ---------- */
   bloque('corte', () => {
     const PIEZAS = 10, CADA = .85, T = PIEZAS * CADA + 4.4;

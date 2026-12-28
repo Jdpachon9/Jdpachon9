@@ -16,6 +16,7 @@ La misma idea recorre las demás secciones, siempre con las cifras de cada proye
 - **Bodega de datos.** Cada millón de toneladas sale de su departamento en el mapa y llega a la gráfica.
 - **Quilate.** El pago de una venta de mineral se reparte entre el minero, la cuota, las regalías y el ahorro para el cierre de la mina.
 - **Mesa ejecutiva, Lili, Tecompro.co y consultoría.** El recorrido de las noticias, la búsqueda que pasa de 40 publicaciones a 3, los clientes y sus puntos de venta, y una línea de producción antes y después del corte por capas.
+- **Entrevista.** La portada dibuja el volumen real de la voz a lo largo de los cuatro minutos.
 
 Las figuras se mueven solo mientras están a la vista. Hay un botón para pausarlas y, si el equipo tiene activa la opción de reducir movimiento, aparecen en su estado final.
 
