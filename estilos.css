@@ -83,7 +83,8 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; bo
 /* Barra */
 .barra { position: sticky; top: 0; z-index: 30; background: var(--petroleo); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .16); }
 .barra .ancho { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
-.barra__nombre { padding-block: 12px; font: 500 1.3125rem/1.2 var(--titulo); text-decoration: none; white-space: nowrap; }
+.barra__nombre { display: block; padding-block: 12px; }
+.barra__nombre img { width: auto; height: 38px; }
 .barra nav { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 36px); font-size: 1.0313rem; }
 .barra nav a { padding-block: 8px; border-bottom: 1px solid transparent; color: var(--claro); text-decoration: none; transition: color .2s, border-color .2s; }
 .barra nav a:hover, .barra nav a.activa { color: #fff; border-color: currentColor; }
@@ -145,6 +146,13 @@ h1 span { display: block; }
 }
 @media (min-width: 760px) and (max-width: 1019px) { .puertas li { font-size: .8438rem; line-height: 1.2; } }
 
+/* Marca de agua: el símbolo a una tinta sobre fotos, capturas y video */
+.portada__foto::after, .entrevista__video::after { content: ""; position: absolute; width: 42px; height: 44px; background: url(img/jd-marca-blanca.svg) center / contain no-repeat; opacity: .84; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .5)); pointer-events: none; }
+.portada__foto::after { right: 24px; bottom: 24px; }
+.entrevista__video { position: relative; }
+.entrevista__video::after { right: 2.6%; top: 5%; width: 6.4%; height: 12%; }
+@media (max-width: 799px) { .portada__foto::after { right: 16px; bottom: 16px; width: 34px; height: 36px; } }
+
 /* Qué hago */
 .hago { padding-block: var(--aire); }
 .hago h2 { max-width: 17em; }
@@ -164,7 +172,8 @@ h1 span { display: block; }
 .pestanas__lista span { font-size: 1rem; color: var(--gris); }
 .pestanas__lista button:hover { color: var(--tinta); }
 .pestanas__lista button[aria-selected="true"] { color: var(--tinta); border-color: var(--laca); }
-.panel { display: grid; gap: clamp(26px, 3vw, 44px); padding: clamp(24px, 4vw, 60px); border: 1px solid var(--linea); background: #fff; }
+.panel { position: relative; display: grid; gap: clamp(26px, 3vw, 44px); padding: clamp(24px, 4vw, 60px); padding-bottom: max(62px, clamp(24px, 4vw, 60px)); border: 1px solid var(--linea); background: #fff; }
+.panel::after { content: ""; position: absolute; right: 20px; bottom: 18px; width: 27px; height: 28px; background: url(img/jd-marca-negra.svg) center / contain no-repeat; opacity: .82; }
 .panel + .panel { margin-top: 20px; }
 .con-js .panel { margin: 0; }
 .con-js .panel:not(.visible) { display: none; }
@@ -227,6 +236,8 @@ h1 span { display: block; }
 
 /* Emprendimientos */
 .negocios { padding-top: var(--aire); }
+.negocio__marcas { display: flex; align-items: center; gap: 18px; }
+.negocio__marcas .firma { width: auto; height: 31px; padding-left: 18px; border-left: 1px solid rgba(0, 0, 0, .22); }
 .negocio__logo { width: auto; height: 46px; object-fit: contain; object-position: left; }
 .negocio__anos { margin-top: 22px; font-size: 1.0313rem; color: var(--gris); }
 .negocio h3 { margin-top: 6px; font-size: clamp(1.5625rem, 1.2rem + 1.4vw, 2.3125rem); line-height: 1.15; font-weight: 400; letter-spacing: -.012em; }
@@ -256,7 +267,7 @@ h1 span { display: block; }
 .leccion { padding-top: 18px; border-top: 1px solid var(--linea); color: var(--gris); }
 .leccion b { display: block; font: 500 1.25rem/1.3 var(--titulo); margin-bottom: 4px; color: var(--tinta); }
 .entrevista { display: grid; gap: 28px clamp(32px, 5vw, 80px); align-items: center; padding-bottom: var(--aire); }
-.entrevista video, .entrevista > a img { width: 100%; aspect-ratio: 16 / 9; background: #0c0c0c; object-fit: cover; }
+.entrevista video, .entrevista__video a img { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0c0c0c; object-fit: cover; }
 .entrevista h3 { font-size: clamp(1.5625rem, 1.2rem + 1.4vw, 2.3125rem); font-weight: 400; font-style: italic; }
 .entrevista p { margin-top: 14px; max-width: 54ch; }
 @media (min-width: 900px) { .entrevista { grid-template-columns: 7fr 5fr; } }
@@ -425,7 +436,8 @@ h1 span { display: block; }
 .contacto h2 { max-width: 15em; font-size: clamp(2.125rem, 1.2rem + 3.4vw, 4rem); }
 .contacto p { font-size: 1.1875rem; color: var(--claro); }
 .contacto .botones { margin-top: 28px; }
-.contacto .contacto__pie { margin-top: clamp(64px, 8vw, 120px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 1.0313rem; color: var(--claro-2); }
+.contacto__logo { width: auto; height: 84px; margin-top: clamp(64px, 8vw, 120px); }
+.contacto .contacto__pie { margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 1.0313rem; color: var(--claro-2); }
 .flotante { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px 9px 10px; background: var(--petroleo); color: #fff; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 10px 28px rgba(6, 33, 42, .28); transition: opacity .2s, transform .2s, background-color .2s; }
 .flotante:hover { background: var(--dato); }
 .flotante span { font-size: .9375rem; line-height: 1.25; color: var(--claro); }

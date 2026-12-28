@@ -1,3 +1,5 @@
+<p><a href="https://github.com/Jdpachon9"><picture><source media="(prefers-color-scheme: dark)" srcset="img/jd-linea-claro.svg"><img src="img/jd-linea.svg" alt="Juan David Pachón Moya" height="32"></picture></a></p>
+
 # Sitio personal de Juan David Pachón Moya
 
 Mi trayectoria profesional en una página: proyectos de datos y agentes de IA, emprendimientos, experiencia y una asesora virtual que evalúa emprendimientos con cifras. Es un sitio estático, sin librerías ni servidor.
