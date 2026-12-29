@@ -279,18 +279,21 @@ html:not(.con-js) .pausa, html:not(.con-js) #busca-otra { display: none; }
 .figura--imagen img { width: 100%; border: 1px solid var(--linea); }
 @media (min-width: 720px) {
   .figura__control:has(.deslizador) { grid-template-columns: auto minmax(0, 1fr); }
+  .figura__control--perfil:has(.deslizador) { grid-template-columns: 1fr 1fr; }
   .rapida { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1080px) {
   .pestanas { grid-template-columns: 276px minmax(0, 1fr); gap: 56px; align-items: start; }
   .con-js .panel { scroll-margin-top: 0; }
   .pestanas__lista { position: sticky; top: 104px; flex-direction: column; gap: 0; overflow: visible; margin: 0; padding: 0; box-shadow: none; }
-  .pestanas__lista > button { position: relative; padding: 17px 26px 17px 0; border: 0; border-top: 1px solid var(--linea); }
+  .pestanas__lista > button { position: relative; padding: 12px 26px 13px 0; border: 0; border-top: 1px solid var(--linea); }
   .pestanas__lista > button:last-child { border-bottom: 1px solid var(--linea); }
   .pestanas__lista > button[aria-selected="true"] { border-color: var(--linea); }
-  .pestanas__lista > button::after { content: ""; position: absolute; right: 2px; top: 27px; width: 9px; height: 9px; border-radius: 50%; background: var(--laca); opacity: 0; transition: opacity .2s; }
+  .pestanas__lista > button::after { content: ""; position: absolute; right: 2px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--laca); opacity: 0; transition: opacity .2s; }
   .pestanas__lista > button[aria-selected="true"]::after { opacity: 1; }
 }
+/* La lista acompaña la lectura solo si cabe completa en la pantalla */
+@media (min-width: 1080px) and (max-height: 859px) { .pestanas__lista { position: static; } }
 .barras { display: grid; gap: 14px; }
 .barras > div { display: grid; grid-template-columns: minmax(112px, 26%) minmax(0, 1fr); gap: 4px 18px; align-items: center; font-size: 1.0313rem; line-height: 1.3; }
 .barras .via { display: flex; align-items: center; gap: 12px; }
@@ -324,6 +327,15 @@ html:not(.con-js) .pausa, html:not(.con-js) #busca-otra { display: none; }
 .casos i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--laca); transition: background-color .3s calc(var(--n) * 24ms), border-color .3s calc(var(--n) * 24ms), transform .3s calc(var(--n) * 24ms); transform: scale(.8); }
 .casos i.si { background: var(--dato); border-color: var(--dato); transform: none; }
 @media (max-width: 619px) { .casos { grid-template-columns: 1fr 1fr; } }
+/* Dos grupos de cien casos */
+.casos--cien { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 24px clamp(28px, 5vw, 56px); }
+.casos--cien p { min-height: 0; }
+.casos--cien div div { grid-template-columns: repeat(20, 13px); justify-content: space-between; gap: 5px 0; }
+.casos--cien i { width: 13px; height: 13px; transition-delay: calc(var(--n) * 4ms); }
+@media (max-width: 799px) { .casos--cien { grid-template-columns: minmax(0, 1fr); } }
+/* El perfil de un conductor: dos controles por fila */
+.figura__control--perfil { gap: 18px 48px; }
+input[type="range"]:disabled { opacity: .3; cursor: default; }
 .mesa__fecha { font-weight: 600; }
 .mesa__cuerpo { display: grid; }
 #mesa-areas { margin-top: 26px; }
@@ -474,7 +486,7 @@ html:not(.con-js) .entrevista__video::after { background-image: url(img/jd-marca
 .matriz th { font-weight: 400; text-align: left; }
 .matriz a { text-decoration: none; }
 @media (min-width: 760px) {
-  .matriz thead th { padding: 0 6px 14px; font-size: 1.0313rem; color: var(--gris); text-align: center; width: 10.4%; }
+  .matriz thead th { padding: 0 6px 14px; font-size: 1.0313rem; color: var(--gris); text-align: center; width: 7.4%; }
   .matriz thead th:first-child { width: auto; }
   .matriz tbody tr:not(.matriz__grupo) { border-top: 1px solid var(--linea); transition: background-color .15s; }
   .matriz tbody tr:not(.matriz__grupo):hover { background: #fff; }
@@ -487,11 +499,16 @@ html:not(.con-js) .entrevista__video::after { background-image: url(img/jd-marca
   .matriz td a:hover::before, .matriz td a:focus-visible::before { background: var(--laca); transform: scale(1.5); }
   .matriz td a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* En pantallas medianas, los nombres de los proyectos se leen de abajo hacia arriba */
+@media (min-width: 760px) and (max-width: 1139px) {
+  .matriz thead th { vertical-align: bottom; }
+  .matriz thead th:not(:first-child) span { display: block; margin: 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
+}
 @media (max-width: 759px) {
   .matriz { table-layout: fixed; }
   .matriz thead th { position: sticky; top: 0; z-index: 2; height: 78px; padding: 0 0 9px; background: var(--humo); box-shadow: inset 0 -1px 0 var(--tinta); vertical-align: bottom; font-size: .9688rem; }
   .barra:not(.sube) ~ main .matriz thead th { top: 57px; }
-  .matriz thead th:not(:first-child) { width: 34px; }
+  .matriz thead th:not(:first-child) { width: clamp(20px, 5.9vw, 34px); }
   .matriz thead th:not(:first-child) span { display: block; margin: 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
   .matriz tbody tr:not(.matriz__grupo) { border-top: 1px solid var(--linea); }
   .matriz tbody th { padding: 8px 6px 8px 0; font-size: 1rem; line-height: 1.25; }
@@ -499,7 +516,7 @@ html:not(.con-js) .entrevista__video::after { background-image: url(img/jd-marca
   .matriz tbody:nth-of-type(1) .matriz__grupo th { padding-top: 16px; }
   .matriz td { padding: 0; }
   .matriz td a { display: grid; place-items: center; min-height: 42px; }
-  .matriz td a::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--dato); }
+  .matriz td a::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--dato); }
   .matriz td a:active::before { background: var(--laca); transform: scale(1.4); }
   .matriz td a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }

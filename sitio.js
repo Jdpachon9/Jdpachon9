@@ -242,7 +242,7 @@
     }
     lista.addEventListener('click', e => {
       const t = e.target.closest('.pestanas__lista > button'); if (!t) return;
-      if (!cel.matches) return activar(t);
+      if (!cel.matches) { activar(t); const y = caja.getBoundingClientRect().top; if (y < 0) scrollBy({top: y - 100, behavior: quieto ? 'auto' : 'smooth'}); return; }
       const si = !abierto(t); panel(t).classList.toggle('visible', si); t.setAttribute('aria-expanded', si);
       if (si && t.getBoundingClientRect().top > innerHeight * .4) t.scrollIntoView({behavior: quieto ? 'auto' : 'smooth', block: 'start'});
     });
@@ -250,10 +250,10 @@
       const paso = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!paso || cel.matches || !tabs.includes(e.target)) return;
       e.preventDefault(); activar(tabs[(tabs.indexOf(e.target) + paso + tabs.length) % tabs.length], true);
     });
-    $$('[data-abre]').forEach(a => a.addEventListener('click', () => activar(document.getElementById(a.dataset.abre))));
     acomodar(); cel.addEventListener('change', acomodar);
-    /* Un enlace a un proyecto (#p-fraude) lo abre */
-    const pedido = /^#p-/.test(location.hash) && tabs.find(t => panel(t).id === location.hash.slice(1));
+    /* Un enlace a un proyecto (#p-fraude) lo abre, al llegar a la página o desde cualquier parte de ella */
+    const de = hash => /^#p-/.test(hash) && tabs.find(t => panel(t).id === hash.slice(1)), pedido = de(location.hash);
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#p-"]'), t = a && de(a.hash); if (t) activar(t); });
     if (pedido) { activar(pedido); panel(pedido).scrollIntoView(); }
   });
 
@@ -275,12 +275,15 @@
     return Array.from({length: n}, (_, i) => ({x: (Math.floor(i / filas) + .5) * paso, y: (i % filas + .5) * paso, r: paso * .37, c: i < hallados ? fuerte : suelto}));
   }
   /* La primera vez, los casos llegan en fila desde la izquierda; después, solo cambia lo que cambia. */
-  function figura(P, dibujar) {
+  function figura(P, dibujar, alto = () => P.c.clientWidth < 520 ? 214 : 158) {
     let vista = quieto;
     const entrada = metas => P.llegar(metas, () => ({x: -14, y: P.h * (.15 + .7 * Math.random()), c: COLOR.medio}), {dur: 900, paso: 1300 / metas.length});
-    alCambiarAncho(P.c, () => vista ? dibujar(1) : P.medir(P.c.clientWidth < 520 ? 214 : 158));
+    alCambiarAncho(P.c, () => vista ? dibujar(1) : P.medir(alto()));
     alVer(P.c, () => { vista = true; dibujar(quieto ? 1 : 1900, entrada); });
   }
+
+  /* Un texto dentro de la figura */
+  const rotulo = (g, t, x, y, {tam = 15, peso = 400, color = COLOR.gris, en = 'left'} = {}) => { g.font = `${peso} ${tam}px "Source Sans 3", "Helvetica Neue", Arial, sans-serif`; g.textAlign = en; g.fillStyle = rgb(color); g.fillText(t, x, y); };
 
   /* ---------- Fraude: alertas y fraudes hallados ---------- */
   bloque('fraude', () => {
@@ -318,6 +321,107 @@
     elegir($('#insolvencia-metodo'), v => { metodo = v; dibujar(800); });
     rango.addEventListener('input', () => dibujar(260));
     figura(P, dibujar);
+  });
+
+  /* ---------- Siniestralidad: lo que cuesta cada grupo por cada 100 euros que paga ---------- */
+  bloque('siniestralidad', () => {
+    const D = window.PROYECTOS.siniestralidad, P = new Puntos($('#siniestralidad-lienzo'));
+    const CADA = 5, FILA = 4, PIE = 50, puntos = v => Math.round(v / CADA), alto = () => P.c.clientWidth < 520 ? 178 : 258;
+    const cupo = D.igual.map((v, i) => Math.max(puntos(v), puntos(D.riesgo[i]))), pisos = Math.ceil(Math.max(...cupo) / FILA);
+    let tarifa = 'igual', de = D.igual.map(() => 0), hasta = D.igual, t0 = 0, dura = 1, paso = 1;
+    const avance = () => quieto ? 1 : Math.min(1, (performance.now() - t0) / dura), valor = i => mezcla(de[i], hasta[i], 1 - Math.pow(1 - avance(), 3));
+    P.fondo = g => {
+      const base = P.h - PIE, ancho = P.w / hasta.length, y = base - 2 - 100 / CADA / FILA * paso;
+      g.fillStyle = rgb(COLOR.falsa); g.fillRect(0, base, P.w, 1);
+      g.strokeStyle = rgb(COLOR.tinta); g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(0, y); g.lineTo(P.w, y); g.stroke(); g.setLineDash([]);
+      hasta.forEach((_, i) => { const v = valor(i); rotulo(g, miles(v), (i + .5) * ancho, base + 18, {tam: 15, peso: 600, color: v > 100.5 ? COLOR.lacaTexto : COLOR.tinta, en: 'center'}); });
+      rotulo(g, 'Menor riesgo', 0, P.h - 7); rotulo(g, 'Mayor riesgo', P.w, P.h - 7, {en: 'right'});
+    };
+    function dibujar(dur = 900, entrada) {
+      if (!P.c.clientWidth) return;
+      P.medir(alto());
+      const ancho = P.w / hasta.length, base = P.h - PIE;
+      paso = Math.min((base - 6) / pisos, (ancho - 5) / FILA); de = de.map((_, i) => valor(i)); hasta = D[tarifa]; t0 = performance.now(); dura = dur;
+      /* Cada grupo conserva sus puntos: los que sobran se apagan en su lugar */
+      const metas = cupo.flatMap((n, i) => Array.from({length: n}, (_, j) => ({x: (i + .5) * ancho + (j % FILA - (FILA - 1) / 2) * paso, y: base - 2 - (Math.floor(j / FILA) + .5) * paso, r: paso * .4, a: j < puntos(hasta[i]) ? 1 : 0, c: j < 100 / CADA ? COLOR.dato : COLOR.laca})));
+      if (entrada) entrada(metas); else P.ir(metas, {dur});
+      [['menor', 0], ['mayor', hasta.length - 1]].forEach(([k, i]) => contar($('#siniestralidad-' + k), hasta[i], v => `${Math.round(v)}\u00a0€`, dur));
+    }
+    elegir($('#siniestralidad-tarifa'), v => { tarifa = v; dibujar(); });
+    figura(P, dibujar, alto);
+  });
+
+  /* ---------- Anomalías: ataques conocidos y nuevos que detecta cada modelo con el mismo margen de falsas alarmas ---------- */
+  bloque('anomalias', () => {
+    const D = window.PROYECTOS.anomalias, rango = $('#anomalias-margen'), caja = $('#anomalias-casos');
+    const NOTA = {ataques: 'Reconoce lo que ya vio. Con pocas falsas alarmas, los ataques nuevos pasan casi inadvertidos.', normal: 'No conoce ningún ataque: alerta sobre todo lo que se aparta del tráfico habitual.', ambos: 'Los dos modelos se reparten el mismo margen de falsas alarmas.'};
+    let modelo = 'normal';
+    caja.innerHTML = ['Ataques conocidos', 'Ataques nuevos'].map(t => `<div><p><b></b>${t}</p><div>${Array.from({length: 100}, (_, j) => `<i style="--n:${j}"></i>`).join('')}</div></div>`).join('');
+    const ver = (dur = 600) => {
+      const [conocidos, nuevos, falsas] = D[modelo][Math.round((rango.value - 1) * 2)];
+      [conocidos, nuevos].forEach((si, k) => { const d = caja.children[k]; contar($('b', d), si, v => `${Math.round(v)} de 100`, dur); $$('i', d).forEach((x, j) => x.classList.toggle('si', j < si)); });
+      contar($('#anomalias-falsas'), falsas, miles, dur); $('#anomalias-n').textContent = `${(+rango.value).toLocaleString('es-CO')}\u00a0%`; $('#anomalias-nota').textContent = NOTA[modelo];
+    };
+    elegir($('#anomalias-modelo'), v => { modelo = v; ver(); });
+    rango.addEventListener('input', () => ver(200)); alVer(caja, () => ver(1100));
+  });
+
+  /* ---------- Juan: el riesgo de un conductor, con el mismo cálculo del asesor de seguros ---------- */
+  bloque('juan', () => {
+    const D = window.PROYECTOS.juan, P = new Puntos($('#juan-lienzo')), edad = $('#juan-edad'), anios = $('#juan-anios');
+    let zona = 'grande', reciente = false, guardado = anios.value;
+    const factor = (tabla, v) => tabla.find(([tope]) => v <= tope)[1];
+    function dibujar(dur = 500, entrada) {
+      if (!P.c.clientWidth) return;
+      const partes = [['el historial', reciente ? D.reciente : factor(D.historial, +anios.value)], ['la edad', factor(D.edad, +edad.value)], ['el lugar donde circula', D.zona[zona]]];
+      const siniestros = partes.reduce((f, [, x]) => f * x, D.base), n = Math.round((1 - Math.exp(-siniestros)) * 100), metas = casos(P, 100, n, {tope: 40});
+      if (entrada) entrada(metas); else P.ir(metas, {dur});
+      $('#juan-edad-n').textContent = `${edad.value} años`; $('#juan-anios-n').textContent = anios.value;
+      contar($('#juan-casos'), n, v => `${Math.round(v)} de 100`, dur); contar($('#juan-veces'), siniestros / D.promedio, v => '×' + decimal(v), dur);
+      const pesan = partes.filter(([, x]) => Math.abs(Math.log(x)) > .05).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1]))).map(([t, x]) => `${t} (×${decimal(x, 2)})`);
+      $('#juan-nota').textContent = pesan.length ? `Lo que más influye: ${pesan.join(', ').replace(/, ([^,(]*\([^)]*\))$/, ' y $1')}.` : 'Ninguna característica se aleja mucho de la referencia del modelo.';
+    }
+    /* Nadie puede llevar más años asegurado que los que tiene desde los 18 */
+    const tope = () => Math.min(20, edad.value - 18);
+    edad.addEventListener('input', () => { if (+anios.value > tope()) anios.value = tope(); anios.max = tope(); dibujar(260); });
+    anios.addEventListener('input', () => dibujar(260));
+    elegir($('#juan-zona'), v => { zona = v; dibujar(); });
+    /* Con un siniestro reciente, los años sin siniestros vuelven a cero */
+    elegir($('#juan-reciente'), v => {
+      if ((v === 'si') === reciente) return;
+      reciente = v === 'si'; anios.disabled = reciente;
+      if (reciente) { guardado = anios.value; anios.value = 0; } else anios.value = Math.min(guardado, tope());
+      dibujar();
+    });
+    figura(P, dibujar);
+  });
+
+  /* ---------- Promesa de entrega: qué tan cerca de la fecha prometida llega cada pedido ---------- */
+  bloque('promesa', () => {
+    const D = window.PROYECTOS.promesa, P = new Puntos($('#promesa-lienzo')), rango = $('#promesa-dias'), grupo = $('#promesa-metodo');
+    const DIAS = D.tienda[2].length, PIE = 28, TECHO = 26, PILA = Math.max(...[D.tienda, ...D.modelo].map(f => Math.max(...f[2]))), alto = () => P.c.clientWidth < 520 ? 226 : 290;
+    const x = dia => (dia - D.desde + .5) * P.w / DIAS, parecida = D.modelo.reduce((m, f, i) => Math.abs(f[0] - D.tienda[0]) < Math.abs(D.modelo[m][0] - D.tienda[0]) ? i : m, 0);
+    let metodo = 'modelo', guardado = rango.value;
+    P.fondo = g => {
+      const base = P.h - PIE, hoy = x(.5);
+      g.fillStyle = rgb(COLOR.falsa); g.fillRect(0, base, P.w, 1);
+      g.strokeStyle = rgb(COLOR.tinta); g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(hoy, 4); g.lineTo(hoy, base); g.stroke(); g.setLineDash([]);
+      rotulo(g, 'Fecha prometida', hoy - 9, 16, {color: COLOR.tinta, peso: 600, en: 'right'}); rotulo(g, 'Tarde', hoy + 9, 16, {color: COLOR.lacaTexto, peso: 600});
+      rotulo(g, '30 días antes', x(-30), P.h - 7, {en: 'center'}); [-20, -10].forEach(d => rotulo(g, -d, x(d), P.h - 7, {en: 'center'}));
+      if (P.w < 520) rotulo(g, 10, x(10), P.h - 7, {en: 'center'}); else rotulo(g, '10 días después', P.w, P.h - 7, {en: 'right'});
+    };
+    function dibujar(dur = 700, entrada) {
+      if (!P.c.clientWidth) return;
+      P.medir(alto());
+      const [dias, tiempo, pedidos] = metodo === 'tienda' ? D.tienda : D.modelo[+rango.value], base = P.h - PIE, paso = Math.min(P.w / DIAS, (base - TECHO) / PILA);
+      const metas = pedidos.flatMap((n, i) => Array.from({length: n}, (_, k) => ({x: x(D.desde + i), y: base - 2 - (k + .5) * paso, r: paso * .42, c: D.desde + i > 0 ? COLOR.laca : COLOR.dato})));
+      if (entrada) entrada(metas); else P.ir(metas, {dur});
+      contar($('#promesa-n'), dias, decimal, dur); contar($('#promesa-tiempo'), tiempo, v => `${decimal(v)}\u00a0%`, dur); contar($('#promesa-antes'), dias - D.reales, v => `${decimal(v)} días`, dur);
+    }
+    const marcar = v => { metodo = v; $$('button', grupo).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+    elegir(grupo, v => { if (v === metodo) return; metodo = v; if (v === 'tienda') { guardado = rango.value; rango.value = parecida; } else rango.value = guardado; dibujar(900); });
+    rango.addEventListener('input', () => { marcar('modelo'); dibujar(260); });
+    figura(P, dibujar, alto);
   });
 
   /* ---------- Lili: tres versiones con los mismos casos ---------- */

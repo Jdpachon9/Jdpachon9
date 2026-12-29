@@ -20,6 +20,7 @@ const casos=[
 
 /* Lo que promete el botón de la página: una vacante, ayuda para el negocio o los demás asistentes */
 casos.push(['Busco un científico de datos','jd'],['tengo una vacante de analista de datos','jd'],['Tengo una vacante','jd'],['estamos en un proceso de selección','jd'],['necesito un analista de datos para mi empresa','jd'],['estás disponible para trabajar','jd'],['cómo te contacto','jd'],['tiene whatsapp','jd'],['cuál es su correo','jd'],['quién es Mary','jd'],['dónde leo el informe diario','jd'],['me comparte su hoja de vida','jd'],['tiene cv','jd'],['qué es la mesa ejecutiva','jd'],
+['qué es Juan, el asesor de seguros','jd'],['qué proyectos tiene de logística','jd'],['tiene experiencia en seguros','jd'],['qué hizo en ciberseguridad','jd'],['cómo funciona el proyecto de siniestralidad','jd'],['la promesa de entrega qué es','jd'],['qué proyectos ha hecho','jd'],['Juan, qué proyectos tiene','jd'],['tiene experiencia en ciencia de datos','jd'],
 ['necesito ayuda con mi negocio','negocio'],['Mejorar mi negocio','negocio'],['quiero mejorar mi empresa','negocio'],['busco asesoría para mi empresa','negocio'],['mi negocio va mal','negocio'],['Vendo poco','primeros'],['Vendo, pero no queda dinero','ruta:cuentas'],['mi negocio pierde plata','ruta:cuentas'],['La operación es lenta','cuello'],['Quiero automatizar tareas','automatizar'],['Contratar personas','contratar'],['vender por whatsapp','enlinea']);
 
 /* El ejemplo muestra las cuentas completas, deja la ficha llena y se puede seguir conversando sobre él */
@@ -47,6 +48,15 @@ for (const [t, v] of montos) if (Asesor.leerMonto(t) !== v) falla('monto', t, '�
 for (const [t, v] of ventas) if (Asesor.leerVentas(t) !== v) falla('ventas', t, '→', Asesor.leerVentas(t), 'y se esperaba', v);
 for (const [t, f] of fichas) { const g = Asesor.responder(Asesor.nuevo(), t).estado.ficha; for (const k in f) if (g[k] !== f[k]) falla('ficha', k, '→', g[k], 'y se esperaba', f[k], '|', t); }
 
+/* Cada proyecto tiene su propia respuesta, y el enlace abre un panel que existe en la página */
+const PROYECTOS = [['qué es el asesor de seguros Juan', '#p-juan'], ['cómo funciona el proyecto de siniestralidad', '#p-siniestralidad'], ['qué proyectos tiene de seguros', '#p-siniestralidad'], ['qué hizo en ciberseguridad', '#p-anomalias'], ['detección de anomalías', '#p-anomalias'], ['qué experiencia tiene en logística', '#p-promesa'], ['qué es la promesa de entrega', '#p-promesa'], ['qué experiencia tiene en bancos', '#proyectos']];
+const pagina = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+for (const [m, destino] of PROYECTOS) {
+  const ir = Asesor.responder(Asesor.nuevo(), m).respuesta.bloques.find(b => b.t === 'ir' && b.u[0] === '#');
+  if (!ir || ir.u !== destino) falla('proyecto', m, '→', ir && ir.u, 'y se esperaba', destino);
+}
+for (const j of require('../asesor/conocimiento.js').JD) if (j.irA && !pagina.includes(`id="${j.irA[1].slice(1)}"`)) falla('enlace sin destino', j.irA[1]);
+
 /* El ejemplo */
 const ejemplo = Asesor.responder(Asesor.nuevo(), 'Ver un ejemplo de análisis');
 if (!/caso ficticio/.test(ejemplo.respuesta.bloques[0].x) || !ejemplo.respuesta.bloques.some(b => b.t === 'puntos') || !ejemplo.estado.ficha.precio) falla('ejemplo', ejemplo.respuesta);
@@ -71,5 +81,5 @@ for (const x of new Set(textos)) if (TUTEO.test(x)) falla('tuteo', x);
 for (const x of new Set(textos)) if (/\bVera\b|Juan David(?! Pachón Moya, ingeniero)|mi creador/.test(x) && !/^Hola, soy Juan/.test(x)) falla('tercera persona', x);
 if (K.TEMAS.some(t => t.s.includes('Contactar a Juan David'))) falla('sugerencia en tercera persona');
 
-console.log(`${casos.length + montos.length + ventas.length + fichas.length + EJEMPLO.length + 2 + vistas.size} pruebas, ${fallas} fallas`);
+console.log(`${PROYECTOS.length + casos.length + montos.length + ventas.length + fichas.length + EJEMPLO.length + 2 + vistas.size} pruebas, ${fallas} fallas`);
 process.exit(fallas ? 1 : 0);

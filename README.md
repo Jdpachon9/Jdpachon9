@@ -8,7 +8,7 @@ La extensión de mi hoja de vida: proyectos de datos y agentes de IA, experienci
 
 ## La idea
 
-Cada punto de la página representa un caso de mis proyectos. En la portada son las 300 quejas simuladas que clasificó el [centro de control](https://github.com/Jdpachon9/centro-control-quejas-ia); se agrupan por motivo, canal o respuesta, y al seleccionar una se lee el texto, con los datos personales protegidos. En el proyecto de [fraude](https://github.com/Jdpachon9/fraude-pagos-inmediatos) son las alertas que revisa el equipo, y un control permite comparar las reglas vigentes con el modelo; en el de insolvencia son las quiebras ocurridas.
+Cada punto de la página representa un caso de mis proyectos. En la portada son las 300 quejas simuladas que clasificó el [centro de control](https://github.com/Jdpachon9/centro-control-quejas-ia); se agrupan por motivo, canal o respuesta, y al seleccionar una se lee el texto, con los datos personales protegidos. En el proyecto de [fraude](https://github.com/Jdpachon9/fraude-pagos-inmediatos) son las alertas que revisa el equipo, y un control permite comparar las reglas vigentes con el modelo; en el de insolvencia son las quiebras ocurridas. En [siniestralidad](https://github.com/Jdpachon9/siniestralidad-seguros), cada punto son cinco euros de siniestros por cada cien de prima; en [anomalías de red](https://github.com/Jdpachon9/anomalias-ciberseguridad), uno de cada cien ataques; en la [promesa de entrega](https://github.com/Jdpachon9/promesa-entrega-ecommerce), cien pedidos; y en [Juan](https://github.com/Jdpachon9/juan-asesor-seguros), el asesor de seguros, un conductor con el perfil que la persona elige.
 
 La misma idea recorre las demás secciones, siempre con las cifras de cada proyecto:
 
@@ -20,7 +20,7 @@ La misma idea recorre las demás secciones, siempre con las cifras de cada proye
 
 Cada figura cuenta su historia una vez, mientras está a la vista, y después queda quieta. Hay un botón para pausarlas y, si el equipo tiene activa la opción de reducir movimiento, aparecen en su estado final.
 
-Cada proyecto se lee en menos de un minuto: el resultado, el problema, la decisión que tomé y lo que demuestra, con una etiqueta que indica si los datos son reales, públicos o simulados. El método completo está plegado en «Cómo lo hice».
+Cada proyecto se lee en menos de un minuto: el resultado, el problema, la decisión que tomé y lo que demuestra, con una etiqueta que indica si los datos son reales, públicos o simulados. El método completo está plegado en «Cómo lo hice». Un enlace como `juandavidpachonmoya.com/#p-siniestralidad` abre directamente ese proyecto.
 
 La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo en el que apliqué la herramienta.
 
@@ -42,7 +42,7 @@ Un solo botón, «Conversemos», acompaña la lectura. Abre un panel con dos man
 
 ## Juan, en versión virtual
 
-El asistente habla en primera persona, con mi experiencia y los aprendizajes de mis emprendimientos, y siempre se identifica como una versión virtual. Responde sobre vacantes y experiencia, y puede mostrar el método con un caso de ejemplo. Interpreta cifras escritas de forma cotidiana («me cuesta 9 mil», «60 al día») y completa una ficha del negocio. Con esa información calcula margen, punto de equilibrio, costo por cliente, meses de caja y peor escenario, y entrega un diagnóstico con una prueba para dos semanas.
+El asistente habla en primera persona, con mi experiencia y los aprendizajes de mis emprendimientos, y siempre se identifica como una versión virtual. Es distinto de Juan, el asesor de seguros, que es uno de los proyectos. Responde sobre vacantes y experiencia, y puede mostrar el método con un caso de ejemplo. Interpreta cifras escritas de forma cotidiana («me cuesta 9 mil», «60 al día») y completa una ficha del negocio. Con esa información calcula margen, punto de equilibrio, costo por cliente, meses de caja y peor escenario, y entrega un diagnóstico con una prueba para dos semanas.
 
 - Funciona con reglas, sin IA generativa. La conversación permanece en el navegador de quien consulta.
 - Las cifras del negocio las calcula el programa con lo que la persona escribió.
