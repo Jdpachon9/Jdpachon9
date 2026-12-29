@@ -12,6 +12,8 @@ window.Diario = (() => {
     return {dia: d, mes: MESES[m - 1], anio: a, semana, larga: `${semana} ${d} de ${MESES[m - 1]} de ${a}`};
   };
   const pdf = iso => `${BASE}informes/${iso}.pdf`;
+  /* La edición se cierra la noche anterior: aquí se muestra solo cuando empieza su día en Colombia (AAAA-MM-DD). */
+  const hoy = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'America/Bogota'});
 
   /* El PDF está en otro dominio y allí el navegador no aplica «download»: se trae completo y se guarda con su nombre.
      Si algo falla, el enlace se abre como cualquier otro. */
@@ -29,5 +31,8 @@ window.Diario = (() => {
   });
 
   let lista = null;     // la lista se pide una sola vez por visita
-  return {BASE, fecha, pdf, recientes: () => lista = lista || traer('ediciones.json', 'json'), archivo: () => traer('archivo.json', 'json'), pagina: iso => traer(`ediciones/${iso}.html`, 'text')};
+  return {BASE, fecha, hoy, pdf,
+    recientes: () => lista = lista || traer('ediciones.json', 'json').then(x => x.filter(e => e.fecha <= hoy())),
+    archivo: () => traer('archivo.json', 'json').then(x => x.filter(e => e[0] <= hoy())),
+    pagina: iso => traer(`ediciones/${iso}.html`, 'text')};
 })();

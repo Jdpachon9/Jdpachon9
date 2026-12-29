@@ -441,7 +441,7 @@
   bloque('invitación', () => {
     const D = window.Diario, foto = $('#hoy-hoja img'), pdf = $('#hoy-pdf');
     async function poner(e, propia) {
-      const f = D.fecha(e.fecha), hoy = new Date().toLocaleDateString('en-CA', {timeZone: 'America/Bogota'}) === e.fecha;
+      const f = D.fecha(e.fecha), hoy = D.hoy() === e.fecha;
       const imagen = new Image(); imagen.src = propia ? e.portada : D.BASE + e.portada; try { await imagen.decode(); } catch (x) { if (!propia) return; }
       foto.src = imagen.src;
       $('#hoy-fecha').textContent = `Informe diario, ${f.semana} ${f.dia} de ${f.mes}`;
