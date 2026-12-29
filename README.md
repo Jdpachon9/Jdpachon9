@@ -10,16 +10,20 @@ Fundé dos negocios digitales. PriceX comparaba precios de tecnología entre gra
 
 ## Productos con IA
 
+- [Juan](https://github.com/Jdpachon9/juan-asesor-seguros): asesor de seguros que orienta sobre coberturas y reclamaciones y estima el riesgo de siniestros en autos con un modelo de machine learning. [Calcular un riesgo](https://juandavidpachonmoya.com/#p-juan).
 - [Lili](https://github.com/Jdpachon9/pricex-2): asistente de compras. La persona describe lo que necesita y recibe tres opciones con la razón de cada una. [Probar el chat](https://pricex-2.streamlit.app/).
 - [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): seis agentes con rol de vicepresidente revisan cada mañana fuentes especializadas y publican un informe de hasta tres páginas sobre la IA aplicada a los negocios. [Informe del día](https://juandavidpachonmoya.com/mesa/).
 - [Quejas de un banco](https://github.com/Jdpachon9/centro-control-quejas-ia): la IA clasifica cada queja y reglas fijas asignan el plazo legal. Incluye tablero en Power BI.
 
 ## Ciencia de datos y analítica
 
+- [Siniestralidad en seguros de autos](https://github.com/Jdpachon9/siniestralidad-seguros): 678 mil pólizas reales. Con una prima igual para todos, el 10 % más riesgoso de la cartera tendría una siniestralidad del 284 %; con una prima según el riesgo, del 102 %.
 - [Fraude en transferencias inmediatas](https://github.com/Jdpachon9/fraude-pagos-inmediatos): datos simulados de un banco, depuración en Python, SQL y un modelo que detecta el 70 % del fraude frente al 15 % de las reglas actuales. [Tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/).
+- [Anomalías en el tráfico de red](https://github.com/Jdpachon9/anomalias-ciberseguridad): con el mismo margen de falsas alarmas, los modelos que solo conocen el tráfico normal detectan más de la mitad de los ataques nuevos; uno entrenado con ataques conocidos, el 7 %.
+- [Promesa de entrega en comercio electrónico](https://github.com/Jdpachon9/promesa-entrega-ecommerce): 96 mil pedidos reales de Olist en una bodega DuckDB y un modelo que promete 4,7 días menos con la misma puntualidad.
 - [Bodega de datos del transporte de carga](https://github.com/Jdpachon9/bodega-datos-transporte): cerca de 13 millones de registros públicos integrados en un modelo dimensional.
 
-En los proyectos con IA, la programación la realiza en gran parte la IA. Mi aporte está en elegir el problema, definir las reglas, decidir cómo se mide el resultado y qué cambiar a partir de la evidencia.
+En los proyectos con IA, la programación la realiza en gran parte la IA. Mi aporte está en elegir el problema, definir las reglas, decidir cómo se mide el resultado y qué cambiar a partir de la evidencia. En los más recientes, la IA apoyó también el planteamiento, y así lo indica cada repositorio.
 
 ## Experiencia
 
