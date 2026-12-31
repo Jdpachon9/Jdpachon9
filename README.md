@@ -10,10 +10,14 @@ Fundé dos negocios digitales. PriceX comparaba precios de tecnología entre gra
 
 ## Productos con IA
 
+- [Violeta](https://github.com/Jdpachon9/violeta): asesora de seguros por chat. Orienta sobre cualquier ramo, compara cotizaciones y prepara el reclamo con los plazos y las normas que aplican. [Consultar a Violeta](https://jdpachon9.github.io/violeta/).
+- [Warren](https://github.com/Jdpachon9/warren): asesor de finanzas personales por chat. Organiza el mes, arma el plan de pago de las deudas y calcula créditos y liquidaciones con cifras oficiales. [Consultar a Warren](https://jdpachon9.github.io/warren/).
 - [Juan](https://github.com/Jdpachon9/juan-asesor-seguros): asesor de seguros que orienta sobre coberturas y reclamaciones y estima el riesgo de siniestros en autos con un modelo de machine learning. [Calcular un riesgo](https://juandavidpachonmoya.com/#p-juan).
 - [Lili](https://github.com/Jdpachon9/pricex-2): asistente de compras. La persona describe lo que necesita y recibe tres opciones con la razón de cada una. [Probar el chat](https://pricex-2.streamlit.app/).
 - [Mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva): seis agentes con rol de vicepresidente revisan cada mañana fuentes especializadas y publican un informe de hasta tres páginas sobre la IA aplicada a los negocios. [Informe del día](https://juandavidpachonmoya.com/mesa/).
 - [Quejas de un banco](https://github.com/Jdpachon9/centro-control-quejas-ia): la IA clasifica cada queja y reglas fijas asignan el plazo legal. Incluye tablero en Power BI.
+
+Cada producto parte de una hipótesis de valor y continúa, cambia o se cierra según la evidencia. [Ver el portafolio de productos](https://juandavidpachonmoya.com/#productos).
 
 ## Ciencia de datos y analítica
 
