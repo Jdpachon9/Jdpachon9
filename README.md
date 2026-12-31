@@ -17,7 +17,7 @@ Fundé dos negocios digitales. PriceX comparaba precios de tecnología entre gra
 
 ## Ciencia de datos y analítica
 
-- [Siniestralidad en seguros de autos](https://github.com/Jdpachon9/siniestralidad-seguros): 678 mil pólizas reales. Con una prima igual para todos, el 10 % más riesgoso de la cartera tendría una siniestralidad del 284 %; con una prima según el riesgo, del 102 %.
+- [Siniestralidad en seguros de autos](https://github.com/Jdpachon9/siniestralidad-seguros): 678 mil pólizas reales. Con una prima igual para todos, el 10 % más riesgoso de la cartera tendría una siniestralidad del 269 %; con una prima según el riesgo, del 97 %.
 - [Fraude en transferencias inmediatas](https://github.com/Jdpachon9/fraude-pagos-inmediatos): datos simulados de un banco, depuración en Python, SQL y un modelo que detecta el 70 % del fraude frente al 15 % de las reglas actuales. [Tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/).
 - [Anomalías en el tráfico de red](https://github.com/Jdpachon9/anomalias-ciberseguridad): con el mismo margen de falsas alarmas, los modelos que solo conocen el tráfico normal detectan más de la mitad de los ataques nuevos; uno entrenado con ataques conocidos, el 7 %.
 - [Promesa de entrega en comercio electrónico](https://github.com/Jdpachon9/promesa-entrega-ecommerce): 96 mil pedidos reales de Olist en una bodega DuckDB y un modelo que promete 4,7 días menos con la misma puntualidad.
