@@ -323,7 +323,7 @@
     figura(P, dibujar);
   });
 
-  /* ---------- Siniestralidad: lo que cuesta cada grupo por cada 100 euros que paga ---------- */
+  /* ---------- Siniestralidad: lo que cuesta cada grupo por cada $100.000 que paga, en miles de pesos ---------- */
   bloque('siniestralidad', () => {
     const D = window.PROYECTOS.siniestralidad, P = new Puntos($('#siniestralidad-lienzo'));
     const CADA = 5, FILA = 4, PIE = 50, puntos = v => Math.round(v / CADA), alto = () => P.c.clientWidth < 520 ? 178 : 258;
@@ -345,7 +345,7 @@
       /* Cada grupo conserva sus puntos: los que sobran se apagan en su lugar */
       const metas = cupo.flatMap((n, i) => Array.from({length: n}, (_, j) => ({x: (i + .5) * ancho + (j % FILA - (FILA - 1) / 2) * paso, y: base - 2 - (Math.floor(j / FILA) + .5) * paso, r: paso * .4, a: j < puntos(hasta[i]) ? 1 : 0, c: j < 100 / CADA ? COLOR.dato : COLOR.laca})));
       if (entrada) entrada(metas); else P.ir(metas, {dur});
-      [['menor', 0], ['mayor', hasta.length - 1]].forEach(([k, i]) => contar($('#siniestralidad-' + k), hasta[i], v => `${Math.round(v)}\u00a0€`, dur));
+      [['menor', 0], ['mayor', hasta.length - 1]].forEach(([k, i]) => contar($('#siniestralidad-' + k), hasta[i], v => '$' + miles(Math.round(v) * 1000), dur));
     }
     elegir($('#siniestralidad-tarifa'), v => { tarifa = v; dibujar(); });
     figura(P, dibujar, alto);

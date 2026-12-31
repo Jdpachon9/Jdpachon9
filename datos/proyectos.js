@@ -32,18 +32,18 @@ window.PROYECTOS = {
     revisiones: [456, 913, 1370, 1825, 2281, 2738, 3195, 3650, 4107, 4562, 5019, 5475, 5933, 6390, 6845, 7301, 7756, 8214, 8669, 9128, 9583, 10039, 10494, 10951, 11408, 11864, 12322, 12777, 13233, 13689, 14145, 14600, 15058, 15515, 15971, 16426, 16882, 17341, 17796, 18253, 18707, 19166, 19622, 20077, 20533, 20991, 21446, 21902, 22358, 22819]
   },
   /* siniestralidad-seguros, resultados/metricas.json. Diez grupos con la misma exposición, de menor a mayor riesgo:
-     euros de siniestros por cada 100 de prima, si todos pagan lo mismo y si cada quien paga según su riesgo. */
+     pesos de siniestros por cada 100 de prima, si todos pagan lo mismo y si cada quien paga según su riesgo. */
   siniestralidad: {
-    igual: [45.607, 49.721, 60.298, 61.136, 80.701, 100.475, 114.016, 98.555, 144.262, 283.855],
-    riesgo: [110.628, 96.279, 103.08, 94.139, 112.16, 124.362, 122.093, 87.235, 98.497, 102.06]
+    igual: [47.103, 49.828, 66.283, 58.97, 66.222, 80.604, 96.667, 118.529, 146.611, 269.182],
+    riesgo: [118.574, 97.973, 113.76, 90.294, 90.97, 98.167, 101.78, 103.986, 100.891, 97.298]
   },
   /* siniestralidad-seguros, resultados/factores_juan.json: siniestros esperados al año en el perfil de referencia y
      lo que multiplica cada característica. Edad e historial traen el límite superior de cada rango. */
   juan: {
-    base: 0.054119, promedio: 0.07375,
-    edad: [[20, 1.2753], [25, 0.7562], [30, 0.5831], [40, 0.7013], [50, 1], [60, 0.9825], [70, 0.9072], [120, 0.9504]],
-    historial: [[0, 4.5812], [7, 2.5935], [13, 1.9394], [99, 1]], reciente: 7.7306,
-    zona: {rural: 0.8394, municipio: 1, intermedia: 1.1461, grande: 1.2495}
+    base: 0.053465, promedio: 0.073736,
+    edad: [[20, 1.271], [25, 0.7594], [30, 0.5872], [40, 0.6988], [50, 1], [60, 0.9733], [70, 0.9274], [120, 0.977]],
+    historial: [[0, 4.4936], [7, 2.59], [13, 1.9642], [99, 1]], reciente: 7.6795,
+    zona: {rural: 0.8335, municipio: 1, intermedia: 1.1557, grande: 1.2661}
   },
   /* anomalias-ciberseguridad, resultados/curva_deteccion.csv, con 1 a 10 falsas alarmas por cada 100 conexiones
      normales, de media en media. Cada fila: ataques conocidos y nuevos detectados de cada 100, y falsas alarmas. */
