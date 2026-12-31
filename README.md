@@ -6,7 +6,7 @@ Fundé dos negocios digitales. PriceX comparaba precios de tecnología entre gra
 
 ## Proyecto actual
 
-[Quilate](https://github.com/Jdpachon9/quilate) es una fintech en etapa de piloto para pequeños y medianos mineros. Cada venta de mineral se paga por Bre-B y queda registrada, de modo que el minero construye un historial con el que una entidad financiera puede otorgarle crédito. [Ver la aplicación](https://jdpachon9.github.io/quilate/).
+[Quilate](https://github.com/Jdpachon9/quilate) es el prototipo funcional de una fintech para pequeños y medianos mineros, en búsqueda de aliados para un primer piloto. Cada venta de mineral se paga por Bre-B y queda registrada, de modo que el minero construye un historial con el que una entidad financiera puede otorgarle crédito. [Ver la aplicación](https://jdpachon9.github.io/quilate/).
 
 ## Productos con IA
 
