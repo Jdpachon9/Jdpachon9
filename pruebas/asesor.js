@@ -23,6 +23,9 @@ casos.push(['Busco un científico de datos','jd'],['tengo una vacante de analist
 ['qué es Juan, el asesor de seguros','jd'],['qué proyectos tiene de logística','jd'],['tiene experiencia en seguros','jd'],['qué hizo en ciberseguridad','jd'],['cómo funciona el proyecto de siniestralidad','jd'],['la promesa de entrega qué es','jd'],['qué proyectos ha hecho','jd'],['Juan, qué proyectos tiene','jd'],['tiene experiencia en ciencia de datos','jd'],
 ['necesito ayuda con mi negocio','negocio'],['Mejorar mi negocio','negocio'],['quiero mejorar mi empresa','negocio'],['busco asesoría para mi empresa','negocio'],['mi negocio va mal','negocio'],['Vendo poco','primeros'],['Vendo, pero no queda dinero','ruta:cuentas'],['mi negocio pierde plata','ruta:cuentas'],['La operación es lenta','cuello'],['Quiero automatizar tareas','automatizar'],['Contratar personas','contratar'],['vender por whatsapp','enlinea']);
 
+/* Los productos: cada uno responde por su nombre, y las preguntas sobre el portafolio llevan al tablero */
+const PRODUCTOS = [['quién es Violeta', /asesora virtual de seguros/], ['qué hace Warren', /finanzas personales/], ['qué productos tiene', /siete productos/], ['qué productos puedo probar', /siete productos/], ['qué sabe de Value Management', /dos prácticas/], ['Lean Portfolio Management', /dos prácticas/], ['qué es Quilate', /prototipo funcional/], ['qué experiencia tiene en el sector financiero', /seis frentes/]];
+
 /* El ejemplo muestra las cuentas completas, deja la ficha llena y se puede seguir conversando sobre él */
 const EJEMPLO = [['¿Y si aumento el precio 10 %?', /Punto de equilibrio/], ['¿Conviene más ajustar el precio o vender más?', /ganancia adicional/]];
 
@@ -50,6 +53,7 @@ for (const [t, f] of fichas) { const g = Asesor.responder(Asesor.nuevo(), t).est
 
 /* Cada proyecto tiene su propia respuesta, y el enlace abre un panel que existe en la página */
 const PROYECTOS = [['qué es el asesor de seguros Juan', '#p-juan'], ['cómo funciona el proyecto de siniestralidad', '#p-siniestralidad'], ['qué proyectos tiene de seguros', '#p-siniestralidad'], ['qué hizo en ciberseguridad', '#p-anomalias'], ['detección de anomalías', '#p-anomalias'], ['qué experiencia tiene en logística', '#p-promesa'], ['qué es la promesa de entrega', '#p-promesa'], ['qué experiencia tiene en bancos', '#proyectos']];
+for (const [m, e] of PRODUCTOS) { const x = Asesor.responder(Asesor.nuevo(), m).respuesta.bloques.map(y => y.x).flat().join(' '); if (!e.test(x)) falla('producto', m, '→', x.slice(0, 160)); }
 const pagina = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
 for (const [m, destino] of PROYECTOS) {
   const ir = Asesor.responder(Asesor.nuevo(), m).respuesta.bloques.find(b => b.t === 'ir' && b.u[0] === '#');
@@ -81,5 +85,5 @@ for (const x of new Set(textos)) if (TUTEO.test(x)) falla('tuteo', x);
 for (const x of new Set(textos)) if (/\bVera\b|Juan David(?! Pachón Moya, ingeniero)|mi creador/.test(x) && !/^Hola, soy Juan/.test(x)) falla('tercera persona', x);
 if (K.TEMAS.some(t => t.s.includes('Contactar a Juan David'))) falla('sugerencia en tercera persona');
 
-console.log(`${PROYECTOS.length + casos.length + montos.length + ventas.length + fichas.length + EJEMPLO.length + 2 + vistas.size} pruebas, ${fallas} fallas`);
+console.log(`${PRODUCTOS.length + PROYECTOS.length + casos.length + montos.length + ventas.length + fichas.length + EJEMPLO.length + 2 + vistas.size} pruebas, ${fallas} fallas`);
 process.exit(fallas ? 1 : 0);

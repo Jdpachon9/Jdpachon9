@@ -1,5 +1,5 @@
 /* El botón «Conversemos». Acompaña la lectura y abre un panel con dos maneras de hablar con Juan y, debajo, la invitación
-   a conocer a Lili y a Mary. Los textos están en index.html (#conversa). */
+   a conocer a los asistentes. Los textos están en index.html (#conversa). */
 (function () {
   'use strict';
   const {$, $$, bloque} = window.Motor;

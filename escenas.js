@@ -267,6 +267,23 @@
     alVer($('#mesa-areas'), () => $('#mesa-areas').classList.add('visto'));
   });
 
+  /* ---------- Productos: los fondos de Violeta y de Warren, los mismos de sus páginas ---------- */
+  bloque('vitrina', () => {
+    const T = 2 * Math.PI, {abs, cos, sin} = Math, petalos = (r, hondo, p) => t => r * (1 - hondo + hondo * abs(cos(2.5 * t)) ** p), fuera = petalos(1, .36, .55), dentro = petalos(1, .3, .7);
+    const CAPAS = [[t => .6 * fuera(t), fuera, 40, 10], [t => .36 * dentro(t), t => .66 * fuera(t), 25, 8], [() => .15, t => .4 * dentro(t), 15, 6]];
+    const FIGURAS = {
+      /* Una flor de líneas finas, que van y vienen entre dos envolventes */
+      flor(g, w) { const R = w / 2; for (const [a, b, m, n] of CAPAS) for (let k = 0; k < n; k++) for (let i = 0, pasos = m * 24; i <= pasos; i++) { const t = T * i / pasos, x = a(t), r = R * .985 * (x + (b(t) - x) * (.5 + .5 * sin(m * t + T * k / n))); g[i ? 'lineTo' : 'moveTo'](R + r * sin(t), R - r * cos(t)); } },
+      /* El interés compuesto: cada línea es lo que gana un mismo ahorro en treinta años a una tasa distinta */
+      interes(g, w, h) { for (let k = 0; k < 56; k++) { const tasa = .004 + .166 * (k / 55) ** 1.25; g.moveTo(-10, h * .99); for (let i = 1; i <= 160; i++) { const y = h * .99 - h * 1.3 * ((1 + tasa) ** (30 * i / 160) - 1) / 26; g.lineTo(-10 + (w + 20) * i / 160, y); if (y < -20) break; } } }
+    };
+    $$('[data-fondo]').forEach(c => {
+      let cerca = false;
+      const pintar = () => { const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d'); if (!cerca || !w) return; c.width = w * d; c.height = h * d; g.scale(d, d); g.lineWidth = .7; g.strokeStyle = getComputedStyle(c).color; g.beginPath(); FIGURAS[c.dataset.fondo](g, w, h); g.stroke(); };
+      alVer(c, () => { cerca = true; pintar(); }, '400px'); alCambiarAncho(c, pintar);
+    });
+  });
+
   /* ---------- Quilate: cómo se distribuye una venta ---------- */
   bloque('reparto', () => {
     const c = $('#reparto-lienzo'), P = new Puntos(c), VENTA = 1000000, N = 200, DESTINOS = ['minero', 'cuota', 'regalias', 'fondo'];

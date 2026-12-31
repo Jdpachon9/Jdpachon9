@@ -257,16 +257,16 @@
     if (pedido) { activar(pedido); panel(pedido).scrollIntoView(); }
   });
 
-  /* ---------- Lo que hago: en el celular son tarjetas, y tres puntos indican cuál se está viendo ---------- */
-  bloque('tarjetas', () => {
-    const caja = $('.hago__tres'), guia = document.createElement('div'), tarjetas = [...caja.children];
+  /* ---------- Lo que hago y los productos: en el celular son tarjetas que se deslizan, y unos puntos indican cuál se está viendo ---------- */
+  bloque('tarjetas', () => [['.hago__tres', 'Lo que hago'], ['.vitrina', 'Productos que puede usar']].forEach(([cual, nombre]) => {
+    const caja = $(cual), guia = document.createElement('div'), tarjetas = [...caja.children];
     guia.className = 'hago__guia'; guia.setAttribute('aria-hidden', 'true'); guia.innerHTML = '<i></i>'.repeat(tarjetas.length); caja.after(guia);
     const ob = new IntersectionObserver(es => es.forEach(e => guia.children[tarjetas.indexOf(e.target)].classList.toggle('si', e.isIntersecting)), {root: caja, threshold: .6});
     tarjetas.forEach(t => ob.observe(t));
     /* Lo que se desliza también se recorre con el teclado */
-    const cel = matchMedia('(max-width: 799px)'), poner = () => ['tabindex', 'role', 'aria-label'].forEach((k, i) => cel.matches ? caja.setAttribute(k, ['0', 'group', 'Lo que hago'][i]) : caja.removeAttribute(k));
+    const cel = matchMedia('(max-width: 799px)'), poner = () => ['tabindex', 'role', 'aria-label'].forEach((k, i) => cel.matches ? caja.setAttribute(k, ['0', 'group', nombre][i]) : caja.removeAttribute(k));
     poner(); cel.addEventListener('change', poner);
-  });
+  }));
 
   /* ---------- Una cuadrícula de casos, con los hallados primero ---------- */
   function casos(P, n, hallados, {cupo = n, tope = 18, fuerte = COLOR.laca, suelto = COLOR.falsa} = {}) {
@@ -490,6 +490,15 @@
     if (location.protocol.startsWith('http')) new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); traer(); } }, {rootMargin: '600px'}).observe($('#proyectos'));
   });
 
+  /* ---------- Productos: el tablero se completa al verlo, y un enlace a una fila (#n-quilate) la abre ---------- */
+  bloque('productos', () => {
+    const tablero = $('#tablero'), filas = $$('.fila', tablero), abrir = hash => { const f = filas.find(d => '#' + d.id === hash); if (f) f.open = true; return f; };
+    alVer(tablero, () => tablero.classList.add('visto'));
+    const pedida = abrir(location.hash); if (pedida) pedida.scrollIntoView();
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#n-"]'); if (a) abrir(a.hash); });
+    let antes = []; addEventListener('beforeprint', () => { antes = filas.map(d => d.open); filas.forEach(d => { d.open = true; }); }); addEventListener('afterprint', () => filas.forEach((d, i) => { d.open = antes[i]; }));
+  });
+
   /* ---------- PriceX: ventas necesarias para pagar una caída ---------- */
   bloque('caída', () => {
     const P = new Puntos($('#caida-lienzo')), rango = $('#caida-min');
@@ -546,5 +555,12 @@
       e.texto.trim().split(/\n\s*\n/).forEach(x => { const p = document.createElement('p'); p.textContent = x.trim(); d.append(p); });
       return d;
     }));
+  });
+  /* ---------- Un enlace con destino (#productos, #p-fraude, #n-quilate) se acomoda cuando la página termina de tomar su forma ---------- */
+  bloque('destino', () => {
+    const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (!d) return;
+    let movio = false; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { movio = true; }, {once: true, passive: true}));
+    const ir = () => { if (!movio) d.scrollIntoView({behavior: 'instant', block: 'start'}); };
+    addEventListener('load', () => document.fonts.ready.then(() => { ir(); setTimeout(ir, 500); }));
   });
 })();

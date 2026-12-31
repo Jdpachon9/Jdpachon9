@@ -2,7 +2,7 @@
 
 # Sitio personal de Juan David Pachón Moya
 
-La extensión de mi hoja de vida: proyectos de datos y agentes de IA, experiencia, emprendimientos y una demostración de cómo evalúo un negocio con cifras. Es un sitio estático, sin librerías ni servidor.
+La extensión de mi hoja de vida: proyectos de datos y agentes de IA, productos digitales que se pueden usar, experiencia y una demostración de cómo evalúo un negocio con cifras. Es un sitio estático, sin librerías ni servidor.
 
 [Ver el sitio](https://juandavidpachonmoya.com/)
 
@@ -24,6 +24,12 @@ Cada proyecto se lee en menos de un minuto: el resultado, el problema, la decisi
 
 La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo en el que apliqué la herramienta.
 
+## Los productos
+
+La sección tiene dos partes. La primera invita a usarlos: cada tarjeta parte de la pregunta de un usuario y abre el producto con esa pregunta. Son [Quilate](https://quilate.com.co/), [Lili](https://jdpachon9.github.io/pricex-2/optica/), [Violeta](https://jdpachon9.github.io/violeta/), [Warren](https://jdpachon9.github.io/warren/) y Juan. Las imágenes son capturas de los productos.
+
+La segunda es el tablero del portafolio, con Tecompro.co y PriceX incluidos: la hipótesis de valor, la evidencia, la etapa y la decisión de cada uno. Es la lógica del Value Management y del Lean Portfolio Management, aplicada a productos propios. Cada fila se abre y cuenta el caso; un enlace como `juandavidpachonmoya.com/#n-quilate` abre la fila de ese producto.
+
 ## El informe diario
 
 La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada día una edición de hasta tres páginas, con forma de periódico. Su portada aparece en la invitación del comienzo y en la pestaña del proyecto, y [juandavidpachonmoya.com/mesa](https://juandavidpachonmoya.com/mesa/) permite leerla completa, descargarla en PDF, compartirla y consultar las anteriores. El sitio lee las ediciones directamente del proyecto; si no responde, muestra la última portada guardada, con su fecha.
@@ -34,11 +40,11 @@ La [mesa ejecutiva](https://github.com/Jdpachon9/mesa-ejecutiva) publica cada d�
 
 ## En el celular
 
-La página tiene un diseño propio para pantallas de menos de 800 puntos: los proyectos son una lista de resultados que se abren en su lugar, lo que hago se recorre deslizando tarjetas y la barra se retira al bajar. Los estilos están reunidos al final de `estilos.css`, en la sección «Celular».
+La página tiene un diseño propio para pantallas de menos de 800 puntos: los proyectos son una lista de resultados que se abren en su lugar, lo que hago y los productos se recorren deslizando tarjetas, y la barra se retira al bajar. Los estilos están reunidos al final de `estilos.css`, en la sección «Celular».
 
 ## Contacto
 
-Un solo botón, «Conversemos», acompaña la lectura. Abre un panel con dos maneras de hablar conmigo y la invitación a conocer a Lili y a Mary, las asistentes que he creado. Los textos y los enlaces están en `#conversa`, en `index.html`. Al escribir un número en `datos/contacto.js`, los enlaces abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
+Un solo botón, «Conversemos», acompaña la lectura. Abre un panel con dos maneras de hablar conmigo y la invitación a conocer a los asistentes que he creado: Violeta, Warren, Lili y Mary. Los textos y los enlaces están en `#conversa`, en `index.html`. Al escribir un número en `datos/contacto.js`, los enlaces abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
 
 ## Juan, en versión virtual
 
