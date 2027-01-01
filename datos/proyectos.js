@@ -80,7 +80,7 @@ window.PROYECTOS = {
       [25.43, 99.2, [2, 0, 1, 0, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 6, 9, 9, 12, 14, 15, 16, 15, 13, 11, 9, 5, 4, 3, 1, 2, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]]
     ]
   },
-  /* pricex-2, README: casos en los que la mejor opción quedó en primer lugar */
+  /* lili/evaluacion, README: casos en los que la mejor opción quedó en primer lugar */
   lili: {total: 59, aciertos: [44, 58, 59]},
   /* bodega-datos-transporte, salidas/resultados_consultas */
   bodega: {

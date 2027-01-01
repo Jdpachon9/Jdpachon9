@@ -26,7 +26,7 @@ La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo e
 
 ## Los productos
 
-La sección tiene dos partes. La primera invita a usarlos: cada tarjeta parte de la pregunta de un usuario y abre el producto con esa pregunta. Son [Quilate](https://quilate.com.co/), [Lili](https://jdpachon9.github.io/pricex-2/optica/), [Violeta](https://jdpachon9.github.io/violeta/), [Warren](https://jdpachon9.github.io/warren/) y [Juan](https://juandavidpachonmoya.com/#asesor), el consultor empresarial, que atiende en la misma página. Las imágenes son capturas de los productos.
+La sección tiene dos partes. La primera invita a usarlos: cada tarjeta parte de la pregunta de un usuario y abre el producto con esa pregunta. Son [Quilate](https://quilate.com.co/), [Lili](https://jdpachon9.github.io/lili/), [Violeta](https://jdpachon9.github.io/violeta/), [Warren](https://jdpachon9.github.io/warren/) y [Juan](https://juandavidpachonmoya.com/#asesor), el consultor empresarial, que atiende en la misma página. Las imágenes son capturas de los productos.
 
 La segunda es el tablero del portafolio, con Tecompro.co y PriceX incluidos: la hipótesis de valor, la evidencia, la etapa y la decisión de cada uno. Es la lógica del Value Management y del Lean Portfolio Management, aplicada a productos propios. Cada fila se abre y cuenta el caso; un enlace como `juandavidpachonmoya.com/#n-quilate` abre la fila de ese producto.
 
