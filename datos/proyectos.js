@@ -37,7 +37,7 @@ window.PROYECTOS = {
     igual: [47.103, 49.828, 66.283, 58.97, 66.222, 80.604, 96.667, 118.529, 146.611, 269.182],
     riesgo: [118.574, 97.973, 113.76, 90.294, 90.97, 98.167, 101.78, 103.986, 100.891, 97.298]
   },
-  /* siniestralidad-seguros, resultados/factores_juan.json: siniestros esperados al año en el perfil de referencia y
+  /* siniestralidad-seguros, resultados/factores_explicables.json: siniestros esperados al año en el perfil de referencia y
      lo que multiplica cada característica. Edad e historial traen el límite superior de cada rango. */
   riesgo: {
     base: 0.053465, promedio: 0.073736,
