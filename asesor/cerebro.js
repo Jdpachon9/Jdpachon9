@@ -1,4 +1,4 @@
-/* Juan, en versión virtual: asesor de emprendimientos que habla en primera persona. Recibe el estado de la conversación y un mensaje; devuelve el estado nuevo, los bloques que
+/* Juan, consultor empresarial en versión virtual: asesora en viabilidad, automatización, estrategia, marca, analítica de datos e implementación de IA, y habla en primera persona. Recibe el estado de la conversación y un mensaje; devuelve el estado nuevo, los bloques que
    responde y las sugerencias. No toca la pantalla ni la red, así que se puede probar con Node o llevar a otro canal.
 
    Reglas:
@@ -159,6 +159,12 @@
     entra: {q: () => '¿Cuánto ingresa al mes por ventas?', chips: ['Todavía nada', 'No lo sé'], lee: t => /nada|cero/.test(t) ? 0 : dinero('entra')(t)},
     apertura: {q: () => '¿Cuánto necesita para abrir? Incluya equipos, adecuaciones, trámites e inventario inicial.', chips: ['Casi nada', 'No lo sé'], lee: dinero('apertura')},
     meses: {q: () => '¿En cuántos meses estima que cubriría los gastos? Si no lo sabe, puede calcular con seis.', chips: ['3', '6', '12'], lee: t => uno(t)?.v ?? null},
+    tarea: {q: () => '¿Qué tarea quiere automatizar? Una frase es suficiente.', chips: ['Responder mensajes', 'Digitar pedidos', 'Hacer cotizaciones', 'Preparar informes'], lee: (t, o) => texto(o.replace(/^(quiero |quisiera |me gustar[ií]a |necesito )?(automatizar |la tarea (es |de )?|es )?/i, '').replace(/[.\s]+$/, ''))},
+    repite: {q: () => '¿Cuántas veces se realiza? Por ejemplo, «40 al día» o «300 al mes».', chips: ['10 al día', '40 al día', '300 al mes'], lee: t => { const n = uno(t); return n ? Math.round(n.v * (frecuencia(n.der) || 1)) : null; }},
+    minutos: {q: () => '¿Cuántos minutos toma cada vez?', chips: ['3 minutos', '10 minutos', '30 minutos'], lee: t => { const n = uno(t); if (/media hora/.test(t)) return 30; if (/^(una )?hora$/.test(t)) return 60; return n ? n.v * (/^\W*horas?\b/.test(n.der) ? 60 : /^\W*segundos?\b/.test(n.der) ? 1 / 60 : 1) : null; }},
+    sueldo: {q: () => '¿Cuánto cuesta al mes la persona que la realiza, con prestaciones? Un aproximado es suficiente.', chips: ['$3.000.000', '$5.000.000', 'No lo sé'], lee: dinero('sueldo')},
+    inversion: {q: () => '¿Cuánto invertiría en total? Incluya equipos, adecuaciones, inventario y trámites.', chips: ['No lo sé'], lee: dinero('inversion')},
+    queda: {q: () => '¿Cuánto quedaría libre al mes, después de pagar todos los gastos?', chips: ['No lo sé'], lee: dinero('queda')},
     problema: {q: () => 'Complete la frase: «Hoy pierden tiempo o dinero porque…»', chips: [], lee: (t, o) => texto(o.replace(/^.*?\bporque\s+/i, '').replace(/[.\s]+$/, ''))},
     logro: {q: () => '¿Qué puede demostrar hoy? Ventas, clientes o una prueba. Si aún no cuenta con resultados, escriba «todavía nada».', chips: ['Todavía nada'], lee: (t, o) => /nada|^no\b|ningun/.test(t) ? '' : texto(o.replace(/[.\s]+$/, ''))},
     pide: {q: () => '¿Qué solicita a su interlocutor? Por ejemplo, una reunión, un anticipo o una inversión de 20 millones.', chips: ['Una reunión', 'Un anticipo', 'Una inversión'], lee: (t, o) => texto(o.replace(/^(quiero|pido|busco|necesito)\s+/i, '').replace(/[.\s]+$/, ''))}
@@ -171,12 +177,14 @@
     return null;
   }
   const RUTAS = {
-    diagnostico: {area: 'Diagnóstico', pasos: f => ['idea', 'cliente', 'etapa', ...(/idea|prototipo/.test(f.etapa || '') ? ['pagos'] : []), 'precio', 'costo', 'fijos', 'ventas'], fin: diagnostico},
+    diagnostico: {area: 'Viabilidad', pasos: f => ['idea', 'cliente', 'etapa', ...(/idea|prototipo/.test(f.etapa || '') ? ['pagos'] : []), 'precio', 'costo', 'fijos', 'ventas'], fin: diagnostico},
     cuentas: {area: 'Finanzas', pasos: () => ['precio', 'costo', 'fijos', 'ventas'], fin: finCuentas},
     cac: {area: 'Ventas', pasos: f => ['pauta', 'nuevos', ...(cuentas(f).margen != null ? [] : ['ganancia']), 'veces'], fin: finCac},
     peor: {area: 'Riesgo', pasos: f => [...(cuentas(f).margen > 0 ? [] : ['ganancia']), 'falla'], fin: finPeor},
     caja: {area: 'Finanzas', pasos: () => ['caja', 'sale', 'entra'], fin: finCaja},
     capital: {area: 'Finanzas', pasos: () => ['apertura', 'fijos', 'meses'], fin: finCapital},
+    ahorro: {area: 'Automatización', pasos: () => ['tarea', 'repite', 'minutos', 'sueldo'], fin: finAhorro},
+    retorno: {area: 'Viabilidad', pasos: f => ['inversion', ...(cuentas(f).utilidad > 0 ? [] : ['queda'])], fin: finRetorno},
     pitch: {area: 'Ventas', pasos: () => ['cliente', 'problema', 'idea', 'logro', 'pide'], fin: finPitch}
   };
 
@@ -187,10 +195,23 @@
     if (c.margen == null) return R('Finanzas', [{t: 'p', x: 'Para realizar los cálculos necesito al menos el precio y el costo de entregar cada venta. Puede ingresarlos cuando los tenga, aquí o en la ficha.'}], ['Cómo definir el precio', 'Evaluar mi idea']);
     return R('Finanzas', bloquesDeCuentas(f), TRAS_CUENTAS(f));
   }
+  /* La pregunta de fondo es si el negocio es viable: se responde de una vez y con sus cifras */
+  function veredicto(f, c, sinVentas) {
+    if (c.margen == null) return 'Todavía no es posible decir si es viable: faltan el precio o el costo de cada venta.';
+    if (c.margen <= 0) return 'Con estas cifras no es viable: cada venta cuesta tanto o más de lo que deja.';
+    if (f.fijos == null || f.ventas == null) return 'Cada venta deja margen. Para saber si es viable falta comparar los gastos fijos con las ventas posibles.';
+    if (!c.equilibrio) return 'Con estas cifras es viable: cada venta deja margen y no hay gastos fijos que cubrir.';
+    if (!f.ventas) return `Será viable si alcanza ${plural(c.equilibrio, 'venta')} al mes. Hoy ese es el dato por comprobar.`;
+    const veces = c.equilibrio / f.ventas;
+    if (veces <= 1) return sinVentas ? `Con estas cifras sería viable: quedarían ${pesos(c.utilidad)} al mes si se cumplen las ventas que espera.` : `Con estas cifras es viable: quedan ${pesos(c.utilidad)} al mes después de cubrir los gastos.`;
+    if (veces <= 1.35) return `Está cerca de ser viable: ${c.equilibrio - f.ventas === 1 ? 'falta' : 'faltan'} ${plural(c.equilibrio - f.ventas, 'venta')} al mes.`;
+    if (veces <= 2.5) return `Con estas cifras todavía no es viable: las ventas cubren el ${pct(1 / veces)} de lo que necesita.`;
+    return `Con estas cifras no es viable: necesitaría ${num(veces, 1)} veces las ventas que ${sinVentas ? 'espera' : 'tiene'}.`;
+  }
   function diagnostico(e) {
     const f = e.ficha, c = cuentas(f), T = tipoDe(f) || K.TIPO_GENERAL, b = [], sinVentas = /idea|prototipo/.test(f.etapa || 'idea');
     const ETAPA = {idea: 'Se encuentra en la etapa de validación. Hoy cuenta con una hipótesis, y ponerla a prueba antes de invertir es la opción menos costosa.', prototipo: 'Cuenta con un producto, y todavía no hay ventas suficientes que lo confirmen.', vende: 'Ya tiene ventas. Corresponde revisar si cada una deja dinero y si los clientes vuelven.', crece: 'Su objetivo es crecer. Antes conviene confirmar que cada cliente nuevo deja más de lo que cuesta.'};
-    b.push({t: 'h', x: f.idea ? `Diagnóstico: ${f.idea}` : 'Su diagnóstico'}, {t: 'p', x: ETAPA[f.etapa] || ETAPA.idea});
+    b.push({t: 'h', x: f.idea ? `Diagnóstico: ${f.idea}` : 'Su diagnóstico'}, {t: 'p', x: veredicto(f, c, sinVentas)}, {t: 'p', x: ETAPA[f.etapa] || ETAPA.idea});
     if (c.margen != null) b.push(...bloquesDeCuentas(f));
     let riesgo, prueba;
     const veces = c.equilibrio && f.ventas ? c.equilibrio / f.ventas : 0;
@@ -221,10 +242,10 @@
     }
     b.push({t: 'h', x: 'Riesgo principal'}, {t: 'p', x: riesgo}, {t: 'h', x: 'Prueba para las próximas dos semanas'}, {t: 'p', x: prueba});
     if (T.nota) b.push({t: 'p', x: T.nota});
-    const falta = [f.cliente == null && 'Quién compra, con un grupo y un lugar definidos.', f.precio == null && 'El precio. Comience por averiguar cuánto paga hoy el cliente por resolverlo.', f.costo == null && 'El costo completo de una venta. Cotice insumos y envío para diez unidades.', f.fijos == null && 'Los gastos fijos del mes, con su propio pago incluido.', f.ventas == null && 'Cuántas ventas puede realizar al mes con el tiempo disponible.', `${mayus(T.cifra)}.`].filter(Boolean);
-    b.push({t: 'h', x: 'Información pendiente'}, {t: 'ul', x: falta.slice(0, 4)});
+    const falta = [f.cliente == null && 'Quién compra, con un grupo y un lugar definidos.', f.precio == null && 'El precio. Comience por averiguar cuánto paga hoy el cliente por resolverlo.', f.costo == null && 'El costo completo de una venta. Cotice insumos y envío para diez unidades.', f.fijos == null && 'Los gastos fijos del mes, con su propio pago incluido.', f.ventas == null && 'Cuántas ventas puede realizar al mes con el tiempo disponible.', (T !== K.TIPO_GENERAL || c.margen == null) && `${mayus(T.cifra)}.`].filter(Boolean);
+    if (falta.length) b.push({t: 'h', x: 'Información pendiente'}, {t: 'ul', x: falta.slice(0, 4)});
     b.push({t: 'copiar', x: 'Copiar el diagnóstico', de: b.slice()});
-    return R('Diagnóstico', b, [...TRAS_CUENTAS(f).slice(0, c.margen > 0 ? 3 : 1), 'Preparar mi pitch', 'Hablar con usted en persona']);
+    return R('Viabilidad', b, [...TRAS_CUENTAS(f).slice(0, c.margen > 0 ? 3 : 1), 'Preparar mi pitch', 'Hablar con usted en persona']);
   }
   const redondo = v => { const e = Math.pow(10, Math.max(2, Math.floor(Math.log10(v)) - 1)); return Math.ceil(v / e) * e; };
   function finCac(e) {
@@ -260,6 +281,29 @@
     if (!sub) return R('Finanzas', [{t: 'p', x: 'Sin inversión inicial ni gastos fijos, lo que arriesga es su tiempo. Defina un tope en semanas y comience a vender.'}], ['Cómo validar una idea', 'Cómo conseguir los primeros clientes']);
     return R('Finanzas', [{t: 'cuentas', x: [['Para abrir', pesos(a)], [`Gastos fijos por ${plural(m, 'mes', 'meses')}`, pesos(g * m)], ['Imprevistos, 20 %', pesos(sub * .2)], ['Capital estimado', pesos(tot), 'total']]}, {t: 'p', x: 'Es frecuente calcular solo el costo de abrir y quedarse sin caja en el camino. Si la cifra es alta, busque una versión que pueda probar con la décima parte.'}], ['Opciones de financiación', 'Producto mínimo', 'Cómo validar una idea']);
   }
+  /* Una jornada de 42 horas a la semana equivale a 182 horas al mes. Se muestra qué parte del trabajo resolvería la herramienta, porque ninguna lo resuelve todo */
+  const HORAS_MES = 182;
+  function finAhorro(e) {
+    const f = e.ficha, luego = ['Con qué herramientas automatizar', 'Qué proceso automatizar primero', 'Cuánto cuesta implementar IA'];
+    if (f.repite == null || !f.minutos) return R('Automatización', [{t: 'p', x: 'Para calcular el ahorro necesito cuántas veces se realiza la tarea y cuántos minutos toma. Mídalo durante una semana y repetimos el cálculo.'}], ['Qué proceso automatizar primero', 'Con qué herramientas automatizar']);
+    const horas = f.repite * f.minutos / 60, tarea = f.tarea && f.tarea.charAt(0).toLowerCase() + f.tarea.slice(1), h = v => `${num(v, v < 10 ? 1 : 0)} ${num(v, v < 10 ? 1 : 0) === '1' ? 'hora' : 'horas'}`, b = tarea ? [{t: 'h', x: `Automatizar: ${tarea}`}] : [], filas = [['Tiempo que toma hoy', `${h(horas)} al mes`, f.sueldo ? '' : 'total']];
+    const lectura = horas < 8 ? 'Son pocas horas. Antes de invertir en una herramienta, conviene simplificar la tarea o agruparla en un solo momento de la semana.' : horas < 40 ? 'Justifica una herramienta sencilla que conecte sus programas, sin un desarrollo a la medida.' : horas < HORAS_MES ? `Equivale al ${pct(horas / HORAS_MES)} de una jornada completa. Justifica un piloto de un mes con casos reales.` : `Equivale al trabajo de ${plural(Math.round(horas / HORAS_MES * 10) / 10, 'persona').replace(/^([\d.,]+)/, num(horas / HORAS_MES, 1))} de tiempo completo. Conviene revisar el proceso completo, no solo la tarea.`;
+    if (f.sueldo) {
+      const hora = f.sueldo / HORAS_MES, costo = horas * hora;
+      filas.push(['Costo de una hora', pesos(hora)], ['Costo de la tarea', `${pesos(costo)} al mes`, 'total']);
+      b.push({t: 'cuentas', x: filas}, {t: 'p', x: 'Ahorro mensual según los casos que resuelva la herramienta:'}, {t: 'palancas', x: [.5, .7, .9].map(q => [`${num(q * 100)} de cada 100`, costo * q, pesos(costo * q), q === .7])}, {t: 'p', x: `Para recuperar la inversión en un año, si resuelve 70 de cada 100 casos, el proyecto no debería costar más de ${pesos(costo * .7 * 12)}, con la operación incluida.`});
+    } else b.push({t: 'cuentas', x: filas});
+    b.push({t: 'p', x: lectura}, {t: 'p', x: 'El ahorro es real cuando esas horas se dedican a un trabajo que genere valor.'});
+    if (f.sueldo) b.push({t: 'fuente', x: [['Bloomberg Línea, jornada de 42 horas semanales', 'https://www.bloomberglinea.com/latinoamerica/colombia/a-quienes-si-y-a-quienes-no-les-aplica-la-reduccion-de-la-jornada-laboral-desde-hoy-en-colombia/']]});
+    return R('Automatización', b, luego);
+  }
+  function finRetorno(e) {
+    const f = e.ficha, u = cuentas(f).utilidad > 0 ? cuentas(f).utilidad : f.queda;
+    if (!f.inversion || u == null) return R('Viabilidad', [{t: 'p', x: 'Para calcularlo necesito la inversión total y lo que quedaría libre cada mes. Con el precio, el costo, los gastos fijos y las ventas podemos estimar la segunda cifra.'}], ['Calcular mi rentabilidad', '¿Es viable mi negocio?']);
+    if (u <= 0) return R('Viabilidad', [{t: 'p', x: 'Si no queda dinero libre al mes, la inversión no se recupera. Primero conviene revisar el precio, el costo o los gastos fijos.'}], ['Calcular mi rentabilidad', '¿Conviene más ajustar el precio o vender más?']);
+    const m = f.inversion / u;
+    return R('Viabilidad', [{t: 'cuentas', x: [['Inversión', pesos(f.inversion)], ['Queda libre al mes', pesos(u)], ['Tiempo para recuperarla', m < 1 ? 'menos de un mes' : `${num(m, m < 10 ? 1 : 0)} ${num(m, m < 10 ? 1 : 0) === '1' ? 'mes' : 'meses'}`, 'total']]}, {t: 'p', x: m <= 12 ? 'Es un plazo corto. Confirme que la cifra mensual provenga de ventas reales y no de una proyección.' : m <= 36 ? 'Verifique que la caja alcance para sostener el negocio durante ese tiempo, porque los primeros meses suelen dejar menos que el promedio.' : 'Es un plazo largo, en el que pueden cambiar el arriendo, los costos y la competencia. Explore una versión con menor inversión antes de comprometer el total.'}, {t: 'p', x: 'Si la ganancia mensual fuera un 30 % menor, tardaría ' + num(m / .7, m < 7 ? 1 : 0) + ' meses. Conviene decidir también con ese escenario.'}], ['¿Es viable mi negocio?', 'Calcular el peor escenario', 'Opciones de financiación']);
+  }
   function finPitch(e) {
     const f = e.ficha, c = cuentas(f), minus = t => /^[A-ZÁÉÍÓÚ][a-záéíóú]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
     const cli = minus(f.cliente || 'mis clientes'), pr = `Trabajo con ${cli}.` + (f.problema ? ` Hoy pierden tiempo o dinero porque ${minus(f.problema)}.` : '');
@@ -281,7 +325,7 @@
   const tipoDe = f => f.tipo ? K.TIPOS.find(t => t.id === f.tipo) : null;
   const tipoEn = t => K.TIPOS.find(x => x.re.test(t));
   const RE_IDEA = /^(hola |buenas |buenos dias |buenas tardes |juan )*(yo )?((quiero|quisiera|me gustaria|pienso|planeo|estoy pensando en|voy a|tengo pensado|tengo la idea de) (emprender (con|en)|montar|abrir|crear|lanzar|poner|iniciar|empezar|hacer|vender|fabricar|ofrecer|importar|producir)|tengo (un|una|mi) (negocio|tienda|empresa|emprendimiento|local|proyecto|taller|restaurante|marca|idea (de|para))|mi (idea|negocio|proyecto|emprendimiento) (es|consiste|se trata)|vendo|vendemos|fabrico|ofrezco|produzco|hago|importo|soy (duen|independiente|emprendedor))/;
-  const NO_IDEA = /(crear|abrir|hacer|montar|tener|registrar) (una |mi |la )?(empresa|sas|sociedad|plan de negocio|encuesta|pitch|presentacion|las cuentas|el diagnostico|un credito)\b(?! de)|vender (mas|online)\b|vender (por|en) (mercado|instagram|facebook|whatsapp|internet|linea|amazon|redes|tik)|otr[oa] (sede|sucursal|local|punto|tienda)|segund[oa] (local|sede)|no se (en )?que|vend(o|emos) (muy |bastante )?(poco|menos)\b|una idea$/;
+  const NO_IDEA = /(crear|abrir|hacer|montar|tener|registrar) (una |mi |la )?(empresa|sas|sociedad|plan de negocio|encuesta|pitch|presentacion|las cuentas|el diagnostico|un credito)\b(?! de)|vender (mas|online)\b|vender (mi|la|nuestra) (empresa|negocio)\b|vender (por|en) (mercado|instagram|facebook|whatsapp|internet|linea|amazon|redes|tik)|otr[oa] (sede|sucursal|local|punto|tienda)|segund[oa] (local|sede)|no se (en )?que|vend(o|emos) (muy |bastante )?(poco|menos)\b|una idea$|(crear|hacer|montar|tener|lanzar|construir|armar) (una? |mi |la |el |unos |los )?(marca|tablero|dashboard|estrategia|chat ?bot|bot|agente|asistente|logo|nombre|dofa|indicadores|objetivos|identidad|automatizacion)\b(?! (de|para) (ropa|moda|zapatos|joyas|cosmeticos|cafe|comida))/;
 
   /* ---------- Búsqueda en el conocimiento ---------- */
   const VACIAS = new Set('a al algo ante aqui asi aun con como cual cuales cuando cuanta cuanto cuantos de del desde donde el ella ellos en entre era es esa ese eso esta estan estar este esto estoy fue ha hace hacer hacia hay la las le les lo los mas me mi mis mucho muy necesito nada ni no nos o para pero poco por porque puede puedo que quien quiero se sea ser si sin sobre son su sus tambien te tengo tiene toda todo tu tus un una uno unos y ya yo debo deberia juan david gracias hola favor quisiera saber decir explica explicame ayuda ayudame mejor'.split(' '));
@@ -320,23 +364,36 @@
     const j = K.JD.find(x => x.re.test(t)), b = [{t: 'p', x: j.r}];
     if (j.l) b.push({t: 'ul', x: j.l});
     if (j.irA) b.push({t: 'ir', x: j.irA[0], u: j.irA[1]}); if (j.enlace) b.push({t: 'ir', x: j.enlace[0], u: j.enlace[1]});
-    return R('Sobre mí', b, ['Su experiencia en el sector financiero', 'Sus herramientas', 'Hablar con usted en persona', 'Evaluar mi idea']);
+    return R('Sobre mí', b, j.s || ['Su experiencia en el sector financiero', 'Sus herramientas', 'Hablar con usted en persona', '¿Es viable mi negocio?']);
   }
-  const INICIO = ['Tengo una vacante', 'Ver un ejemplo de análisis', 'Mejorar mi negocio', 'Evaluar mi idea', 'Calcular mi rentabilidad'];
-  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, en versión virtual. Puedo contarle mi experiencia o mostrarle cómo evalúo un negocio: cuántas ventas necesita, cuál es su mayor riesgo y qué probar primero.'}, {t: 'p', x: 'Elija por dónde comenzar o escríbame su pregunta.'}], INICIO), inicio: true});
+  const NOMBRES = K.AREAS.map(x => x.t), INICIO = [...NOMBRES, 'Ver un ejemplo de análisis', 'Tengo una vacante'];
+  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, consultor empresarial en versión virtual. Le ayudo a decidir con cifras: si un negocio es viable, qué proceso automatizar o por dónde comenzar con la IA.'}, {t: 'p', x: 'Elija un tema o cuénteme su caso.'}], INICIO), inicio: true});
+
+  /* Una de las seis áreas: la viabilidad comienza el diagnóstico; las demás abren con las preguntas más frecuentes */
+  const deArea = (e, x) => x.ruta ? iniciar(e, x.ruta, [{t: 'p', x: x.r}]) : R(x.a, [{t: 'p', x: x.r}], x.s);
+  const RE_SERVICIOS = /(en que|con que|como|que) (temas )?(me |nos |le )?(puede|puedes|podria|podrias) (asesor|ayud|apoy|orient|aport)|que (servicios|asesorias?|temas) (ofrece|ofreces|presta|tiene|tienes|maneja|atiende|domina)|(necesito|busco|quiero|requiero|contratar) (un |una |a un )?(consultor|consultoria|asesor|asesoria|asesoramiento)( empresarial| de negocios| de empresas)?$|que hace un consultor|^(servicios de )?consultor(ia)?( empresarial| de negocios)?$|en que (me |nos )?asesora|^(me |nos )?(ayuda|ayudas|orienta|apoya|puede ayudar(me|nos)?)( usted)? (con|en) (un|mi|este|el) (proyecto|caso|problema|tema)$/;
+  const servicios = () => R('', [{t: 'p', x: 'Asesoro en seis temas:'}, {t: 'ul', x: K.AREAS.map(x => x.d)}, {t: 'p', x: 'También respondo sobre precios, ventas, financiación, trámites en Colombia y mi experiencia profesional. ¿Por dónde comenzamos?'}], NOMBRES);
+  /* «¿Y cuánto cuesta?», «¿y los riesgos?»: se entiende con el tema que se venía tratando */
+  const HILO = [
+    [/^(y )?(eso )?(cuanto|que) (me |nos )?(cuesta|vale|cobran|valdria|costaria|sale)( (eso|uno|una|hacerlo|implementarlo|montarlo))?$|^(y )?(el |los )?(costos?|precios?)$/, {chatbot: 'costoia', agentes: 'costoia', implementaria: 'costoia', automatizar: 'costoia', herramientasauto: 'costoia', riesgosia: 'costoia', nombremarca: 'marca', identidad: 'marca', construirmarca: 'marca'}],
+    [/^(y )?((que|cuales) )?(son )?(los |tiene )?(riesgos?|peligros?)( tiene| hay)?$|^(y )?es segur[oa]$/, {chatbot: 'riesgosia', agentes: 'riesgosia', implementaria: 'riesgosia', automatizar: 'riesgosia', costoia: 'riesgosia', herramientasauto: 'riesgosia'}],
+    [/^(y )?(por donde|como|con que) (empiezo|comienzo|empezamos|lo hago|se hace|empezar)$/, {automatizar: 'queautomatizar', herramientasauto: 'queautomatizar', agentes: 'implementaria', costoia: 'implementaria', riesgosia: 'implementaria', chatbot: 'implementaria', dofa: 'estrategia', objetivos: 'estrategia', predecir: 'calidad', tablero: 'indicadores', nombremarca: 'construirmarca', identidad: 'construirmarca'}]
+  ];
 
   /* Ofrece una ruta como respuesta a ciertos temas */
   const RE_RUTA = [
+    ['ahorro', /cuant[oa]s?( dinero| plata| tiempo| horas)? (me |se |nos )?(ahorr\w+|puedo ahorrar).{0,40}(automatiz|\bia\b|chat ?bot|sistema|robot)|automatiz\w+.{0,34}(ahorr\w+|retorno|\broi\b|vale la pena|se justifica|se paga)|(retorno|\broi\b|vale la pena|se justifica|ahorro|conviene).{0,24}automatiz|calcul\w+ (el )?ahorro/],
+    ['retorno', /recuper\w+ .{0,16}(inversion|plata|dinero|capital|invertido)|payback|retorno (de|sobre) (la |mi )?inversion|\broi\b/],
     ['pitch', /(prepar|arm|hac|escrib|practic|ayud)\w* (mi |un |el |con (mi|el) )?(pitch|discurso)|elevator|^(mi )?pitch$/],
     ['cac', /cuanto (me )?(cuesta|vale|gasto).{0,14}(consegu|traer|atraer|adquir)\w* (un |a un |cada )?cliente|costo de (adquisicion|conseguir)|\bcac\b|\bltv\b/],
     ['peor', /peor (escenario|caso)|cuanto (puedo|podria) perder|riesgo (de|del) (un |una )?(falla|error|negocio)|calcular (el )?riesgo/],
     ['caja', /meses de caja|cuanto (tiempo )?(aguanto|me alcanza|me dura)|runway|se me acaba la plata/],
     ['capital', /cuant[oa] (dinero|plata|capital|inversion)? ?(necesito|se necesita|hay que tener|debo tener|requiero|cuesta|vale) ?(para )?(empezar|emprender|abrir|montar|arrancar|iniciar)|capital inicial|inversion inicial/],
     ['cuentas', /hac(er|eme|emos) (las |mis )?cuentas|punto de equilibrio|cuant[oa]s? (ventas )?(debo|tengo que|necesito) vender|calcul\w+ (mi |el |la )?(margen|ganancia|utilidad|punto|rentabilidad)|(?:es|sera|seria) rentable|cuanto gano|cuant[oa]s? ventas|\bmargen\b|no (me |nos )?(queda|deja|rinde) (el |la |nada de )?(dinero|plata|ganancia|utilidad|nada)|pierd\w+ (dinero|plata)|trabajo a perdida/],
-    ['diagnostico', /evalu\w+|diagnostic|analiz\w+ (mi|la) (idea|negocio)|revis\w+ (mi|la) (idea|negocio)|que (opinas|piensas) de mi|es buena idea|consult(ar|a) (un|mi) (emprend|idea|negocio)/]
+    ['diagnostico', /evalu\w+ (mi|la|una|un|esta|este|el|otra|nuestr[oa]) (idea|negocio|proyecto|emprendimiento|empresa|viabilidad)|^evalu\w+$|diagnostic|analiz\w+ (mi|la) (idea|negocio)|revis\w+ (mi|la) (idea|negocio)|que (opinas|piensas) de mi|es buena idea|consult(ar|a) (un|mi) (emprend|idea|negocio)|viabilidad|factibilidad|\b(es|sera|seria|son|resulta) (un (negocio|proyecto) )?(viable|factible)|(negocio|idea|proyecto|empresa) (es |sea |seria )?(viable|factible)|(vale la pena|conviene) (abrir|montar|poner|crear|emprender|lanzar)/]
   ];
   const ENTRADA = {
-    diagnostico: 'Le haré unas preguntas breves. Si no conoce alguna respuesta, indíquelo y continuamos.', cuentas: 'Con cuatro cifras calculo su margen y las ventas que necesita para alcanzar el equilibrio.',
+    diagnostico: 'La viabilidad se decide con cuatro cifras: precio, costo por venta, gastos fijos y ventas posibles. Le haré unas preguntas breves; si no conoce alguna respuesta, indíquelo y continuamos.', ahorro: 'Con cuatro datos calculo cuánto cuesta hoy la tarea y hasta cuánto conviene invertir en automatizarla.', retorno: 'Con dos cifras calculo en cuánto tiempo recuperaría la inversión.', cuentas: 'Con cuatro cifras calculo su margen y las ventas que necesita para alcanzar el equilibrio.',
     cac: 'Revisemos si cada cliente nuevo deja más de lo que cuesta conseguirlo.', peor: 'Calculemos cuántas ventas cubrirían el escenario más adverso.', caja: 'Con tres cifras estimo cuántos meses cubre su caja.',
     capital: 'Sumemos el costo de abrir, los meses que tardará en cubrir los gastos y un margen para imprevistos.', pitch: 'Preparemos un pitch de treinta segundos. Basta con respuestas breves.'
   };
@@ -349,7 +406,7 @@
   }
   function iniciar(e, nombre, antes) {
     e.ruta = nombre; e.saltos = [];
-    if (/cac|peor|caja|capital|pitch/.test(nombre)) RUTAS[nombre].pasos(e.ficha).concat(nombre === 'peor' ? ['falla'] : []).forEach(p => { if (!/precio|costo|fijos|ventas|idea|cliente|ganancia/.test(p)) delete e.ficha[p]; });
+    if (/cac|peor|caja|capital|pitch|ahorro|retorno/.test(nombre)) RUTAS[nombre].pasos(e.ficha).concat(nombre === 'peor' ? ['falla'] : []).forEach(p => { if (!/precio|costo|fijos|ventas|idea|cliente|ganancia/.test(p)) delete e.ficha[p]; });
     return pregunta(e, antes || [{t: 'p', x: ENTRADA[nombre]}]);
   }
 
@@ -405,7 +462,7 @@
 
   const RE_CRISIS = /suicid|matarme|quitarme la vida|no quiero (vivir|seguir viviendo)|acabar con mi vida|hacerme dano|morirme|ya no aguanto (mas )?(la vida|vivir)/;
   const RE_ILEGAL = /\bcocaina|marihuana ilegal|narco|lav(ar|o|amos) (dinero|activos|plata)|lavado de (dinero|activos)|piramide|esquema ponzi|captar dinero|evadir (impuestos|iva)|factur\w+ fals|contrabando|replicas?\b|imitacion|falsificad|rese.as falsas|seguidores falsos|comprar (rese.as|seguidores)|vender armas|estaf/;
-  const RE_JD = /(que|cual|cuanta) experiencia (tiene|tienes)|experiencia en (el sector|banca|bancos|datos|comercio)|\bjuan\b|\bpachon\b|quilate|tecompro|price ?x|\blili\b|\bvioleta\b|\bwarren\b|value management|gestion del valor|lean portfolio|(su|tu) portafolio de productos|(que|cuales) productos (digitales )?(tiene|tienes|ha|has|cre[oa]|puedo (usar|probar))|(sus|tus) productos|como decide que producto|(tu|su) (creador|autor)|quien (te|la) (hizo|creo)|(hablar|contactar|escribir)(le)? (con|a) (el|juan)|contratarl[oe]|hoja de vida|\bcv\b|quien (eres|es usted)|(cuentame|hablame|cuenteme|hableme) (mas )?(de|sobre) (ti|usted)|(hablar|conversar|reunirme|contactar) con(tigo| usted)|conocer (su|tu) (experiencia|trayectoria|perfil)|(ha|has) (trabajado|estudiado|fundado)|que (estudio|estudiaste)\b|^(su|sus|tu|tus) (experiencia|herramienta|proyecto|formacion|estudio|habilidad)|\bvacante\b|reclutador|proceso de seleccion|(busc|necesit|requer|contrat)\w* (a )?(un |una |el |la )?(buen |buena )?(cientific|analista|profesional de datos|ingenier[oa] (industrial|de datos))|oferta (laboral|de trabajo|de empleo)|\best(a|as) disponible|disponibilidad (laboral|para trabajar)|(como|donde) (te|lo|le) (contact|escrib|llam|ubic)|(tiene|tienes|cual es (su|tu)|dame (su|tu)|(su|tu)) (numero|telefono|celular|correo|whats ?app)|\bmar[yi]\b|\bmery\b|mesa ejecutiva|informe (diario|del dia|de hoy)|asesora? de seguros|siniestralidad|anomalias?\b|ciberseguridad|promesas? de entrega|que proyectos (tienes?|has? (hecho|desarrollado)|hizo)\b|(experiencia|proyectos?)( tienes?| ha hecho| hizo)? (en|de|sobre) (el sector |la )?(logistica|seguros|asegurador|fraude|ciencia de datos|machine learning)/;
+  const RE_JD = /cuanto cobras?( usted| por (la |una |su )?(consult|asesor|hora|servicio)\w*)?$|cuanto (cuesta|vale) (la |una |su )?(consultoria|asesoria|consulta)\b|\bhonorarios\b|consult(a|oria) (es |tiene )?(gratis|gratuita|costo)|(que|cual|cuanta) experiencia (tiene|tienes)|experiencia en (el sector|banca|bancos|datos|comercio)|\bjuan\b|\bpachon\b|quilate|tecompro|price ?x|\blili\b|\bvioleta\b|\bwarren\b|value management|gestion del valor|lean portfolio|(su|tu) portafolio de productos|(que|cuales) productos (digitales )?(tiene|tienes|ha|has|cre[oa]|puedo (usar|probar))|(sus|tus) productos|como decide que producto|(tu|su) (creador|autor)|quien (te|la) (hizo|creo)|(hablar|contactar|escribir)(le)? (con|a) (el|juan)|contratarl[oe]|hoja de vida|\bcv\b|quien (eres|es usted)|(cuentame|hablame|cuenteme|hableme) (mas )?(de|sobre) (ti|usted)|(hablar|conversar|reunirme|contactar) con(tigo| usted)|conocer (su|tu) (experiencia|trayectoria|perfil)|(ha|has) (trabajado|estudiado|fundado)|que (estudio|estudiaste)\b|^(su|sus|tu|tus) (experiencia|herramienta|proyecto|formacion|estudio|habilidad)|\bvacante\b|reclutador|proceso de seleccion|(busc|necesit|requer|contrat)\w* (a )?(un |una |el |la )?(buen |buena )?(cientific|analista|profesional de datos|ingenier[oa] (industrial|de datos))|oferta (laboral|de trabajo|de empleo)|\best(a|as) disponible|disponibilidad (laboral|para trabajar)|(como|donde) (te|lo|le) (contact|escrib|llam|ubic)|(tiene|tienes|cual es (su|tu)|dame (su|tu)|(su|tu)) (numero|telefono|celular|correo|whats ?app)|\bmar[yi]\b|\bmery\b|mesa ejecutiva|informe (diario|del dia|de hoy)|(que|cuales|las|ultimas|hay) (son )?(las )?(tendencias|noticias|novedades)|asesora? de seguros|siniestralidad|anomalias?\b|ciberseguridad|promesas? de entrega|que proyectos (tienes?|has? (hecho|desarrollado)|hizo)\b|(experiencia|proyectos?)( tienes?| ha hecho| hizo)? (en|de|sobre) (el sector |la )?(logistica|seguros|asegurador|fraude|ciencia de datos|machine learning)/;
   const ES_PREGUNTA = /^(que|como|cual|cuales|cuando|cuanto|cuanta|cuantos|cuantas|donde|por que|para que|quien|es |son |puedo|debo|deberia|tengo que|hay|se puede|sirve|conviene|me conviene|explica|dime|ayuda)\b/;
 
   /* ---------- Un turno de conversación ---------- */
@@ -429,14 +486,14 @@
 
     /* Respuesta a una pregunta pendiente */
     if (e.espera && e.ruta) {
-      const s = e.espera, abierta = /idea|cliente|problema|logro|pide/.test(s), otra = RE_RUTA.find(([n, re]) => n !== e.ruta && re.test(t));
+      const s = e.espera, abierta = /idea|cliente|problema|logro|pide|tarea/.test(s), otra = RE_RUTA.find(([n, re]) => n !== e.ruta && re.test(t));
       const duda = (/\?/.test(original) || ES_PREGUNTA.test(t)) && !NOSE.test(t);
       if (/^(cancelar|salir|parar|detente|ya no|terminar|dejemoslo)\b/.test(t)) { e.ruta = null; e.espera = null; return listo(R('', [{t: 'p', x: 'De acuerdo, lo dejamos en este punto. La ficha conserva la información registrada.'}], INICIO)); }
       if (otra && !abierta) return listo(iniciar(e, otra[0]));
       if (duda) { const r = consultar(e, t, original, true); if (r) return listo({...r, bloques: [...r.bloques, {t: 'h', x: 'Retomemos su negocio'}, {t: 'p', x: Q[s].q(f)}], chips: Q[s].chips}); }
       if (NOSE.test(t)) { e.saltos.push(s); return listo(pregunta(e, [{t: 'p', x: s === 'cliente' ? 'Lo dejamos pendiente. Es lo primero que conviene averiguar.' : 'Lo dejamos pendiente y continuamos.'}])); }
       if (s === 'cliente' && !e.intentos && /^(a |para )?(todo el mundo|todos|todas|todo tipo de (personas|clientes)|cualquier(a| persona)|la gente|gente|personas|publico en general)$/.test(t)) { e.intentos = 1; return listo(R('Mercado', [{t: 'p', x: 'Un público tan amplio es difícil de encontrar y de convencer. ¿Qué grupo paga más hoy por resolver ese problema, y dónde se encuentra?'}], ['Familias con hijos', 'Dueños de negocios', 'Todavía no lo sé'])); }
-      const datos = abierta ? {} : etiquetar(tc);
+      const datos = abierta || /ahorro|retorno/.test(e.ruta) ? {} : etiquetar(tc); // «40 al día» es la tarea que se automatiza, no las ventas
       const v = Q[s].lee(tc, original);
       if (v != null && v !== '' || s === 'logro' && v === '') {
         Object.entries(datos).forEach(([k, x]) => { if (k !== s) f[k] = x; });
@@ -450,24 +507,26 @@
       if (++e.intentos > 1) { e.saltos.push(s); return listo(pregunta(e, [{t: 'p', x: 'Dejemos ese dato pendiente.'}])); }
       const r = consultar(e, t, original, true);
       if (r) return listo({...r, bloques: [...r.bloques, {t: 'h', x: 'Retomemos su negocio'}, {t: 'p', x: Q[s].q(f)}], chips: Q[s].chips});
-      return listo(R(RUTAS[e.ruta].area, [{t: 'p', x: /precio|costo|fijos|ventas|pauta|nuevos|veces|ganancia|falla|caja|sale|entra|apertura|meses/.test(s) ? 'Necesito una cifra, por ejemplo «25 mil» o «1.200.000». Si no la tiene, escriba «no lo sé» y continuamos.' : 'No logré interpretar la respuesta. ¿Podría expresarla de otra forma?'}, {t: 'p', x: Q[s].q(f)}], Q[s].chips));
+      return listo(R(RUTAS[e.ruta].area, [{t: 'p', x: /precio|costo|fijos|ventas|pauta|nuevos|veces|ganancia|falla|caja|sale|entra|apertura|meses|repite|minutos|sueldo|inversion|queda/.test(s) ? `Necesito una cifra, por ejemplo ${s === 'minutos' ? '«5 minutos»' : s === 'repite' ? '«40 al día»' : '«25 mil» o «1.200.000»'}. Si no la tiene, escriba «no lo sé» y continuamos.` : 'No logré interpretar la respuesta. ¿Podría expresarla de otra forma?'}, {t: 'p', x: Q[s].q(f)}], Q[s].chips));
     }
     return listo(consultar(e, t, original, false));
   }
 
   /* «Necesito ayuda con mi negocio»: antes de responder conviene saber qué le preocupa */
-  const RE_NEGOCIO = /^(hola |buen[oa]s (dias |tardes |noches )?|juan )*((yo )?(necesito|quiero|busco|quisiera|me gustaria|requiero) )?(una? )?(ayuda|asesoria|orientacion|consejos?|mejorar|ayudar|asesorar)( (con|para|en|de|a))?( (mejorar|crecer|organizar))? ?(mi|el|nuestro|nuestra|la) (negocio|empresa|emprendimiento|pyme)$|^mi (negocio|empresa|emprendimiento) (va|anda|esta) (muy )?(mal|regular|estancad[oa]|en crisis)$/;
-  const PREOCUPA = ['Vendo poco', 'Vendo, pero no queda dinero', 'La operación es lenta', 'Quiero automatizar tareas'];
+  const RE_NEGOCIO = /^(me )?(puede|puedes|podria) (ayudar|asesorar|orientar)(me|nos)?( (con|en))? (mi|nuestr[oa]|el|la) (negocio|empresa|emprendimiento|pyme)$|^(hola |buen[oa]s (dias |tardes |noches )?|juan )*((yo )?(necesito|quiero|busco|quisiera|me gustaria|requiero) )?(una? )?(ayuda|asesoria|orientacion|consejos?|mejorar|ayudar|asesorar)( (con|para|en|de|a))?( (mejorar|crecer|organizar))? ?(mi|el|nuestro|nuestra|la) (negocio|empresa|emprendimiento|pyme)$|^mi (negocio|empresa|emprendimiento) (va|anda|esta) (muy )?(mal|regular|estancad[oa]|en crisis)$/;
+  const PREOCUPA = ['Vendo poco', 'Vendo, pero no queda dinero', 'La operación es lenta', 'No tenemos un rumbo claro', 'Quiero automatizar tareas'];
 
   function consultar(e, t, original, corta) {
     const f = e.ficha, tc = enCifras(t);
+    const x = e.tema && HILO.find(([re, m]) => re.test(t) && m[e.tema]), sigue = x && K.TEMAS.find(y => y.id === x[1][e.tema]); if (sigue) return {...deTema(sigue, f), tema: sigue.id};
     if (RE_JD.test(t)) return deJD(t);
     if (!corta && RE_NEGOCIO.test(t)) return R('', [{t: 'p', x: 'Con gusto. ¿Qué le preocupa más hoy? A partir de su respuesta llegamos a una cifra y a un primer paso.'}], PREOCUPA);
     if (!corta) {
       if (/^(hola|buen[oa]s|buen dia|hey|que tal|saludos|holi)\b.{0,24}$/.test(t)) return saludo();
       if (/^(muchas |mil )?gracias|^(ok|listo|perfecto|genial|vale|entendido|super|excelente|de acuerdo)\b.{0,18}$/.test(t)) return R('', [{t: 'p', x: 'Con gusto. Si lo desea, continuamos con otra cifra u otra idea.'}], f.precio ? ['¿Conviene más ajustar el precio o vender más?', 'Preparar mi pitch', 'Hablar con usted en persona'] : INICIO);
       if (/^(chao|adios|hasta luego|nos vemos)/.test(t)) return R('', [{t: 'p', x: 'Hasta luego. Le deseo éxito con su negocio.'}], []);
-      if (/que (puedes|sabes|haces)|para que sirves|como funcionas|^ayuda$|^menu$|en que me (puedes )?ayud/.test(t)) return R('', [{t: 'p', x: 'Puedo ayudarle de cuatro maneras:'}, {t: 'ul', x: ['Diagnosticar su idea o su negocio, con el riesgo principal y una prueba para dos semanas.', 'Calcular margen, punto de equilibrio, costo por cliente, meses de caja y peor escenario.', 'Explicar trámites, impuestos, marca y financiación en Colombia, con la fuente.', 'Contarle mi experiencia, mis proyectos y lo que aprendí al fundar tres negocios.']}], INICIO);
+      const area = K.AREAS.find(x => x.re.test(t)); if (area) return deArea(e, area);
+      if (RE_SERVICIOS.test(t) || /que (puedes|sabes|haces|hace usted)|^que haces?$|para que sirves?|como funcionas|^ayuda$|^menu$|en que me (puedes? )?ayud/.test(t)) return servicios();
       if (/eres (un |una )?(bot|robot|ia|persona|humana?|inteligencia|real)|con quien hablo|eres de verdad/.test(t)) return R('', [{t: 'p', x: 'Esta es mi versión virtual: un programa que responde con reglas, cálculos y fuentes revisadas. No utiliza IA generativa ni guarda lo que usted escribe.'}, {t: 'p', x: 'Si prefiere conversar conmigo en persona, escríbame por LinkedIn.'}], ['Hablar con usted en persona', ...INICIO.slice(0, 3)]);
       if (/^(ficha|resumen|mis (datos|cifras))$|que (llevas|tienes) anotado/.test(t) && f.precio) return finCuentas(e);
     }
@@ -476,11 +535,15 @@
       if (/(conviene|mejor|pesa|impacta).{0,30}(precio|vender mas|costo)|que (cifra|palanca) (muevo|mejoro)/.test(t) && !/que precio/.test(t)) return palancas(e);
       const m = meta(e, tc); if (m) return m;
     }
-    const ruta = /que (tipo de )?negocios?\b|negocios? (mas )?rentables?|\ba (cuanto|como) /.test(t) ? null : RE_RUTA.find(([, re]) => re.test(t));
+    const ruta = /que (tipo de )?negocios?\b|negocios? (mas )?rentables?|\ba (cuanto|como) |(estudio|analisis|informe) de (viabilidad|factibilidad)|que es (la |una )?(viabilidad|factibilidad)/.test(t) ? null : RE_RUTA.find(([, re]) => re.test(t));
+    if (ruta && !corta && ruta[0] === 'diagnostico' && tipoEn(t)) { const o = original.replace(/^.*?\b(viable|factible|buena idea|vale la pena|conviene)\b[\s,:]*/i, ''); if (o.length > 5 && o.length < original.length && !/^(mi|el|este|un) (negocio|proyecto|idea|empresa)\W*$/i.test(o)) return describir(e, norm(o), o); }
     if (ruta && !corta && !(ruta[0] === 'cuentas' && Object.keys(etiquetar(tc)).length > 1)) {
       if (ruta[0] === 'cuentas') { const c = cuentas(f); if (c.utilidad != null) return finCuentas(e); }
       return iniciar(e, ruta[0]);
     }
+    /* «Tengo un restaurante, ¿cómo atraigo más clientes?»: se guarda el negocio y se responde la pregunta */
+    const doble = !corta && original.match(/^(.{0,20}\b(?:tengo|vendo|tenemos|vendemos|soy due[nñ][oa] de)\b[^,.;¿?]{3,80})[,.;]?\s+(?:y )?(¿?\s*(?:c[oó]mo|qu[eé]|cu[aá]nt[oa]s?|cu[aá]l|d[oó]nde|por qu[eé]|debo|puedo|me conviene|conviene)\b.+)$/i);
+    if (doble) { const r = consultar(e, norm(doble[2]), doble[2], true); if (r && r.tema) { const n = norm(doble[1]), tp = tipoEn(n); f.idea = limpiarIdea(doble[1]) || f.idea; f.tipo = tp ? tp.id : null; return r; } }
     if (!corta && !NO_IDEA.test(t) && (RE_IDEA.test(t) || (RE_VERBO.test(t) && !ES_PREGUNTA.test(t)))) return describir(e, t, original);
     if (!corta) {
       const d = etiquetar(tc);
@@ -498,11 +561,11 @@
     if (tp && a.s < 4) return describir(e, t, original);
     const cerca = buscar(t).filter(x => x.s >= 1.8).slice(0, 3).map(x => x.tema.t);
     if (cerca.length) return R('', [{t: 'p', x: 'No tengo una respuesta exacta para esa consulta. Estos son los temas más cercanos que puedo atender:'}], [...cerca, 'Evaluar mi idea']);
-    return R('', [{t: 'p', x: 'Esa consulta está fuera de los temas que puedo responder con respaldo. Trabajo con validación, precios, ventas, financiación, trámites, procesos y automatización de negocios.'}, {t: 'p', x: 'Si se trata de un caso particular, escríbame y lo revisamos en persona.'}], ['Evaluar mi idea', 'Calcular mi rentabilidad', 'Hablar con usted en persona']);
+    return R('', [{t: 'p', x: 'Esa consulta está fuera de los temas que puedo responder con respaldo. Asesoro en viabilidad de negocios, automatización, estrategia, marca, analítica de datos e implementación de IA.'}, {t: 'p', x: 'Si se trata de un caso particular, escríbame y lo revisamos en persona.'}], ['En qué puede asesorarme', '¿Es viable mi negocio?', 'Hablar con usted en persona']);
   }
 
   const nuevo = () => ({ficha: {}, ruta: null, espera: null, saltos: [], intentos: 0, tema: null, propuesta: null});
-  const V = {nuevo, saludo, responder, cuentas, lineas, lecturaDe, graficoDe, pesos, num, leerMonto: t => dinero('x')(enCifras(norm(t))), leerVentas: t => Q.ventas.lee(enCifras(norm(t)), t), tipoEn: t => tipoEn(norm(t))};
+  const V = {areas: K.AREAS.map(x => [x.t, x.b]), nuevo, saludo, responder, cuentas, lineas, lecturaDe, graficoDe, pesos, num, leerMonto: t => dinero('x')(enCifras(norm(t))), leerVentas: t => Q.ventas.lee(enCifras(norm(t)), t), tipoEn: t => tipoEn(norm(t))};
   raiz.Asesor = V;
   if (typeof module !== 'undefined' && module.exports) module.exports = V;
 })(typeof window !== 'undefined' ? window : globalThis);

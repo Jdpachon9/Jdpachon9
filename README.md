@@ -2,13 +2,13 @@
 
 # Sitio personal de Juan David Pachón Moya
 
-La extensión de mi hoja de vida: proyectos de datos y agentes de IA, productos digitales que se pueden usar, experiencia y una demostración de cómo evalúo un negocio con cifras. Es un sitio estático, sin librerías ni servidor.
+La extensión de mi hoja de vida: proyectos de datos y agentes de IA, productos digitales que se pueden usar, experiencia y Juan, un consultor empresarial en versión virtual. Es un sitio estático, sin librerías ni servidor.
 
 [Ver el sitio](https://juandavidpachonmoya.com/)
 
 ## La idea
 
-Cada punto de la página representa un caso de mis proyectos. En la portada son las 300 quejas simuladas que clasificó el [centro de control](https://github.com/Jdpachon9/centro-control-quejas-ia); se agrupan por motivo, canal o respuesta, y al seleccionar una se lee el texto, con los datos personales protegidos. En el proyecto de [fraude](https://github.com/Jdpachon9/fraude-pagos-inmediatos) son las alertas que revisa el equipo, y un control permite comparar las reglas vigentes con el modelo; en el de insolvencia son las quiebras ocurridas. En [siniestralidad](https://github.com/Jdpachon9/siniestralidad-seguros), cada punto son $5.000 de siniestros por cada $100.000 de prima; en [anomalías de red](https://github.com/Jdpachon9/anomalias-ciberseguridad), uno de cada cien ataques; en la [promesa de entrega](https://github.com/Jdpachon9/promesa-entrega-ecommerce), cien pedidos; y en [Juan](https://github.com/Jdpachon9/juan-asesor-seguros), el asesor de seguros, un conductor con el perfil que la persona elige.
+Cada punto de la página representa un caso de mis proyectos. En la portada son las 300 quejas simuladas que clasificó el [centro de control](https://github.com/Jdpachon9/centro-control-quejas-ia); se agrupan por motivo, canal o respuesta, y al seleccionar una se lee el texto, con los datos personales protegidos. En el proyecto de [fraude](https://github.com/Jdpachon9/fraude-pagos-inmediatos) son las alertas que revisa el equipo, y un control permite comparar las reglas vigentes con el modelo; en el de insolvencia son las quiebras ocurridas. En [siniestralidad](https://github.com/Jdpachon9/siniestralidad-seguros), cada punto son $5.000 de siniestros por cada $100.000 de prima; en [anomalías de red](https://github.com/Jdpachon9/anomalias-ciberseguridad), uno de cada cien ataques; en la [promesa de entrega](https://github.com/Jdpachon9/promesa-entrega-ecommerce), cien pedidos; y en [Violeta](https://github.com/Jdpachon9/violeta), la asesora de seguros, un conductor con el perfil que la persona elige.
 
 La misma idea recorre las demás secciones, siempre con las cifras de cada proyecto:
 
@@ -26,7 +26,7 @@ La tabla de conocimientos no utiliza porcentajes: cada punto enlaza el archivo e
 
 ## Los productos
 
-La sección tiene dos partes. La primera invita a usarlos: cada tarjeta parte de la pregunta de un usuario y abre el producto con esa pregunta. Son [Quilate](https://quilate.com.co/), [Lili](https://jdpachon9.github.io/pricex-2/optica/), [Violeta](https://jdpachon9.github.io/violeta/), [Warren](https://jdpachon9.github.io/warren/) y Juan. Las imágenes son capturas de los productos.
+La sección tiene dos partes. La primera invita a usarlos: cada tarjeta parte de la pregunta de un usuario y abre el producto con esa pregunta. Son [Quilate](https://quilate.com.co/), [Lili](https://jdpachon9.github.io/pricex-2/optica/), [Violeta](https://jdpachon9.github.io/violeta/), [Warren](https://jdpachon9.github.io/warren/) y [Juan](https://juandavidpachonmoya.com/#asesor), el consultor empresarial, que atiende en la misma página. Las imágenes son capturas de los productos.
 
 La segunda es el tablero del portafolio, con Tecompro.co y PriceX incluidos: la hipótesis de valor, la evidencia, la etapa y la decisión de cada uno. Es la lógica del Value Management y del Lean Portfolio Management, aplicada a productos propios. Cada fila se abre y cuenta el caso; un enlace como `juandavidpachonmoya.com/#n-quilate` abre la fila de ese producto.
 
@@ -44,15 +44,23 @@ La página tiene un diseño propio para pantallas de menos de 800 puntos: los pr
 
 ## Contacto
 
-Un solo botón, «Conversemos», acompaña la lectura. Abre un panel con dos maneras de hablar conmigo y la invitación a conocer a los asistentes que he creado: Violeta, Warren, Lili y Mary. Los textos y los enlaces están en `#conversa`, en `index.html`. Al escribir un número en `datos/contacto.js`, los enlaces abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
+Un solo botón, «Conversemos», acompaña la lectura. Abre un panel con el contacto directo por LinkedIn y los asistentes que he creado: Juan, Violeta, Warren, Lili y Mary. Los textos y los enlaces están en `#conversa`, en `index.html`. Al escribir un número en `datos/contacto.js`, los enlaces abren WhatsApp con un saludo que indica con quién quiere hablar la persona.
 
-## Juan, en versión virtual
+## Juan, consultor empresarial
 
-El asistente habla en primera persona, con mi experiencia y los aprendizajes de mis emprendimientos, y siempre se identifica como una versión virtual. Es distinto de Juan, el asesor de seguros, que es uno de los proyectos. Responde sobre vacantes y experiencia, y puede mostrar el método con un caso de ejemplo. Interpreta cifras escritas de forma cotidiana («me cuesta 9 mil», «60 al día») y completa una ficha del negocio. Con esa información calcula margen, punto de equilibrio, costo por cliente, meses de caja y peor escenario, y entrega un diagnóstico con una prueba para dos semanas.
+Es el asistente del final de la página. Asesora en seis áreas: viabilidad de negocios, automatización, estrategia, marca, analítica de datos e implementación de IA. Habla en primera persona, con los casos de mis proyectos y emprendimientos, y siempre se identifica como una versión virtual. También responde sobre vacantes y experiencia. Los seguros los atiende [Violeta](https://github.com/Jdpachon9/violeta).
+
+Interpreta cifras escritas de forma cotidiana («me cuesta 9 mil», «60 al día») y calcula con ellas:
+
+- si un negocio es viable, con su margen, su punto de equilibrio, el riesgo principal y una prueba para dos semanas;
+- cuántas horas consume una tarea, cuánto ahorraría automatizarla y hasta cuánto conviene invertir;
+- en cuánto tiempo se recupera una inversión, cuánto cuesta conseguir un cliente, cuántos meses cubre la caja y cuál es el peor escenario.
+
+En los demás temas responde con pasos concretos, un caso propio cuando existe y la fuente cuando hay un dato externo. Una pregunta corta, como «¿y cuánto cuesta?», se entiende con lo que se venía conversando.
 
 - Funciona con reglas, sin IA generativa. La conversación permanece en el navegador de quien consulta.
 - Las cifras del negocio las calcula el programa con lo que la persona escribió.
-- Los datos sobre trámites, impuestos y financiación en Colombia llevan su fuente y se revisaron el 26 de diciembre de 2026.
+- Los datos sobre trámites, impuestos y financiación en Colombia llevan su fuente y se revisaron el 31 de diciembre de 2026.
 - Cuando una consulta está fuera de su alcance, lo informa.
 
 El razonamiento está separado de la pantalla, de modo que puede llevarse a otro canal, como WhatsApp.
@@ -66,7 +74,7 @@ El razonamiento está separado de la pantalla, de modo que puede llevarse a otro
 | `escenas.js` | La figura propia de cada sección |
 | `contacto.js`, `datos/contacto.js` | El botón «Conversemos», su panel y el número de WhatsApp |
 | `diario.js`, `mesa/` | La lectura y la descarga del informe diario, y el archivo de ediciones |
-| `asesor/conocimiento.js` | Los temas, los tipos de negocio y las fuentes |
+| `asesor/conocimiento.js` | Las seis áreas, los temas, los tipos de negocio y las fuentes |
 | `asesor/cerebro.js` | La comprensión del mensaje, los cálculos y las respuestas |
 | `asesor/chat.js` | La conversación en pantalla y la ficha |
 | `datos/` | Las cifras de los proyectos y los escritos |

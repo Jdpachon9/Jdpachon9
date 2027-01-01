@@ -252,6 +252,7 @@
     });
     acomodar(); cel.addEventListener('change', acomodar);
     /* Un enlace a un proyecto (#p-fraude) lo abre, al llegar a la página o desde cualquier parte de ella */
+    if (location.hash === '#p-juan') history.replaceState(null, '', '#p-violeta'); // la calculadora de riesgo tenía antes esa dirección
     const de = hash => /^#p-/.test(hash) && tabs.find(t => panel(t).id === hash.slice(1)), pedido = de(location.hash);
     document.addEventListener('click', e => { const a = e.target.closest('a[href^="#p-"]'), t = a && de(a.hash); if (t) activar(t); });
     if (pedido) { activar(pedido); panel(pedido).scrollIntoView(); }
@@ -366,9 +367,9 @@
     rango.addEventListener('input', () => ver(200)); alVer(caja, () => ver(1100));
   });
 
-  /* ---------- Juan: el riesgo de un conductor, con el mismo cálculo del asesor de seguros ---------- */
-  bloque('juan', () => {
-    const D = window.PROYECTOS.juan, P = new Puntos($('#juan-lienzo')), edad = $('#juan-edad'), anios = $('#juan-anios');
+  /* ---------- Violeta: el riesgo de un conductor, con el mismo cálculo de su chat ---------- */
+  bloque('riesgo', () => {
+    const D = window.PROYECTOS.riesgo, P = new Puntos($('#riesgo-lienzo')), edad = $('#riesgo-edad'), anios = $('#riesgo-anios');
     let zona = 'grande', reciente = false, guardado = anios.value;
     const factor = (tabla, v) => tabla.find(([tope]) => v <= tope)[1];
     function dibujar(dur = 500, entrada) {
@@ -376,18 +377,18 @@
       const partes = [['el historial', reciente ? D.reciente : factor(D.historial, +anios.value)], ['la edad', factor(D.edad, +edad.value)], ['el lugar donde circula', D.zona[zona]]];
       const siniestros = partes.reduce((f, [, x]) => f * x, D.base), n = Math.round((1 - Math.exp(-siniestros)) * 100), metas = casos(P, 100, n, {tope: 40});
       if (entrada) entrada(metas); else P.ir(metas, {dur});
-      $('#juan-edad-n').textContent = `${edad.value} años`; $('#juan-anios-n').textContent = anios.value;
-      contar($('#juan-casos'), n, v => `${Math.round(v)} de 100`, dur); contar($('#juan-veces'), siniestros / D.promedio, v => '×' + decimal(v), dur);
+      $('#riesgo-edad-n').textContent = `${edad.value} años`; $('#riesgo-anios-n').textContent = anios.value;
+      contar($('#riesgo-casos'), n, v => `${Math.round(v)} de 100`, dur); contar($('#riesgo-veces'), siniestros / D.promedio, v => '×' + decimal(v), dur);
       const pesan = partes.filter(([, x]) => Math.abs(Math.log(x)) > .05).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1]))).map(([t, x]) => `${t} (×${decimal(x, 2)})`);
-      $('#juan-nota').textContent = pesan.length ? `Lo que más influye: ${pesan.join(', ').replace(/, ([^,(]*\([^)]*\))$/, ' y $1')}.` : 'Ninguna característica se aleja mucho de la referencia del modelo.';
+      $('#riesgo-nota').textContent = pesan.length ? `Lo que más influye: ${pesan.join(', ').replace(/, ([^,(]*\([^)]*\))$/, ' y $1')}.` : 'Ninguna característica se aleja mucho de la referencia del modelo.';
     }
     /* Nadie puede llevar más años asegurado que los que tiene desde los 18 */
     const tope = () => Math.min(20, edad.value - 18);
     edad.addEventListener('input', () => { if (+anios.value > tope()) anios.value = tope(); anios.max = tope(); dibujar(260); });
     anios.addEventListener('input', () => dibujar(260));
-    elegir($('#juan-zona'), v => { zona = v; dibujar(); });
+    elegir($('#riesgo-zona'), v => { zona = v; dibujar(); });
     /* Con un siniestro reciente, los años sin siniestros vuelven a cero */
-    elegir($('#juan-reciente'), v => {
+    elegir($('#riesgo-reciente'), v => {
       if ((v === 'si') === reciente) return;
       reciente = v === 'si'; anios.disabled = reciente;
       if (reciente) { guardado = anios.value; anios.value = 0; } else anios.value = Math.min(guardado, tope());

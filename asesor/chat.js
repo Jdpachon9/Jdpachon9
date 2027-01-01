@@ -22,7 +22,7 @@
     ir: b => { const p = crear('p'), a = crear('a', '', b.x); a.href = b.u; if (b.u[0] !== '#') { a.target = '_blank'; a.rel = 'noopener'; } p.append(a); return p; },
     cuentas: b => { const d = crear('dl', 'cuentas'); b.x.forEach(([n, v, c]) => { const f = crear('div', c || ''); f.append(crear('dt', '', n), crear('dd', '', v)); d.append(f); }); return d; },
     puntos: b => { const d = crear('div'); d.append(puntitos(b), leyenda(b)); return d; },
-    palancas: b => { const d = crear('div', 'palancas'), max = Math.max(...b.x.map(x => x[1]), 1); b.x.forEach(([n, v, t]) => { const f = crear('div'), s = crear('span'), i = crear('i'); i.style.width = Math.max(1, v / max * 62) + '%'; s.append(i, crear('b', '', t)); f.append(crear('span', '', n), s); d.append(f); }); return d; },
+    palancas: b => { const d = crear('div', b.x.some(x => x[3]) ? 'palancas palancas--una' : 'palancas'), max = Math.max(...b.x.map(x => x[1]), 1); b.x.forEach(([n, v, t, si]) => { const f = crear('div', si ? 'si' : ''), s = crear('span'), i = crear('i'); i.style.width = Math.max(1, v / max * 62) + '%'; s.append(i, crear('b', '', t)); f.append(crear('span', '', n), s); d.append(f); }); return d; },
     copiar: b => { const x = crear('button', 'accion', b.x); x.type = 'button'; x.addEventListener('click', async () => { try { await navigator.clipboard.writeText(enTexto(b.de)); x.textContent = 'Copiado'; } catch (e) { x.textContent = 'No fue posible copiar'; } setTimeout(() => { x.textContent = b.x; }, 2200); }); return x; }
   };
   function leyenda(b) {
@@ -36,9 +36,11 @@
     if (r.area && !String(r.bloques[0]?.x).startsWith(r.area)) m.append(crear('p', 'area', r.area));
     r.bloques.forEach(b => m.append(DIBUJA[b.t](b)));
     const opciones = r.chips.map(c => { const b = crear('button', '', c); b.type = 'button'; b.addEventListener('click', () => enviar(c)); return b; });
-    if (r.inicio) { const l = crear('div', 'inicio'); l.append(...opciones); m.append(l); }
+    /* El saludo presenta las seis áreas; lo demás queda como sugerencia */
+    const areas = new Map(r.inicio ? V.areas : []), otras = opciones.filter(b => !areas.has(b.textContent));
+    if (r.inicio) { const l = crear('div', 'inicio'); opciones.filter(b => areas.has(b.textContent)).forEach(b => { const t = b.textContent; b.replaceChildren(crear('b', '', t), crear('span', '', areas.get(t))); l.append(b); }); m.append(l); }
     agregar(m);
-    chips.replaceChildren(...(r.inicio ? [] : opciones));
+    chips.replaceChildren(...otras);
     chips.hidden = !chips.children.length; chips.scrollLeft = 0;
     /* La pregunta de la persona queda arriba y la respuesta debajo, para leer desde el comienzo */
     const alto = hilo.scrollHeight - hilo.clientHeight;
@@ -90,6 +92,9 @@
   campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); caja.requestSubmit(); } });
   caja.addEventListener('submit', e => { e.preventDefault(); if (ocupado) return; const t = campo.value; campo.value = ''; ajustar(); enviar(t); });
   document.getElementById('chat-nuevo').addEventListener('click', () => { estado = V.nuevo(); hilo.replaceChildren(); campos.forEach(i => { i.value = ''; }); mostrar(V.saludo()); });
+
+  /* Las preguntas que están en otras partes de la página (data-pregunta) llegan al chat ya formuladas */
+  document.addEventListener('click', e => { const a = e.target.closest('[data-pregunta]'); if (a) enviar(a.dataset.pregunta); });
 
   mostrar(V.saludo());
 })();

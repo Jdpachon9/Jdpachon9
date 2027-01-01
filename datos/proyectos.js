@@ -39,7 +39,7 @@ window.PROYECTOS = {
   },
   /* siniestralidad-seguros, resultados/factores_juan.json: siniestros esperados al año en el perfil de referencia y
      lo que multiplica cada característica. Edad e historial traen el límite superior de cada rango. */
-  juan: {
+  riesgo: {
     base: 0.053465, promedio: 0.073736,
     edad: [[20, 1.271], [25, 0.7594], [30, 0.5872], [40, 0.6988], [50, 1], [60, 0.9733], [70, 0.9274], [120, 0.977]],
     historial: [[0, 4.4936], [7, 2.59], [13, 1.9642], [99, 1]], reciente: 7.6795,
