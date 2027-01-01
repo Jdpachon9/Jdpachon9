@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Política de seguridad: solo se ejecutan los programas de esta página, reconocidos por su huella, y nada se envía a otro sitio.
+     Las huellas las escribe tablero/construir.py; si se edita docs/index.html a mano, los programas dejan de funcionar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Cq64qv6PWx4nzm3egrpAzJUM3WaXqTjrbONITfmY3HA=' 'sha256-FZYBNIdVeTbiu1mMDlNKoDPOV+36wXpSdSjD6VHCCZs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Alerta temprana de insolvencia · Juan David Pachón Moya</title>
 <meta name="author" content="Juan David Pachón Moya">
 <link rel="canonical" href="https://juandavidpachonmoya.com/alerta-insolvencia/">

@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Política de seguridad. El navegador solo acepta programas de este sitio, escritos en archivos .js y nunca dentro del HTML, y
+     solo carga o envía datos a las direcciones de la lista. Para usar un recurso de otra dirección, primero se agrega aquí.
+     La edición del día se muestra en un marco que hereda estas mismas reglas. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://jdpachon9.github.io; font-src 'self' https://jdpachon9.github.io; connect-src https://jdpachon9.github.io; frame-src 'self'; base-uri https://jdpachon9.github.io; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mesa ejecutiva, informe diario de IA para negocios · Juan David Pachón Moya</title>
 <meta name="description" content="Seis agentes de IA consultan fuentes especializadas todos los días y publican un informe ejecutivo sobre inteligencia artificial en los sectores financiero, industrial, logístico y de mercadeo. Se lee en línea y se descarga en PDF.">
 <meta name="author" content="Juan David Pachón Moya">
@@ -72,6 +77,7 @@
   </div>
 </footer>
 
+<script src="../marco.js?v=20270101b" defer></script>
 <script src="../diario.js?v=20270101a" defer></script>
 <script src="mesa.js?v=20270101a" defer></script>
 </body>
