@@ -367,7 +367,7 @@
     return R('Sobre mí', b, j.s || ['Su experiencia en el sector financiero', 'Sus herramientas', 'Hablar con usted en persona', '¿Es viable mi negocio?']);
   }
   const NOMBRES = K.AREAS.map(x => x.t), INICIO = [...NOMBRES, 'Ver un ejemplo de análisis', 'Tengo una vacante'];
-  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, consultor empresarial en versión virtual. Le ayudo a decidir con cifras: si un negocio es viable, qué proceso automatizar o por dónde comenzar con la IA.'}, {t: 'p', x: 'Elija un tema o cuénteme su caso.'}], INICIO), inicio: true});
+  const saludo = () => ({...R('', [{t: 'p', x: 'Hola, soy Juan, consultor empresarial en versión virtual. Le ayudo a decidir con las cifras de su empresa.'}, {t: 'p', x: 'Elija un tema o cuénteme su caso.'}], INICIO), inicio: true});
 
   /* Una de las seis áreas: la viabilidad comienza el diagnóstico; las demás abren con las preguntas más frecuentes */
   const deArea = (e, x) => x.ruta ? iniciar(e, x.ruta, [{t: 'p', x: x.r}]) : R(x.a, [{t: 'p', x: x.r}], x.s);

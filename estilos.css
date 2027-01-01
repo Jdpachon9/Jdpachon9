@@ -894,10 +894,10 @@ html:not(.con-js) .conversa { display: none; }
   .chat { height: min(600px, 80svh); margin-inline: calc(var(--margen) * -1); border-inline: 0; }
   .ficha { margin-inline: calc(var(--margen) * -1); padding: 22px var(--margen); }
   .asesor__dos { gap: 0; }
-  .inicio button { min-height: 76px; padding-block: 13px; }
+  .inicio button { min-height: 46px; padding-block: 11px 12px; }
   .inicio b { padding-right: 24px; font-size: 1.125rem; }
   .inicio span { display: none; }
-  .inicio button::after { top: 18px; width: 17px; }
+  .inicio button::after { top: 16px; width: 17px; }
   .asesor__nota { font-size: 1rem; }
 
   .contacto { padding-block: 60px 34px; }
