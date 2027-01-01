@@ -99,6 +99,11 @@ for (const x of new Set(textos)) if (TUTEO.test(x)) falla('tuteo', x);
 for (const x of new Set(textos)) if (/\bVera\b|Juan David(?! Pachón Moya, ingeniero)|mi creador/.test(x) && !/^Hola, soy Juan/.test(x)) falla('tercera persona', x);
 if (K.TEMAS.some(t => t.s.includes('Contactar a Juan David'))) falla('sugerencia en tercera persona');
 
+/* Mensajes revueltos: nunca una respuesta vacía, un dato roto ni un error */
+const bolsa = [...new Set([...casos.map(x => x[0]), ...vistas, ...K.AREAS.flatMap(x => x.s || []), 'sí', 'no', 'no sé', 'ok', '25 mil', '1.200.000', '40 al día', '5 minutos', '3', 'nada', 'por qué', '¿y cuánto cuesta?', 'usar esta cifra', 'cancelar', 'todo el mundo', '???', 'media hora'])];
+let semilla = 7; const azar = n => (semilla = (semilla * 16807) % 2147483647) % n;
+for (let i = 0; i < 1500; i++) { let st = Asesor.nuevo(); const h = []; for (let k = 0; k < 8; k++) { const m = bolsa[azar(bolsa.length)]; h.push(m); const x = Asesor.responder(st, m); st = x.estado; const t = x.respuesta.bloques.flatMap(b => enTexto(b.x)).join(' '); if (!t.trim() || /undefined|NaN|Infinity|\[object/.test(t)) falla('ruido', h.join(' › '), '→', t.slice(0, 160)); } }
+
 /* La página dice cuántas consultas de empresa resuelve Juan en estas pruebas: se cuentan sin repetir y sin las que son sobre él, los saludos o lo que no atiende */
 const deEmpresa = new Set(casos.filter(([, k]) => !/^(jd|fuera|crisis|ilegal|soy|saludo)$/.test(k)).map(([m]) => m.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '')));
 const dice = +(pagina.match(/Resuelve (\d+) consultas de prueba sobre negocios/) || [])[1]; if (dice !== deEmpresa.size) falla('la página dice', dice, 'consultas y son', deEmpresa.size);
